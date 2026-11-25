@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*service_account*.json
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# node / expo
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+
+# big data and local files (Drive me backup rakho)
+*.npz
+*.mp4
+*.mov
+*.docx
+*.pdf
+.DS_Store

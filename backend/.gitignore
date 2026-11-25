@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+*.h5
+*.tflite
+*.npz
+.DS_Store
+.pytest_cache/
