@@ -169,6 +169,22 @@ export default function HomeScreen() {
           </View>
         </TouchableOpacity>
 
+        {/* Module 6: Text to Sign */}
+        <TouchableOpacity
+          style={styles.t2sCard}
+          activeOpacity={0.85}
+          onPress={() => router.push('/text-to-sign')}
+        >
+          <View style={styles.t2sIconBox}>
+            <Ionicons name="hand-left" size={22} color={Theme.primary} />
+          </View>
+          <View style={styles.t2sContent}>
+            <Text style={styles.t2sTitle}>Text to Sign</Text>
+            <Text style={styles.t2sSubtitle}>Type a phrase and watch its PSL signs</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={Theme.textMuted} />
+        </TouchableOpacity>
+
         {/* Stats Grid - Live Data */}
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
@@ -383,6 +399,39 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: Theme.primary,
+  },
+  t2sCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Theme.surface,
+    borderRadius: 20,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: Theme.border,
+    marginBottom: 20,
+    ...Theme.cardShadow,
+  },
+  t2sIconBox: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: Theme.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
+  },
+  t2sContent: {
+    flex: 1,
+  },
+  t2sTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: Theme.textPrimary,
+  },
+  t2sSubtitle: {
+    fontSize: 12,
+    color: Theme.textMuted,
+    marginTop: 2,
   },
   statsRow: {
     flexDirection: 'row',

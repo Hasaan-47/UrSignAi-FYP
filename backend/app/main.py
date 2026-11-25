@@ -1,6 +1,6 @@
 """
 UrSignAI Backend — entrypoint.
-"status": "Module 1 — auth + user + progress routes wired in. Module 2 — signs dictionary routes wired in. Module 3 — sign prediction route wired in. Module 4 — learning routes wired in. Module 5 — sign-to-voice translate route wired in.",
+"status": "Module 1 — auth + user + progress routes wired in. Module 2 — signs dictionary routes wired in. Module 3 — sign prediction route wired in. Module 4 — learning routes wired in. Module 5 — sign-to-voice translate route wired in. Module 6 — text-to-sign video retrieval route wired in.",
 """
 import os
 
@@ -12,6 +12,7 @@ from app.api.signs import router as signs_router
 from app.api import predict as predict_router
 from app.api import translate as translate_router
 from app.api.routes import translate_sentence
+from app.api.routes import text_to_sign
 from app.services.sign_predictor import load_predictor
 from app.services.translation_service import warm_up
 
@@ -28,6 +29,7 @@ app.include_router(predict_router.router)
 app.include_router(learning.router)
 app.include_router(translate_router.router)
 app.include_router(translate_sentence.router)
+app.include_router(text_to_sign.router)
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "ml_assets", "ursignai_attention_best_model.h5")
 LABEL_MAP_PATH = os.path.join(os.path.dirname(__file__), "ml_assets", "label_map.json")
@@ -44,7 +46,7 @@ def root():
     return {
         "app": settings.app_name,
         "env": settings.app_env,
-        "status": "Module 1 — auth + user + progress routes wired in. Module 2 — signs dictionary routes wired in. Module 3 — sign prediction route wired in. Module 4 — learning routes wired in. Module 5 — sign-to-voice translate route wired in.",
+        "status": "Module 1 — auth + user + progress routes wired in. Module 2 — signs dictionary routes wired in. Module 3 — sign prediction route wired in. Module 4 — learning routes wired in. Module 5 — sign-to-voice translate route wired in. Module 6 — text-to-sign video retrieval route wired in.",
     }
 
 
