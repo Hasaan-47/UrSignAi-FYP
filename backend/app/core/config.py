@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     
     # API Key
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-flash-lite-latest"
 
     # Server
     host: str = "0.0.0.0"

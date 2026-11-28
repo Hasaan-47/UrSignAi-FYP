@@ -1,0 +1,131 @@
+[
+  {"id": "about_app", "title": "About UrSignAI",
+   "keywords": ["ursignai", "this app", "app kya hai", "about app", "what is this app", "ایپ", "یہ ایپ", "features", "kya kar sakti"],
+   "text_en": "UrSignAI is a mobile app for learning and using Pakistan Sign Language (PSL). It has a sign dictionary, learning levels, camera practice with feedback, sign-to-voice, text-to-sign and this chatbot.",
+   "text_ur": "UrSignAI پاکستان سائن لینگوئج (PSL) سیکھنے اور استعمال کرنے کی موبائل ایپ ہے۔ اس میں سائن ڈکشنری، سیکھنے کے لیولز، کیمرے کے ساتھ پریکٹس، سائن سے آواز، ٹیکسٹ سے سائن اور یہ چیٹ بوٹ شامل ہیں۔"},
+
+  {"id": "what_is_psl", "title": "What is PSL",
+   "keywords": ["psl", "pakistan sign language", "sign language", "sign language kya", "پاکستان سائن لینگویج", "سائن لینگویج", "اردو سے فرق", "urdu se farq", "urdu sign language"],
+   "text_en": "PSL is the sign language used by the deaf community in Pakistan. It uses hand shapes, movement and facial expression, and it has its own structure; it is not a word-for-word signed version of spoken Urdu.",
+   "text_ur": "PSL پاکستان کی سائن لینگویج ہے جو سماعت سے محروم افراد استعمال کرتے ہیں۔ یہ ہاتھوں کی شکلوں، حرکت اور چہرے کے تاثرات سے بات پہنچاتی ہے اور اس کی اپنی ساخت ہے، یہ اردو کا لفظ بہ لفظ ترجمہ نہیں۔"},
+
+  {"id": "dictionary", "title": "Dictionary",
+   "keywords": ["dictionary", "dictionary kaise", "search sign", "sign search", "category filter", "ڈکشنری", "لغت", "word search", "lafz dhundna"],
+   "text_en": "In the Dictionary tab you can search for a word, filter by category and watch the sign video. Each sign also shows its Urdu word and Roman Urdu spelling.",
+   "text_ur": "ڈکشنری ٹیب میں آپ لفظ تلاش کر سکتے ہیں، کیٹیگری کے مطابق فلٹر لگا سکتے ہیں اور ہر لفظ کی ویڈیو دیکھ سکتے ہیں۔ ہر سائن کے ساتھ اردو لفظ اور رومن اردو بھی دکھائی جاتی ہے۔"},
+
+  {"id": "learning_levels", "title": "Learning levels",
+   "keywords": ["levels", "learning levels", "kitne levels", "how many levels", "level unlock", "unlock", "locked", "لیولز", "لیول", "level complete", "next level"],
+   "text_en": "There are 15 learning levels with 5 signs each (the last has 4). A level is complete when every sign in it has been mastered at least once, and the next level unlocks after the previous one is completed.",
+   "text_ur": "سیکھنے کے 15 لیولز ہیں، ہر لیول میں 5 سائنز ہیں (آخری میں 4)۔ لیول تب مکمل ہوتا ہے جب اس کے ہر سائن میں آپ ایک بار ماسٹرڈ ہو جائیں، اور اگلا لیول پچھلا مکمل ہونے پر کھلتا ہے۔"},
+
+  {"id": "practice_feedback", "title": "Practice and colour feedback",
+   "keywords": ["practice", "feedback", "green", "amber", "red", "colour", "color badge", "confidence", "سبز", "زرد", "سرخ", "پریکٹس", "practice kaise", "badge"],
+   "text_en": "In practice the app records a short clip (about 2.5 seconds) and the model predicts the sign. Green means 80% or higher confidence for the right sign, Amber means 50% or higher, and Red means below 50%.",
+   "text_ur": "پریکٹس میں ایپ آپ کی مختصر ویڈیو (تقریباً 2.5 سیکنڈ) لے کر ماڈل سے سائن پہچانتی ہے۔ سبز کا مطلب درست سائن پر 80% یا زیادہ اعتماد، زرد کا مطلب 50% یا زیادہ، اور سرخ کا مطلب 50% سے کم ہے۔"},
+
+  {"id": "mastery_xp", "title": "Mastery, XP and review",
+   "keywords": ["mastered", "mastery", "xp", "decaying", "weak sign", "review", "points", "ماسٹرڈ", "ایکس پی", "revision", "kab review"],
+   "text_en": "A sign becomes mastered with the right sign at 85% or more, decaying between 70% and 85%, and weak if the sign is wrong or below 70%. A correct attempt (right sign, 80%+) gives 10 XP. A mastered sign comes back for review after about 4 days, a decaying one after 1 day.",
+   "text_ur": "درست سائن اور 85% یا زیادہ اعتماد پر سائن ماسٹرڈ ہوتا ہے، 70% سے 85% کے درمیان ڈیکیئنگ، اور غلط سائن یا 70% سے کم پر ویک شمار ہوتا ہے۔ درست کوشش (80%+ اور درست سائن) پر 10 XP ملتے ہیں۔ ماسٹرڈ سائن کا ریویو تقریباً 4 دن بعد اور ڈیکیئنگ کا 1 دن بعد آتا ہے۔"},
+
+  {"id": "streak", "title": "Streak",
+   "keywords": ["streak", "daily streak", "streak kya", "streak kaise", "اسٹریک", "consecutive days", "roz practice"],
+   "text_en": "Your streak counts consecutive days on which you made at least one practice attempt. If you miss a day the streak restarts from 1.",
+   "text_ur": "اسٹریک ان مسلسل دنوں کی تعداد ہے جن میں آپ نے کم از کم ایک پریکٹس کوشش کی۔ ایک دن چھوٹ جائے تو اسٹریک دوبارہ 1 سے شروع ہوتی ہے۔"},
+
+  {"id": "recommendations", "title": "Recommendations",
+   "keywords": ["recommendation", "recommendations", "recommend", "suggest", "kya practice", "what to practice", "weak signs", "تجاویز", "مشورہ"],
+   "text_en": "The Learn tab shows your weak signs and the signs that are due for review, so you can practise where it helps most.",
+   "text_ur": "لرن ٹیب آپ کی کمزور سائنز اور ریویو کے لیے تیار سائنز دکھاتا ہے تاکہ آپ وہیں پریکٹس کریں جہاں سب سے زیادہ فائدہ ہو۔"},
+
+  {"id": "sign_to_voice", "title": "Sign to Voice",
+   "keywords": ["sign to voice", "sign to text", "sign se awaz", "voice", "speak", "tts", "awaz", "آواز", "سائن ٹو وائس", "bol kar", "sentence"],
+   "text_en": "In Sign to Voice you sign one word at a time. Recognised words appear as chips you can edit, then Gemini joins them into one short Urdu and English sentence (if Gemini is unavailable the words are simply joined), and the phone's Urdu voice speaks it.",
+   "text_ur": "سائن ٹو وائس میں آپ ایک وقت میں ایک لفظ سائن کرتے ہیں۔ پہچانے گئے الفاظ چپس کی شکل میں آتے ہیں جنہیں آپ ایڈٹ کر سکتے ہیں۔ پھر Gemini انہیں ایک مختصر اردو اور انگریزی جملے میں جوڑتا ہے (Gemini دستیاب نہ ہو تو الفاظ سادہ جوڑ دیے جاتے ہیں) اور فون کی اردو آواز اسے بول کر سناتی ہے۔"},
+
+  {"id": "text_to_sign", "title": "Text to Sign",
+   "keywords": ["text to sign", "text se sign", "type karke sign", "playlist", "ٹیکسٹ ٹو سائن", "likh kar sign", "avatar"],
+   "text_en": "In Text to Sign you type English, Roman Urdu or Urdu and the app plays the matching sign videos as a playlist. Words without a video are listed as missing. It uses real sign videos, not an avatar.",
+   "text_ur": "ٹیکسٹ ٹو سائن میں آپ انگریزی، رومن اردو یا اردو لکھتے ہیں اور ایپ ان الفاظ کی سائن ویڈیوز ایک پلے لسٹ کی طرح چلاتی ہے۔ جس لفظ کی ویڈیو موجود نہ ہو اس کی نشاندہی کر دی جاتی ہے۔ اس میں اوتار نہیں، اصل سائن ویڈیوز استعمال ہوتی ہیں۔"},
+
+  {"id": "recording_tips", "title": "Recording tips",
+   "keywords": ["tips", "recording tips", "better result", "accuracy badhane", "light", "lighting", "frame", "hands in frame", "روشنی", "ٹپس", "sahi result", "kaise record"],
+   "text_en": "For better results use good light, keep both hands fully inside the frame, use a plain background, hold the camera steady and start signing as soon as recording begins. Some screens let you switch between the front and back camera.",
+   "text_ur": "بہتر نتیجے کے لیے روشنی اچھی رکھیں، دونوں ہاتھ پورے فریم میں رکھیں، سادہ بیک گراؤنڈ استعمال کریں، کیمرا ہلنے نہ دیں اور ریکارڈنگ شروع ہوتے ہی سائن کریں۔ کچھ اسکرینز میں آپ فرنٹ اور بیک کیمرا بدل سکتے ہیں۔"},
+
+  {"id": "model_accuracy", "title": "Model and accuracy",
+   "keywords": ["accuracy", "model", "kitna accurate", "how accurate", "bilstm", "attention", "ai model", "درستگی", "ماڈل", "255", "kaise pehchanta"],
+   "text_en": "The recognition model is a BiLSTM with self-attention. It knows 255 words and reached about 91.85% accuracy on signers it had never seen during training. Results on a live camera can differ with lighting and distance, and some words are less accurate than others.",
+   "text_ur": "پہچان کا ماڈل BiLSTM اور سیلف اٹینشن پر مبنی ہے۔ یہ 255 الفاظ جانتا ہے اور ٹریننگ میں نہ دیکھے گئے سائنرز پر تقریباً 91.85% درستگی ملی۔ لائیو کیمرے پر روشنی اور فاصلے سے نتیجہ مختلف ہو سکتا ہے اور کچھ الفاظ کی درستگی کم ہے۔"},
+
+  {"id": "limitations", "title": "Limitations",
+   "keywords": ["limitation", "limitations", "limit", "full sentence", "grammar", "interpreter", "حدود", "kya nahi kar sakta", "can it translate sentences", "pura jumla"],
+   "text_en": "The app recognises single signs, not full sentences or PSL grammar, and its vocabulary is limited. It is a learning aid and not a replacement for a human teacher or interpreter.",
+   "text_ur": "ایپ الگ الگ سائنز پہچانتی ہے، مکمل جملے یا PSL گرامر نہیں، اور اس کی ذخیرہ الفاظ محدود ہے۔ یہ سیکھنے میں مدد کا ذریعہ ہے، انسانی استاد یا مترجم کا متبادل نہیں۔"},
+
+  {"id": "privacy", "title": "Privacy",
+   "keywords": ["privacy", "video save", "video store", "data safe", "kya video save", "پرائیویسی", "ڈیٹا", "camera data", "recording save"],
+   "text_en": "Your practice video is processed in memory to make a prediction and is not kept permanently. Translation history is saved as text only.",
+   "text_ur": "آپ کی پریکٹس ویڈیو پیشگوئی کے لیے میموری میں پروسیس ہوتی ہے اور مستقل محفوظ نہیں کی جاتی۔ ترجمے کی ہسٹری صرف ٹیکسٹ کی شکل میں محفوظ ہوتی ہے۔"},
+
+  {"id": "account_login", "title": "Account and login",
+   "keywords": ["login", "sign in", "signup", "account", "google login", "password", "لاگ ان", "اکاؤنٹ", "profile", "register"],
+   "text_en": "You can sign in with email and password or with Google. Your profile and progress are saved to your account.",
+   "text_ur": "آپ ای میل اور پاس ورڈ یا گوگل سے لاگ ان کر سکتے ہیں۔ آپ کی پروفائل اور پروگریس آپ کے اکاؤنٹ میں محفوظ رہتی ہے۔"},
+
+  {"id": "vocabulary", "title": "Vocabulary size",
+   "keywords": ["vocabulary", "kitne words", "how many words", "how many signs", "kitne signs", "الفاظ کی تعداد", "word list", "supported words"],
+   "text_en": "The model recognises 255 words, and the dictionary has more than 200 sign videos. Only words that have a video are shown in the dictionary, so you never learn a sign the app cannot recognise.",
+   "text_ur": "ماڈل 255 الفاظ پہچانتا ہے اور ڈکشنری میں 200 سے زیادہ سائن ویڈیوز ہیں۔ ڈکشنری میں صرف وہی الفاظ دکھائے جاتے ہیں جن کی ویڈیو موجود ہو، تاکہ آپ ایسا سائن نہ سیکھیں جو ایپ پہچان ہی نہ سکے۔"},
+
+  {"id": "variants", "title": "Sign variations",
+   "keywords": ["variant", "variants", "two videos", "do videos", "different video", "دو ویڈیوز", "alag alag", "variation"],
+   "text_en": "A few words have two videos showing different signers or styles, such as hello, first, student, teacher, thank you, walk and water.",
+   "text_ur": "کچھ الفاظ کی دو ویڈیوز ہیں جو مختلف سائنرز یا انداز دکھاتی ہیں، جیسے hello، first، student، teacher، thank you، walk اور water۔"},
+
+  {"id": "chatbot_scope", "title": "What the chatbot can do",
+   "keywords": ["chatbot", "chat bot", "tum kya kar sakte", "what can you do", "help me app", "چیٹ بوٹ", "aap kya kar", "your purpose"],
+   "text_en": "This chatbot answers questions about the app, PSL basics and the signs in the dictionary, shows sign videos, and can tell you about your own weak signs and streak. It does not answer unrelated topics.",
+   "text_ur": "یہ چیٹ بوٹ ایپ، PSL کی بنیادی باتوں اور ڈکشنری کے سائنز کے بارے میں سوالات کے جواب دیتا ہے، سائن ویڈیوز دکھاتا ہے، اور آپ کی اپنی کمزور سائنز اور اسٹریک بھی بتا سکتا ہے۔ غیر متعلقہ موضوعات کے جواب نہیں دیتا۔"},
+
+  {"id": "wrong_prediction", "title": "Wrong or unclear prediction",
+   "keywords": ["wrong prediction", "galat", "sahi sign par bhi galat", "not recognised", "no hands", "sign unclear", "pehchan nahi", "غلط", "نہیں پہچان", "hands not visible", "mispredict"],
+   "text_en": "If a prediction is wrong or the sign is unclear, check that both hands are fully visible, improve the light and try again. Some signs look very similar and can be confused, and the model can occasionally mispredict even when you sign correctly.",
+   "text_ur": "اگر پیشگوئی غلط ہو یا سائن واضح نہ ہو تو دیکھیں کہ دونوں ہاتھ پورے نظر آ رہے ہیں، روشنی بہتر کریں اور دوبارہ کوشش کریں۔ کچھ سائنز آپس میں بہت ملتے ہیں اور ان میں غلطی ہو سکتی ہے، اور درست سائن کرنے پر بھی ماڈل کبھی کبھار غلط پہچان سکتا ہے۔"},
+
+  {"id": "network_error", "title": "Network errors",
+   "keywords": ["network", "network request failed", "internet", "not loading", "loading nahi", "error aa raha", "نیٹ ورک", "connect nahi", "server"],
+   "text_en": "If you see a network error, check your internet connection and try again. The app needs a connection to reach the server for dictionary, practice and prediction.",
+   "text_ur": "اگر نیٹ ورک ایرر آئے تو اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔ ڈکشنری، پریکٹس اور پیشگوئی کے لیے ایپ کو سرور سے رابطے کی ضرورت ہوتی ہے۔"},
+
+  {"id": "learning_tips", "title": "How to learn faster",
+   "keywords": ["learn faster", "jaldi seekhna", "study tips", "kaise seekhun", "best way to learn", "سیکھنے کا طریقہ", "tips for learning", "yaad kaise"],
+   "text_en": "Practise a little every day to keep your streak, watch the video first and copy the sign slowly, and revisit your weak and due-for-review signs from the Learn tab.",
+   "text_ur": "روزانہ تھوڑی پریکٹس کریں تاکہ اسٹریک برقرار رہے، پہلے ویڈیو دیکھیں اور آہستہ آہستہ سائن دہرائیں، اور لرن ٹیب سے اپنی کمزور اور ریویو والی سائنز دوبارہ کریں۔"},
+
+  {"id": "deaf_communication_tips", "title": "Talking with Deaf people",
+   "keywords": ["deaf", "communicate", "baat kaise", "tips"],
+   "text_en": "When talking with a Deaf or hard-of-hearing person: face them, keep your face visible and well lit, get their attention gently with a wave or a light tap on the shoulder, speak normally and clearly (do not shout or exaggerate), use simple gestures, write or type if needed, be patient, and ask what works best for them. If an interpreter is present, speak to the Deaf person, not the interpreter.",
+   "text_ur": "سماعت سے محروم شخص سے بات کرتے وقت ان کی طرف منہ کریں، چہرہ واضح اور روشنی میں رکھیں، ہاتھ ہلا کر یا کندھے پر ہلکا سا ہاتھ رکھ کر توجہ لیں، عام اور صاف انداز میں بولیں (چیخیں نہیں)، سادہ اشارے استعمال کریں، ضرورت ہو تو لکھ کر بات کریں، صبر رکھیں اور ان سے پوچھیں کہ کس طرح بات کرنا بہتر ہے۔ مترجم ہو تو بات سماعت سے محروم شخص سے کریں۔"},
+
+  {"id": "facial_expression", "title": "Facial expression in sign language",
+   "keywords": ["facial expression", "chehra", "expression", "question", "sawal"],
+   "text_en": "In sign languages, facial expression and body movement are part of the grammar, not decoration. For example, a raised or lowered eyebrow or a head tilt can show that a sentence is a question. So signing with a still face can change or lose the meaning.",
+   "text_ur": "سائن لینگویج میں چہرے کے تاثرات اور جسم کی حرکت گرامر کا حصہ ہیں، صرف سجاوٹ نہیں۔ مثلاً بھنویں اٹھانا یا گرانا اور سر کا جھکاؤ جملے کو سوال بنا سکتا ہے۔ اس لیے بے تاثر چہرے کے ساتھ سائن کرنے سے مطلب بدل یا ضائع ہو سکتا ہے۔"},
+
+  {"id": "psl_grammar_basics", "title": "PSL is not signed Urdu",
+   "keywords": ["grammar", "word order", "jumla", "urdu se alag", "sentence"],
+   "text_en": "PSL has its own structure and does not follow Urdu word order word for word. Meaning is carried by hand shapes, movement, space and facial expression together. Because of this, a sentence is usually not signed as a direct word-by-word copy of spoken Urdu. This app teaches individual signs, not full PSL grammar.",
+   "text_ur": "PSL کی اپنی ساخت ہے اور یہ اردو کی ترتیب کو لفظ بہ لفظ فالو نہیں کرتی۔ مطلب ہاتھوں کی شکل، حرکت، جگہ اور چہرے کے تاثرات مل کر پہنچاتے ہیں۔ اس لیے جملہ عموماً بولی جانے والی اردو کی لفظی نقل نہیں ہوتا۔ یہ ایپ الگ الگ سائنز سکھاتی ہے، مکمل PSL گرامر نہیں۔"},
+
+  {"id": "sign_context_variation", "title": "Sign meaning and regional variation",
+   "keywords": ["context", "meaning", "variation", "region", "alag", "matlab"],
+   "text_en": "A sign's meaning can depend on context, and some signs differ between regions, families or signers. That is why a few words in the dictionary have two videos. Use the video in the app as your reference and, if you meet a different version, ask the signer what they mean.",
+   "text_ur": "سائن کا مطلب سیاق و سباق پر منحصر ہو سکتا ہے اور کچھ سائنز علاقوں، خاندانوں یا سائنرز کے درمیان مختلف ہوتے ہیں۔ اسی لیے ڈکشنری میں کچھ الفاظ کی دو ویڈیوز ہیں۔ ایپ کی ویڈیو کو ریفرنس سمجھیں اور اگر کوئی مختلف انداز نظر آئے تو سائنر سے پوچھ لیں۔"},
+
+  {"id": "getting_started", "title": "Getting started in the app",
+   "keywords": ["start", "shuru", "kahan se", "beginner", "first time", "pehli baar"],
+   "text_en": "To get started: open the Learn tab and begin with Level 1, watch each sign's video first, then practise it with the camera and check the colour feedback. Repeat the weak signs, and try to practise a little every day to keep your streak.",
+   "text_ur": "شروع کرنے کے لیے لرن ٹیب میں لیول 1 سے آغاز کریں، ہر سائن کی ویڈیو پہلے دیکھیں، پھر کیمرے سے پریکٹس کریں اور رنگ والا فیڈ بیک دیکھیں۔ کمزور سائنز دہرائیں اور اسٹریک برقرار رکھنے کے لیے روزانہ تھوڑی پریکٹس کریں۔"}
+]

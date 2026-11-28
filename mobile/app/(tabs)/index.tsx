@@ -171,7 +171,7 @@ export default function HomeScreen() {
 
         {/* Module 6: Text to Sign */}
         <TouchableOpacity
-          style={styles.t2sCard}
+          style={[styles.t2sCard, { marginBottom: 12 }]}
           activeOpacity={0.85}
           onPress={() => router.push('/text-to-sign')}
         >
@@ -181,6 +181,22 @@ export default function HomeScreen() {
           <View style={styles.t2sContent}>
             <Text style={styles.t2sTitle}>Text to Sign</Text>
             <Text style={styles.t2sSubtitle}>Type a phrase and watch its PSL signs</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={Theme.textMuted} />
+        </TouchableOpacity>
+
+        {/* Module 7: UrSignAI Assistant (Chatbot) */}
+        <TouchableOpacity
+          style={styles.t2sCard}
+          activeOpacity={0.85}
+          onPress={() => router.push('/chat' as any)}
+        >
+          <View style={styles.t2sIconBox}>
+            <Ionicons name="chatbubble-ellipses" size={22} color={Theme.primary} />
+          </View>
+          <View style={styles.t2sContent}>
+            <Text style={styles.t2sTitle}>UrSignAI Assistant</Text>
+            <Text style={styles.t2sSubtitle}>Ask about PSL signs, levels or your progress</Text>
           </View>
           <Ionicons name="chevron-forward" size={20} color={Theme.textMuted} />
         </TouchableOpacity>
