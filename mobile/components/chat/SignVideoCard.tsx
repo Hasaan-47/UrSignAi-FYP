@@ -1,9 +1,12 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { Ionicons } from '@expo/vector-icons';
-import { Theme } from '../../constants/theme';
+import { Feature, Theme } from '../../constants/theme';
+import { PressableScale } from '../ui/PressableScale';
+
+const F = Feature.assistant;
 import type { ChatSign } from '../../services/chatApi';
+import { Pause, Play } from 'phosphor-react-native';
 
 /**
  * Compact sign pill inside a bot bubble.
@@ -19,27 +22,29 @@ export function SignTile({
   onPress: () => void;
 }) {
   return (
-    <TouchableOpacity
+    <PressableScale
       onPress={onPress}
+      scaleTo={0.95}
       style={[styles.tile, active && styles.tileActive]}
-      activeOpacity={0.8}
+      accessibilityRole="button"
+      accessibilityLabel={`${active ? 'Hide' : 'Watch'} sign for ${sign.display_name ?? sign.word}`}
     >
-      <Ionicons
-        name={active ? 'pause-circle' : 'play-circle'}
-        size={22}
-        color={active ? Theme.textWhite : Theme.primary}
-      />
-      <View style={{ marginLeft: 8 }}>
+      {active ? (
+        <Pause size={22} color="#FFFFFF" weight="duotone" />
+      ) : (
+        <Play size={22} color={F.solid} weight="duotone" />
+      )}
+      <View>
         <Text style={[styles.tileEn, active && { color: Theme.textWhite }]}>
           {sign.display_name ?? sign.word}
         </Text>
         {!!sign.urdu_word && (
-          <Text style={[styles.tileUr, active && { color: '#D1FAE5' }]}>
+          <Text style={[styles.tileUr, active && { color: 'rgba(255,255,255,0.85)' }]}>
             {sign.urdu_word}
           </Text>
         )}
       </View>
-    </TouchableOpacity>
+    </PressableScale>
   );
 }
 
@@ -71,17 +76,16 @@ const styles = StyleSheet.create({
   tile: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Theme.surfaceAlt,
-    borderWidth: 1,
-    borderColor: Theme.border,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    backgroundColor: F.tint,
+    borderRadius: 14,
+    paddingLeft: 10,
+    paddingRight: 14,
+    minHeight: 48,
     marginRight: 8,
+    gap: 10,
   },
   tileActive: {
-    backgroundColor: Theme.primary,
-    borderColor: Theme.primary,
+    backgroundColor: F.solid,
   },
   tileEn: {
     color: Theme.textPrimary,
@@ -89,14 +93,14 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   tileUr: {
-    color: Theme.primary,
+    color: F.solid,
     fontSize: 14,
     marginTop: 1,
   },
   playerWrap: { marginTop: 10 },
   videoBox: {
-    backgroundColor: '#0F172A',
-    borderRadius: 12,
+    backgroundColor: Theme.camera,
+    borderRadius: 14,
     overflow: 'hidden',
     aspectRatio: 3 / 4,
     width: '100%',

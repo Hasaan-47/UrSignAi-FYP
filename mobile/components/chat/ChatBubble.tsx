@@ -1,9 +1,11 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { Theme } from '../../constants/theme';
+import { Feature, Theme } from '../../constants/theme';
+import { LinearGradient } from 'expo-linear-gradient';
 import type { ChatMessage } from '../../hooks/useChatHistory';
 import { SignTile, SignPlayer } from './SignVideoCard';
+import { Sparkle, WarningCircle } from 'phosphor-react-native';
+import { Icon } from '../ui/Icon';
 
 type Props = {
   message: ChatMessage;
@@ -47,18 +49,16 @@ export default function ChatBubble({ message, activeKey, onToggleSign }: Props) 
   return (
     <View style={[styles.row, isUser ? styles.rowUser : styles.rowBot]}>
       {!isUser && (
-        <View style={styles.avatar}>
-          <Ionicons name="sparkles" size={14} color={Theme.primary} />
-        </View>
+        <Icon
+          as={message.isError ? WarningCircle : Sparkle}
+          size={22}
+          color={message.isError ? Theme.danger : Feature.assistant.solid}
+          weight="duotone"
+          style={styles.avatar}
+        />
       )}
 
-      <View
-        style={[
-          styles.bubble,
-          isUser ? styles.bubbleUser : styles.bubbleBot,
-          message.isError && styles.bubbleError,
-        ]}
-      >
+      <BubbleShell isUser={isUser} isError={!!message.isError}>
         <FormattedText
           text={message.text}
           style={[
@@ -91,9 +91,26 @@ export default function ChatBubble({ message, activeKey, onToggleSign }: Props) 
             {activeSign?.video_url ? <SignPlayer sign={activeSign} /> : null}
           </>
         )}
-      </View>
+      </BubbleShell>
     </View>
   );
+}
+
+/** User bubbles use the assistant gradient; bot bubbles are white cards. */
+function BubbleShell({ isUser, isError, children }: { isUser: boolean; isError: boolean; children: React.ReactNode }) {
+  if (isUser) {
+    return (
+      <LinearGradient
+        colors={[Feature.assistant.from, Feature.assistant.to]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={[styles.bubble, styles.bubbleUser]}
+      >
+        {children}
+      </LinearGradient>
+    );
+  }
+  return <View style={[styles.bubble, styles.bubbleBot, isError && styles.bubbleError]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({
@@ -104,40 +121,26 @@ const styles = StyleSheet.create({
   },
   rowUser: { justifyContent: 'flex-end' },
   rowBot: { justifyContent: 'flex-start' },
-  avatar: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Theme.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 8,
-    marginBottom: 2,
-  },
+  avatar: { marginRight: 8, marginBottom: 4 },
   bubble: {
     maxWidth: '84%',
-    borderRadius: 18,
+    borderRadius: 20,
     paddingHorizontal: 14,
     paddingVertical: 11,
   },
   bubbleUser: {
-    backgroundColor: Theme.primary,
-    borderBottomRightRadius: 4,
-    ...Theme.cardShadow,
+    borderBottomRightRadius: 6,
   },
   bubbleBot: {
     backgroundColor: Theme.surface,
-    borderBottomLeftRadius: 4,
-    borderWidth: 1,
-    borderColor: Theme.border,
+    borderBottomLeftRadius: 6,
     ...Theme.cardShadow,
   },
   bubbleError: {
-    backgroundColor: '#FEF2F2',
-    borderColor: '#FECACA',
+    backgroundColor: Theme.dangerLight,
   },
   text: { fontSize: 15, lineHeight: 22 },
   textUser: { color: Theme.textWhite },
   textBot: { color: Theme.textPrimary },
-  textError: { color: '#B91C1C' },
+  textError: { color: Theme.danger },
 });

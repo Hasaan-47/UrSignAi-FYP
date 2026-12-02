@@ -1,0 +1,3386 @@
+{
+ "signs": [
+  {
+   "id": "sign-0",
+   "word": "100",
+   "display_name": "100",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-1",
+   "word": "20",
+   "display_name": "20",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-2",
+   "word": "30",
+   "display_name": "30",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-3",
+   "word": "40",
+   "display_name": "40",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-4",
+   "word": "50",
+   "display_name": "50",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-5",
+   "word": "60",
+   "display_name": "60",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-6",
+   "word": "70",
+   "display_name": "70",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-7",
+   "word": "80",
+   "display_name": "80",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-8",
+   "word": "90",
+   "display_name": "90",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-9",
+   "word": "absolutely",
+   "display_name": "Absolutely",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-10",
+   "word": "agree",
+   "display_name": "Agree",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-11",
+   "word": "aircrash",
+   "display_name": "Aircrash",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-12",
+   "word": "airplane",
+   "display_name": "Airplane",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-13",
+   "word": "alert",
+   "display_name": "Alert",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-14",
+   "word": "all",
+   "display_name": "All",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-15",
+   "word": "also",
+   "display_name": "Also",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-16",
+   "word": "answer",
+   "display_name": "Answer",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-17",
+   "word": "any",
+   "display_name": "Any",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-18",
+   "word": "anything",
+   "display_name": "Anything",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-19",
+   "word": "appear",
+   "display_name": "Appear",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-20",
+   "word": "apple",
+   "display_name": "Apple",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-21",
+   "word": "apply",
+   "display_name": "Apply",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-22",
+   "word": "are_you_hungry",
+   "display_name": "Are you hungry",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-23",
+   "word": "arrival",
+   "display_name": "Arrival",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-24",
+   "word": "ask",
+   "display_name": "Ask",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-25",
+   "word": "assalam_o_alaikum",
+   "display_name": "Assalam o alaikum",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-26",
+   "word": "atm",
+   "display_name": "Atm",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-27",
+   "word": "attend",
+   "display_name": "Attend",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-28",
+   "word": "avoid",
+   "display_name": "Avoid",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-29",
+   "word": "baby",
+   "display_name": "Baby",
+   "variant": 1,
+   "video_url": "",
+   "category": "Family",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-30",
+   "word": "bake",
+   "display_name": "Bake",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-31",
+   "word": "bald",
+   "display_name": "Bald",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-32",
+   "word": "banana",
+   "display_name": "Banana",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-33",
+   "word": "be",
+   "display_name": "Be",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-34",
+   "word": "beach",
+   "display_name": "Beach",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-35",
+   "word": "beak",
+   "display_name": "Beak",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-36",
+   "word": "bear",
+   "display_name": "Bear",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-37",
+   "word": "beard",
+   "display_name": "Beard",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-38",
+   "word": "bed",
+   "display_name": "Bed",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-39",
+   "word": "bench",
+   "display_name": "Bench",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-40",
+   "word": "bicycle",
+   "display_name": "Bicycle",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-41",
+   "word": "bird",
+   "display_name": "Bird",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-42",
+   "word": "black",
+   "display_name": "Black",
+   "variant": 1,
+   "video_url": "",
+   "category": "Colors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-43",
+   "word": "blue",
+   "display_name": "Blue",
+   "variant": 1,
+   "video_url": "",
+   "category": "Colors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-44",
+   "word": "both",
+   "display_name": "Both",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-45",
+   "word": "bridge",
+   "display_name": "Bridge",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-46",
+   "word": "bring",
+   "display_name": "Bring",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-47",
+   "word": "brother",
+   "display_name": "Brother",
+   "variant": 1,
+   "video_url": "",
+   "category": "Family",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-48",
+   "word": "bulb",
+   "display_name": "Bulb",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-49",
+   "word": "buy",
+   "display_name": "Buy",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-50",
+   "word": "call",
+   "display_name": "Call",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-51",
+   "word": "can_i_help_you",
+   "display_name": "Can i help you",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-52",
+   "word": "careful",
+   "display_name": "Careful",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-53",
+   "word": "cartoon",
+   "display_name": "Cartoon",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-54",
+   "word": "cheap",
+   "display_name": "Cheap",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-55",
+   "word": "chimpanzee",
+   "display_name": "Chimpanzee",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-56",
+   "word": "color_pencils",
+   "display_name": "Color pencils",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-57",
+   "word": "come",
+   "display_name": "Come",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-58",
+   "word": "congratulations",
+   "display_name": "Congratulations",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-59",
+   "word": "cook",
+   "display_name": "Cook",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-60",
+   "word": "cow",
+   "display_name": "Cow",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-61",
+   "word": "crazy",
+   "display_name": "Crazy",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-62",
+   "word": "crow",
+   "display_name": "Crow",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-63",
+   "word": "cry",
+   "display_name": "Cry",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-64",
+   "word": "cupboard",
+   "display_name": "Cupboard",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-65",
+   "word": "cut",
+   "display_name": "Cut",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-66",
+   "word": "dance",
+   "display_name": "Dance",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-67",
+   "word": "dangerous",
+   "display_name": "Dangerous",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-68",
+   "word": "decent",
+   "display_name": "Decent",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-69",
+   "word": "deer",
+   "display_name": "Deer",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-70",
+   "word": "doctor",
+   "display_name": "Doctor",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-71",
+   "word": "dog",
+   "display_name": "Dog",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-72",
+   "word": "donttouch",
+   "display_name": "Donttouch",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-73",
+   "word": "door",
+   "display_name": "Door",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-74",
+   "word": "drink",
+   "display_name": "Drink",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-75",
+   "word": "dumb",
+   "display_name": "Dumb",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-76",
+   "word": "each",
+   "display_name": "Each",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-77",
+   "word": "eight",
+   "display_name": "Eight",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-78",
+   "word": "eighteen",
+   "display_name": "Eighteen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-79",
+   "word": "eighth",
+   "display_name": "Eighth",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-80",
+   "word": "elephant",
+   "display_name": "Elephant",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-81",
+   "word": "eleven",
+   "display_name": "Eleven",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-82",
+   "word": "everybody",
+   "display_name": "Everybody",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-83",
+   "word": "everything",
+   "display_name": "Everything",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-84",
+   "word": "excited",
+   "display_name": "Excited",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-85",
+   "word": "excuse_me",
+   "display_name": "Excuse me",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-86",
+   "word": "excuseme",
+   "display_name": "Excuseme",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-87",
+   "word": "extreme",
+   "display_name": "Extreme",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-88",
+   "word": "facelotion",
+   "display_name": "Facelotion",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-89",
+   "word": "fan",
+   "display_name": "Fan",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-90",
+   "word": "fantastic",
+   "display_name": "Fantastic",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-91",
+   "word": "far",
+   "display_name": "Far",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-92",
+   "word": "father",
+   "display_name": "Father",
+   "variant": 1,
+   "video_url": "",
+   "category": "Family",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-93",
+   "word": "fearful",
+   "display_name": "Fearful",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-94",
+   "word": "fever",
+   "display_name": "Fever",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-95",
+   "word": "few",
+   "display_name": "Few",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-96",
+   "word": "fifteen",
+   "display_name": "Fifteen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-97",
+   "word": "fifth",
+   "display_name": "Fifth",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-98",
+   "word": "find",
+   "display_name": "Find",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-99",
+   "word": "first",
+   "display_name": "First",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-100",
+   "word": "five",
+   "display_name": "Five",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-101",
+   "word": "foreign",
+   "display_name": "Foreign",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-102",
+   "word": "forget",
+   "display_name": "Forget",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-103",
+   "word": "fourteen",
+   "display_name": "Fourteen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-104",
+   "word": "fourth",
+   "display_name": "Fourth",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-105",
+   "word": "funny",
+   "display_name": "Funny",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-106",
+   "word": "garden",
+   "display_name": "Garden",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-107",
+   "word": "generator",
+   "display_name": "Generator",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-108",
+   "word": "give",
+   "display_name": "Give",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-109",
+   "word": "glad",
+   "display_name": "Glad",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-110",
+   "word": "go",
+   "display_name": "Go",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-111",
+   "word": "go_away",
+   "display_name": "Go away",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-112",
+   "word": "good",
+   "display_name": "Good",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-113",
+   "word": "good_afternoon",
+   "display_name": "Good afternoon",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-114",
+   "word": "good_evening",
+   "display_name": "Good evening",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-115",
+   "word": "good_morning",
+   "display_name": "Good morning",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-116",
+   "word": "good_night",
+   "display_name": "Good night",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-117",
+   "word": "goodbye",
+   "display_name": "Goodbye",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-118",
+   "word": "goodmorning",
+   "display_name": "Goodmorning",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-119",
+   "word": "green",
+   "display_name": "Green",
+   "variant": 1,
+   "video_url": "",
+   "category": "Colors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-120",
+   "word": "guava",
+   "display_name": "Guava",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-121",
+   "word": "happy",
+   "display_name": "Happy",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-122",
+   "word": "happy_new_year",
+   "display_name": "Happy new year",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-123",
+   "word": "have_a_good_day",
+   "display_name": "Have a good day",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-124",
+   "word": "have_you_eaten",
+   "display_name": "Have you eaten",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-125",
+   "word": "headache",
+   "display_name": "Headache",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-126",
+   "word": "healthy",
+   "display_name": "Healthy",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-127",
+   "word": "heavy",
+   "display_name": "Heavy",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-128",
+   "word": "hello",
+   "display_name": "Hello",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-129",
+   "word": "help",
+   "display_name": "Help",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-130",
+   "word": "hospital",
+   "display_name": "Hospital",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-131",
+   "word": "how",
+   "display_name": "How",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-132",
+   "word": "how_can_i_help_you",
+   "display_name": "How can i help you",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-133",
+   "word": "how_do_i_get_there",
+   "display_name": "How do i get there",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-134",
+   "word": "how_much",
+   "display_name": "How much",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-135",
+   "word": "hungry",
+   "display_name": "Hungry",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-136",
+   "word": "i_am_a_student",
+   "display_name": "I am a student",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-137",
+   "word": "i_am_learning_sign_language",
+   "display_name": "I am learning sign language",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-138",
+   "word": "ihaveacomplaint",
+   "display_name": "Ihaveacomplaint",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-139",
+   "word": "ill_see_you_later",
+   "display_name": "Ill see you later",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-140",
+   "word": "important",
+   "display_name": "Important",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-141",
+   "word": "intelligent",
+   "display_name": "Intelligent",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-142",
+   "word": "interesting",
+   "display_name": "Interesting",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-143",
+   "word": "know",
+   "display_name": "Know",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-144",
+   "word": "late",
+   "display_name": "Late",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-145",
+   "word": "learn",
+   "display_name": "Learn",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-146",
+   "word": "left_hand",
+   "display_name": "Left hand",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-147",
+   "word": "less",
+   "display_name": "Less",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-148",
+   "word": "lifejacket",
+   "display_name": "Lifejacket",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-149",
+   "word": "like",
+   "display_name": "Like",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-150",
+   "word": "love",
+   "display_name": "Love",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-151",
+   "word": "make",
+   "display_name": "Make",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-152",
+   "word": "mango",
+   "display_name": "Mango",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-153",
+   "word": "may_allah_reward_you",
+   "display_name": "May allah reward you",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-154",
+   "word": "mine",
+   "display_name": "Mine",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-155",
+   "word": "mobile_phone",
+   "display_name": "Mobile phone",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-156",
+   "word": "money",
+   "display_name": "Money",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-157",
+   "word": "more",
+   "display_name": "More",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-158",
+   "word": "most",
+   "display_name": "Most",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-159",
+   "word": "mother",
+   "display_name": "Mother",
+   "variant": 1,
+   "video_url": "",
+   "category": "Family",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-160",
+   "word": "my_name_is",
+   "display_name": "My name is",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-161",
+   "word": "nailcutter",
+   "display_name": "Nailcutter",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-162",
+   "word": "need",
+   "display_name": "Need",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-163",
+   "word": "new",
+   "display_name": "New",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-164",
+   "word": "nine",
+   "display_name": "Nine",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-165",
+   "word": "nineteen",
+   "display_name": "Nineteen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-166",
+   "word": "ninth",
+   "display_name": "Ninth",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-167",
+   "word": "no",
+   "display_name": "No",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-168",
+   "word": "noisy",
+   "display_name": "Noisy",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-169",
+   "word": "nothing",
+   "display_name": "Nothing",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-170",
+   "word": "old",
+   "display_name": "Old",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-171",
+   "word": "one",
+   "display_name": "One",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-172",
+   "word": "one_million",
+   "display_name": "One million",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-173",
+   "word": "one_thousand",
+   "display_name": "One thousand",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-174",
+   "word": "our",
+   "display_name": "Our",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-175",
+   "word": "pay",
+   "display_name": "Pay",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-176",
+   "word": "peaceful",
+   "display_name": "Peaceful",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-177",
+   "word": "peacock",
+   "display_name": "Peacock",
+   "variant": 1,
+   "video_url": "",
+   "category": "Animals",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-178",
+   "word": "please",
+   "display_name": "Please",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-179",
+   "word": "policecar",
+   "display_name": "Policecar",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-180",
+   "word": "pray",
+   "display_name": "Pray",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-181",
+   "word": "quick",
+   "display_name": "Quick",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-182",
+   "word": "razor",
+   "display_name": "Razor",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-183",
+   "word": "read",
+   "display_name": "Read",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-184",
+   "word": "ready",
+   "display_name": "Ready",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-185",
+   "word": "red",
+   "display_name": "Red",
+   "variant": 1,
+   "video_url": "",
+   "category": "Colors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-186",
+   "word": "run",
+   "display_name": "Run",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-187",
+   "word": "s",
+   "display_name": "S",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-188",
+   "word": "sad",
+   "display_name": "Sad",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-189",
+   "word": "school",
+   "display_name": "School",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-190",
+   "word": "secure",
+   "display_name": "Secure",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-191",
+   "word": "see_you_later",
+   "display_name": "See you later",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-192",
+   "word": "seven",
+   "display_name": "Seven",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-193",
+   "word": "seventeen",
+   "display_name": "Seventeen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-194",
+   "word": "seventh",
+   "display_name": "Seventh",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-195",
+   "word": "shampoo",
+   "display_name": "Shampoo",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-196",
+   "word": "shower",
+   "display_name": "Shower",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-197",
+   "word": "sick",
+   "display_name": "Sick",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-198",
+   "word": "single",
+   "display_name": "Single",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-199",
+   "word": "sister",
+   "display_name": "Sister",
+   "variant": 1,
+   "video_url": "",
+   "category": "Family",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-200",
+   "word": "sit",
+   "display_name": "Sit",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-201",
+   "word": "sixteen",
+   "display_name": "Sixteen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-202",
+   "word": "sixth",
+   "display_name": "Sixth",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-203",
+   "word": "smart",
+   "display_name": "Smart",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-204",
+   "word": "some",
+   "display_name": "Some",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-205",
+   "word": "something",
+   "display_name": "Something",
+   "variant": 1,
+   "video_url": "",
+   "category": "Descriptors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-206",
+   "word": "speak",
+   "display_name": "Speak",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-207",
+   "word": "stand",
+   "display_name": "Stand",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-208",
+   "word": "stiff",
+   "display_name": "Stiff",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-209",
+   "word": "student",
+   "display_name": "Student",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-210",
+   "word": "study",
+   "display_name": "Study",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-211",
+   "word": "sunglasses",
+   "display_name": "Sunglasses",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-212",
+   "word": "take",
+   "display_name": "Take",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-213",
+   "word": "talk",
+   "display_name": "Talk",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-214",
+   "word": "teacher",
+   "display_name": "Teacher",
+   "variant": 1,
+   "video_url": "",
+   "category": "People & Places",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-215",
+   "word": "test2",
+   "display_name": "Test2",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-216",
+   "word": "test_word",
+   "display_name": "Test word",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-217",
+   "word": "thank_you",
+   "display_name": "Thank you",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-218",
+   "word": "thankyou",
+   "display_name": "Thankyou",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-219",
+   "word": "theirs",
+   "display_name": "Theirs",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-220",
+   "word": "them",
+   "display_name": "Them",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-221",
+   "word": "think",
+   "display_name": "Think",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-222",
+   "word": "third",
+   "display_name": "Third",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-223",
+   "word": "thirteen",
+   "display_name": "Thirteen",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-224",
+   "word": "this",
+   "display_name": "This",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-225",
+   "word": "three",
+   "display_name": "Three",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-226",
+   "word": "tired",
+   "display_name": "Tired",
+   "variant": 1,
+   "video_url": "",
+   "category": "Feelings & States",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-227",
+   "word": "tissue",
+   "display_name": "Tissue",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-228",
+   "word": "toothbrush",
+   "display_name": "Toothbrush",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-229",
+   "word": "toothpaste",
+   "display_name": "Toothpaste",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-230",
+   "word": "twelve",
+   "display_name": "Twelve",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-231",
+   "word": "two",
+   "display_name": "Two",
+   "variant": 1,
+   "video_url": "",
+   "category": "Numbers",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-232",
+   "word": "umbrella",
+   "display_name": "Umbrella",
+   "variant": 1,
+   "video_url": "",
+   "category": "Objects",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-233",
+   "word": "understand",
+   "display_name": "Understand",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-234",
+   "word": "us",
+   "display_name": "Us",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-235",
+   "word": "walaikum_as_salaam",
+   "display_name": "Walaikum as salaam",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-236",
+   "word": "walk",
+   "display_name": "Walk",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-237",
+   "word": "want",
+   "display_name": "Want",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-238",
+   "word": "water",
+   "display_name": "Water",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-239",
+   "word": "watermelon",
+   "display_name": "Watermelon",
+   "variant": 1,
+   "video_url": "",
+   "category": "Food & Fruits",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-240",
+   "word": "we",
+   "display_name": "We",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-241",
+   "word": "welcome",
+   "display_name": "Welcome",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-242",
+   "word": "welldone",
+   "display_name": "Welldone",
+   "variant": 1,
+   "video_url": "",
+   "category": "Greetings & Courtesy",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-243",
+   "word": "what",
+   "display_name": "What",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-244",
+   "word": "where",
+   "display_name": "Where",
+   "variant": 1,
+   "video_url": "",
+   "category": "Other",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-245",
+   "word": "white",
+   "display_name": "White",
+   "variant": 1,
+   "video_url": "",
+   "category": "Colors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-246",
+   "word": "who",
+   "display_name": "Who",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-247",
+   "word": "whose",
+   "display_name": "Whose",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-248",
+   "word": "with_whom",
+   "display_name": "With whom",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-249",
+   "word": "work",
+   "display_name": "Work",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-250",
+   "word": "write",
+   "display_name": "Write",
+   "variant": 1,
+   "video_url": "",
+   "category": "Actions & Verbs",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-251",
+   "word": "yellow",
+   "display_name": "Yellow",
+   "variant": 1,
+   "video_url": "",
+   "category": "Colors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-252",
+   "word": "yes",
+   "display_name": "Yes",
+   "variant": 1,
+   "video_url": "",
+   "category": "Common Phrases",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-253",
+   "word": "you",
+   "display_name": "You",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  },
+  {
+   "id": "sign-254",
+   "word": "yours",
+   "display_name": "Yours",
+   "variant": 1,
+   "video_url": "",
+   "category": "Pronouns & Connectors",
+   "urdu_word": null,
+   "transliteration": null,
+   "created_at": "2026-01-01T00:00:00Z"
+  }
+ ],
+ "levels": [
+  {
+   "level_number": 1,
+   "title": "Level 1: Greetings & Courtesy",
+   "sign_ids": [
+    "sign-128",
+    "sign-117",
+    "sign-217",
+    "sign-85",
+    "sign-115"
+   ]
+  },
+  {
+   "level_number": 2,
+   "title": "Level 2: Greetings & Courtesy (Part 2)",
+   "sign_ids": [
+    "sign-123",
+    "sign-242",
+    "sign-252",
+    "sign-253",
+    "sign-240"
+   ]
+  },
+  {
+   "level_number": 3,
+   "title": "Level 3: Animals",
+   "sign_ids": [
+    "sign-71",
+    "sign-60",
+    "sign-80",
+    "sign-36",
+    "sign-69"
+   ]
+  },
+  {
+   "level_number": 4,
+   "title": "Level 4: Animals (Part 2)",
+   "sign_ids": [
+    "sign-55",
+    "sign-62",
+    "sign-177",
+    "sign-35",
+    "sign-154"
+   ]
+  },
+  {
+   "level_number": 5,
+   "title": "Level 5: Descriptors",
+   "sign_ids": [
+    "sign-203",
+    "sign-184",
+    "sign-163",
+    "sign-181",
+    "sign-52"
+   ]
+  },
+  {
+   "level_number": 6,
+   "title": "Level 6: Descriptors (Part 2)",
+   "sign_ids": [
+    "sign-90",
+    "sign-142",
+    "sign-126",
+    "sign-190",
+    "sign-75"
+   ]
+  },
+  {
+   "level_number": 7,
+   "title": "Level 7: Descriptors (Part 3)",
+   "sign_ids": [
+    "sign-9",
+    "sign-13",
+    "sign-44",
+    "sign-54",
+    "sign-68"
+   ]
+  },
+  {
+   "level_number": 8,
+   "title": "Level 8: Descriptors (Part 4)",
+   "sign_ids": [
+    "sign-61",
+    "sign-101",
+    "sign-144",
+    "sign-147",
+    "sign-168"
+   ]
+  },
+  {
+   "level_number": 9,
+   "title": "Level 9: Descriptors (Part 5)",
+   "sign_ids": [
+    "sign-91",
+    "sign-112",
+    "sign-31",
+    "sign-146",
+    "sign-15"
+   ]
+  },
+  {
+   "level_number": 10,
+   "title": "Level 10: Everyday Objects",
+   "sign_ids": [
+    "sign-155",
+    "sign-232",
+    "sign-211",
+    "sign-40",
+    "sign-73"
+   ]
+  },
+  {
+   "level_number": 11,
+   "title": "Level 11: Everyday Objects (Part 2)",
+   "sign_ids": [
+    "sign-227",
+    "sign-89",
+    "sign-38",
+    "sign-39",
+    "sign-48"
+   ]
+  },
+  {
+   "level_number": 12,
+   "title": "Level 12: Everyday Objects (Part 3)",
+   "sign_ids": [
+    "sign-64",
+    "sign-195",
+    "sign-182",
+    "sign-161",
+    "sign-88"
+   ]
+  },
+  {
+   "level_number": 13,
+   "title": "Level 13: Everyday Objects (Part 4)",
+   "sign_ids": [
+    "sign-148",
+    "sign-179",
+    "sign-12",
+    "sign-11",
+    "sign-53"
+   ]
+  },
+  {
+   "level_number": 14,
+   "title": "Level 14: Objects & Places",
+   "sign_ids": [
+    "sign-26",
+    "sign-45",
+    "sign-34",
+    "sign-106",
+    "sign-238"
+   ]
+  },
+  {
+   "level_number": 15,
+   "title": "Level 15: Common Phrases & Feelings",
+   "sign_ids": [
+    "sign-72",
+    "sign-138",
+    "sign-84",
+    "sign-176"
+   ]
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "about_app",
+   "title": "About UrSignAI",
+   "keywords": [
+    "ursignai",
+    "this app",
+    "app kya hai",
+    "about app",
+    "what is this app",
+    "ایپ",
+    "یہ ایپ",
+    "features",
+    "kya kar sakti"
+   ],
+   "text_en": "UrSignAI is a mobile app for learning and using Pakistan Sign Language (PSL). It has a sign dictionary, learning levels, camera practice with feedback, sign-to-voice, text-to-sign and this chatbot."
+  },
+  {
+   "id": "what_is_psl",
+   "title": "What is PSL",
+   "keywords": [
+    "psl",
+    "pakistan sign language",
+    "sign language",
+    "sign language kya",
+    "پاکستان سائن لینگویج",
+    "سائن لینگویج",
+    "اردو سے فرق",
+    "urdu se farq",
+    "urdu sign language"
+   ],
+   "text_en": "PSL is the sign language used by the deaf community in Pakistan. It uses hand shapes, movement and facial expression, and it has its own structure; it is not a word-for-word signed version of spoken Urdu."
+  },
+  {
+   "id": "dictionary",
+   "title": "Dictionary",
+   "keywords": [
+    "dictionary",
+    "dictionary kaise",
+    "search sign",
+    "sign search",
+    "category filter",
+    "ڈکشنری",
+    "لغت",
+    "word search",
+    "lafz dhundna"
+   ],
+   "text_en": "In the Dictionary tab you can search for a word, filter by category and watch the sign video. Each sign also shows its Urdu word and Roman Urdu spelling."
+  },
+  {
+   "id": "learning_levels",
+   "title": "Learning levels",
+   "keywords": [
+    "levels",
+    "learning levels",
+    "kitne levels",
+    "how many levels",
+    "level unlock",
+    "unlock",
+    "locked",
+    "لیولز",
+    "لیول",
+    "level complete",
+    "next level"
+   ],
+   "text_en": "There are 15 learning levels with 5 signs each (the last has 4). A level is complete when every sign in it has been mastered at least once, and the next level unlocks after the previous one is completed."
+  },
+  {
+   "id": "practice_feedback",
+   "title": "Practice and colour feedback",
+   "keywords": [
+    "practice",
+    "feedback",
+    "green",
+    "amber",
+    "red",
+    "colour",
+    "color badge",
+    "confidence",
+    "سبز",
+    "زرد",
+    "سرخ",
+    "پریکٹس",
+    "practice kaise",
+    "badge"
+   ],
+   "text_en": "In practice the app records a short clip (about 2.5 seconds) and the model predicts the sign. Green means 80% or higher confidence for the right sign, Amber means 50% or higher, and Red means below 50%."
+  },
+  {
+   "id": "mastery_xp",
+   "title": "Mastery, XP and review",
+   "keywords": [
+    "mastered",
+    "mastery",
+    "xp",
+    "decaying",
+    "weak sign",
+    "review",
+    "points",
+    "ماسٹرڈ",
+    "ایکس پی",
+    "revision",
+    "kab review"
+   ],
+   "text_en": "A sign becomes mastered with the right sign at 85% or more, decaying between 70% and 85%, and weak if the sign is wrong or below 70%. A correct attempt (right sign, 80%+) gives 10 XP. A mastered sign comes back for review after about 4 days, a decaying one after 1 day."
+  },
+  {
+   "id": "streak",
+   "title": "Streak",
+   "keywords": [
+    "streak",
+    "daily streak",
+    "streak kya",
+    "streak kaise",
+    "اسٹریک",
+    "consecutive days",
+    "roz practice"
+   ],
+   "text_en": "Your streak counts consecutive days on which you made at least one practice attempt. If you miss a day the streak restarts from 1."
+  },
+  {
+   "id": "recommendations",
+   "title": "Recommendations",
+   "keywords": [
+    "recommendation",
+    "recommendations",
+    "recommend",
+    "suggest",
+    "kya practice",
+    "what to practice",
+    "weak signs",
+    "تجاویز",
+    "مشورہ"
+   ],
+   "text_en": "The Learn tab shows your weak signs and the signs that are due for review, so you can practise where it helps most."
+  },
+  {
+   "id": "sign_to_voice",
+   "title": "Sign to Voice",
+   "keywords": [
+    "sign to voice",
+    "sign to text",
+    "sign se awaz",
+    "voice",
+    "speak",
+    "tts",
+    "awaz",
+    "آواز",
+    "سائن ٹو وائس",
+    "bol kar",
+    "sentence"
+   ],
+   "text_en": "In Sign to Voice you sign one word at a time. Recognised words appear as chips you can edit, then Gemini joins them into one short Urdu and English sentence (if Gemini is unavailable the words are simply joined), and the phone's Urdu voice speaks it."
+  },
+  {
+   "id": "text_to_sign",
+   "title": "Text to Sign",
+   "keywords": [
+    "text to sign",
+    "text se sign",
+    "type karke sign",
+    "playlist",
+    "ٹیکسٹ ٹو سائن",
+    "likh kar sign",
+    "avatar"
+   ],
+   "text_en": "In Text to Sign you type English, Roman Urdu or Urdu and the app plays the matching sign videos as a playlist. Words without a video are listed as missing. It uses real sign videos, not an avatar."
+  },
+  {
+   "id": "recording_tips",
+   "title": "Recording tips",
+   "keywords": [
+    "tips",
+    "recording tips",
+    "better result",
+    "accuracy badhane",
+    "light",
+    "lighting",
+    "frame",
+    "hands in frame",
+    "روشنی",
+    "ٹپس",
+    "sahi result",
+    "kaise record"
+   ],
+   "text_en": "For better results use good light, keep both hands fully inside the frame, use a plain background, hold the camera steady and start signing as soon as recording begins. Some screens let you switch between the front and back camera."
+  },
+  {
+   "id": "model_accuracy",
+   "title": "Model and accuracy",
+   "keywords": [
+    "accuracy",
+    "model",
+    "kitna accurate",
+    "how accurate",
+    "bilstm",
+    "attention",
+    "ai model",
+    "درستگی",
+    "ماڈل",
+    "255",
+    "kaise pehchanta"
+   ],
+   "text_en": "The recognition model is a BiLSTM with self-attention. It knows 255 words and reached about 91.85% accuracy on signers it had never seen during training. Results on a live camera can differ with lighting and distance, and some words are less accurate than others."
+  },
+  {
+   "id": "limitations",
+   "title": "Limitations",
+   "keywords": [
+    "limitation",
+    "limitations",
+    "limit",
+    "full sentence",
+    "grammar",
+    "interpreter",
+    "حدود",
+    "kya nahi kar sakta",
+    "can it translate sentences",
+    "pura jumla"
+   ],
+   "text_en": "The app recognises single signs, not full sentences or PSL grammar, and its vocabulary is limited. It is a learning aid and not a replacement for a human teacher or interpreter."
+  },
+  {
+   "id": "privacy",
+   "title": "Privacy",
+   "keywords": [
+    "privacy",
+    "video save",
+    "video store",
+    "data safe",
+    "kya video save",
+    "پرائیویسی",
+    "ڈیٹا",
+    "camera data",
+    "recording save"
+   ],
+   "text_en": "Your practice video is processed in memory to make a prediction and is not kept permanently. Translation history is saved as text only."
+  },
+  {
+   "id": "account_login",
+   "title": "Account and login",
+   "keywords": [
+    "login",
+    "sign in",
+    "signup",
+    "account",
+    "google login",
+    "password",
+    "لاگ ان",
+    "اکاؤنٹ",
+    "profile",
+    "register"
+   ],
+   "text_en": "You can sign in with email and password or with Google. Your profile and progress are saved to your account."
+  },
+  {
+   "id": "vocabulary",
+   "title": "Vocabulary size",
+   "keywords": [
+    "vocabulary",
+    "kitne words",
+    "how many words",
+    "how many signs",
+    "kitne signs",
+    "الفاظ کی تعداد",
+    "word list",
+    "supported words"
+   ],
+   "text_en": "The model recognises 255 words, and the dictionary has more than 200 sign videos. Only words that have a video are shown in the dictionary, so you never learn a sign the app cannot recognise."
+  },
+  {
+   "id": "variants",
+   "title": "Sign variations",
+   "keywords": [
+    "variant",
+    "variants",
+    "two videos",
+    "do videos",
+    "different video",
+    "دو ویڈیوز",
+    "alag alag",
+    "variation"
+   ],
+   "text_en": "A few words have two videos showing different signers or styles, such as hello, first, student, teacher, thank you, walk and water."
+  },
+  {
+   "id": "chatbot_scope",
+   "title": "What the chatbot can do",
+   "keywords": [
+    "chatbot",
+    "chat bot",
+    "tum kya kar sakte",
+    "what can you do",
+    "help me app",
+    "چیٹ بوٹ",
+    "aap kya kar",
+    "your purpose"
+   ],
+   "text_en": "This chatbot answers questions about the app, PSL basics and the signs in the dictionary, shows sign videos, and can tell you about your own weak signs and streak. It does not answer unrelated topics."
+  },
+  {
+   "id": "wrong_prediction",
+   "title": "Wrong or unclear prediction",
+   "keywords": [
+    "wrong prediction",
+    "galat",
+    "sahi sign par bhi galat",
+    "not recognised",
+    "no hands",
+    "sign unclear",
+    "pehchan nahi",
+    "غلط",
+    "نہیں پہچان",
+    "hands not visible",
+    "mispredict"
+   ],
+   "text_en": "If a prediction is wrong or the sign is unclear, check that both hands are fully visible, improve the light and try again. Some signs look very similar and can be confused, and the model can occasionally mispredict even when you sign correctly."
+  },
+  {
+   "id": "network_error",
+   "title": "Network errors",
+   "keywords": [
+    "network",
+    "network request failed",
+    "internet",
+    "not loading",
+    "loading nahi",
+    "error aa raha",
+    "نیٹ ورک",
+    "connect nahi",
+    "server"
+   ],
+   "text_en": "If you see a network error, check your internet connection and try again. The app needs a connection to reach the server for dictionary, practice and prediction."
+  },
+  {
+   "id": "learning_tips",
+   "title": "How to learn faster",
+   "keywords": [
+    "learn faster",
+    "jaldi seekhna",
+    "study tips",
+    "kaise seekhun",
+    "best way to learn",
+    "سیکھنے کا طریقہ",
+    "tips for learning",
+    "yaad kaise"
+   ],
+   "text_en": "Practise a little every day to keep your streak, watch the video first and copy the sign slowly, and revisit your weak and due-for-review signs from the Learn tab."
+  },
+  {
+   "id": "deaf_communication_tips",
+   "title": "Talking with Deaf people",
+   "keywords": [
+    "deaf",
+    "communicate",
+    "baat kaise",
+    "tips"
+   ],
+   "text_en": "When talking with a Deaf or hard-of-hearing person: face them, keep your face visible and well lit, get their attention gently with a wave or a light tap on the shoulder, speak normally and clearly (do not shout or exaggerate), use simple gestures, write or type if needed, be patient, and ask what works best for them. If an interpreter is present, speak to the Deaf person, not the interpreter."
+  },
+  {
+   "id": "facial_expression",
+   "title": "Facial expression in sign language",
+   "keywords": [
+    "facial expression",
+    "chehra",
+    "expression",
+    "question",
+    "sawal"
+   ],
+   "text_en": "In sign languages, facial expression and body movement are part of the grammar, not decoration. For example, a raised or lowered eyebrow or a head tilt can show that a sentence is a question. So signing with a still face can change or lose the meaning."
+  },
+  {
+   "id": "psl_grammar_basics",
+   "title": "PSL is not signed Urdu",
+   "keywords": [
+    "grammar",
+    "word order",
+    "jumla",
+    "urdu se alag",
+    "sentence"
+   ],
+   "text_en": "PSL has its own structure and does not follow Urdu word order word for word. Meaning is carried by hand shapes, movement, space and facial expression together. Because of this, a sentence is usually not signed as a direct word-by-word copy of spoken Urdu. This app teaches individual signs, not full PSL grammar."
+  },
+  {
+   "id": "sign_context_variation",
+   "title": "Sign meaning and regional variation",
+   "keywords": [
+    "context",
+    "meaning",
+    "variation",
+    "region",
+    "alag",
+    "matlab"
+   ],
+   "text_en": "A sign's meaning can depend on context, and some signs differ between regions, families or signers. That is why a few words in the dictionary have two videos. Use the video in the app as your reference and, if you meet a different version, ask the signer what they mean."
+  },
+  {
+   "id": "getting_started",
+   "title": "Getting started in the app",
+   "keywords": [
+    "start",
+    "shuru",
+    "kahan se",
+    "beginner",
+    "first time",
+    "pehli baar"
+   ],
+   "text_en": "To get started: open the Learn tab and begin with Level 1, watch each sign's video first, then practise it with the camera and check the colour feedback. Repeat the weak signs, and try to practise a little every day to keep your streak."
+  }
+ ]
+}

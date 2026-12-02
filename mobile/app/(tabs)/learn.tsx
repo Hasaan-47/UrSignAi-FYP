@@ -1,17 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppColors, FontSize, Radius, Spacing, Shadow } from '../../constants/app-theme';
+import {
+  ArrowClockwise, CaretRight, CheckCircle, ClockCounterClockwise, CloudSlash, GraduationCap, Lock, Target, Trophy,
+} from 'phosphor-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Feature, Palette, Theme } from '@/constants/theme';
+import { Icon, IconTile } from '@/components/ui/Icon';
+import { PressableScale } from '@/components/ui/PressableScale';
+import { Enter, ProgressFill } from '@/components/ui/Motion';
 import {
   getLevels,
   getRecommendations,
@@ -22,8 +20,6 @@ import {
   Recommendations,
   RecommendationItem,
 } from '../../services/learningApi';
-
-const MINT_BORDER = '#BFE8D4';
 
 type RecItem = RecommendationItem & { kind: 'due' | 'weak' };
 
@@ -112,272 +108,212 @@ export default function LearnScreen() {
   if (loading) {
     return (
       <View style={[styles.center, { paddingTop: insets.top }]}>
-        <ActivityIndicator size="large" color={AppColors.primary} />
-        <Text style={styles.centerText}>Loading your learning path...</Text>
+        <ActivityIndicator size="large" color={Theme.primary} />
+        <Text style={styles.centerText}>Loading your learning path…</Text>
       </View>
     );
   }
 
   if (error && levels.length === 0) {
     return (
-      <View style={[styles.center, { paddingTop: insets.top, paddingHorizontal: Spacing.lg }]}>
-        <Ionicons name="cloud-offline-outline" size={44} color={AppColors.textMuted} />
+      <View style={[styles.center, { paddingTop: insets.top, paddingHorizontal: 24 }]}>
+        <IconTile as={CloudSlash} tone="slate" size={56} iconSize="lg" />
         <Text style={styles.errorTitle}>Couldn't load levels</Text>
         <Text style={styles.centerText}>{error}</Text>
-        <TouchableOpacity style={styles.retryBtn} onPress={() => load()} activeOpacity={0.85}>
-          <Ionicons name="refresh" size={16} color="#FFFFFF" />
+        <PressableScale scaleTo={0.96} style={styles.retryBtn} onPress={() => load()} accessibilityRole="button" accessibilityLabel="Try again">
+          <Icon as={ArrowClockwise} size="sm" color={Theme.textWhite} weight="bold" />
           <Text style={styles.retryText}>Try again</Text>
-        </TouchableOpacity>
+        </PressableScale>
       </View>
     );
   }
 
+  const pctAll = totalSigns ? Math.round((masteredSigns / totalSigns) * 100) : 0;
+
   return (
     <ScrollView
       style={styles.container}
-      contentContainerStyle={{
-        paddingTop: insets.top + Spacing.md,
-        paddingHorizontal: Spacing.md,
-        paddingBottom: insets.bottom + 110,
-      }}
+      contentContainerStyle={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: insets.bottom + 110 }}
       showsVerticalScrollIndicator={false}
       refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={() => load(true)}
-          tintColor={AppColors.primary}
-          colors={[AppColors.primary]}
-        />
+        <RefreshControl refreshing={refreshing} onRefresh={() => load(true)} tintColor={Theme.primary} colors={[Theme.primary]} />
       }
     >
       {/* Header */}
-      <View style={styles.headerRow}>
-        <View>
-          <Text style={styles.title}>Learn PSL</Text>
-          <Text style={styles.subtitle}>Level by level, sign by sign</Text>
-        </View>
-        <View style={styles.progressPill}>
-          <Ionicons name="ribbon" size={14} color={AppColors.primary} />
-          <Text style={styles.progressPillText}>
-            {masteredSigns}/{totalSigns} mastered
+      <Enter index={0}>
+        <Text style={styles.eyebrow}>Learning path</Text>
+        <Text style={styles.title}>Learn PSL</Text>
+        <Text style={styles.subtitle}>Level by level, sign by sign</Text>
+      </Enter>
+
+      {/* Overall progress */}
+      <Enter index={1}>
+        <LinearGradient colors={[Feature.learn.from, Feature.learn.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.summaryCard}>
+          <View style={styles.summaryWatermark} pointerEvents="none">
+            <Trophy size={120} color="rgba(255,255,255,0.10)" weight="fill" />
+          </View>
+          <View style={styles.summaryTop}>
+            <Icon as={Trophy} size={26} color="#FFFFFF" weight="duotone" />
+            <Text style={styles.summaryPct}>{pctAll}%</Text>
+          </View>
+          <Text style={styles.summaryValue}>
+            {masteredSigns}
+            <Text style={styles.summaryTotal}> / {totalSigns}</Text>
           </Text>
-        </View>
-      </View>
+          <Text style={styles.summaryLabel}>signs mastered across all levels</Text>
+          <ProgressFill value={pctAll / 100} color="#FFFFFF" track="rgba(255,255,255,0.25)" height={8} style={{ marginTop: 14 }} />
+        </LinearGradient>
+      </Enter>
 
       {/* Recommendations */}
       {recItems.length > 0 && (
-        <View style={styles.section}>
+        <Enter index={2} style={styles.section}>
           <Text style={styles.sectionTitle}>Practice these next</Text>
-          {recItems.map((item) => {
-            const found = signIndex.get(item.sign_id);
-            const isDue = item.kind === 'due';
-            return (
-              <TouchableOpacity
-                key={item.sign_id}
-                style={[styles.recCard, !found && { opacity: 0.55 }]}
-                activeOpacity={0.85}
-                disabled={!found}
-                onPress={() => found && openChallenge(found.sign, found.level)}
-              >
-                <View
-                  style={[
-                    styles.recIcon,
-                    { backgroundColor: isDue ? AppColors.blueLight : AppColors.accentLight },
-                  ]}
-                >
-                  <Ionicons
-                    name={isDue ? 'alarm' : 'trending-down'}
-                    size={18}
-                    color={isDue ? AppColors.blue : AppColors.accentDark}
-                  />
+          <View style={styles.group}>
+            {recItems.map((item, i) => {
+              const found = signIndex.get(item.sign_id);
+              const isDue = item.kind === 'due';
+              return (
+                <View key={item.sign_id}>
+                  {i > 0 && <View style={styles.separator} />}
+                  <PressableScale
+                    scaleTo={0.98}
+                    style={[styles.recRow, !found && { opacity: 0.55 }]}
+                    disabled={!found}
+                    onPress={() => found && openChallenge(found.sign, found.level)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${formatWord(item.word)}, ${isDue ? 'due for review' : 'needs more practice'}`}
+                  >
+                    <IconTile as={isDue ? ClockCounterClockwise : Target} tone={isDue ? 'amber' : 'rose'} size={32} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.recWord}>{formatWord(item.word)}</Text>
+                      <Text style={[styles.recReason, { color: isDue ? Palette.amber700 : Palette.rose600 }]}>
+                        {isDue ? 'Due for review' : 'Needs more practice'}
+                      </Text>
+                    </View>
+                    <Icon as={CaretRight} size="sm" color={Theme.textMuted} />
+                  </PressableScale>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.recWord}>{formatWord(item.word)}</Text>
-                  <Text style={styles.recReason}>
-                    {isDue ? 'Due for review' : 'Needs more practice'}
-                  </Text>
-                </View>
-                <Ionicons name="chevron-forward" size={18} color={AppColors.textMuted} />
-              </TouchableOpacity>
-            );
-          })}
-        </View>
+              );
+            })}
+          </View>
+        </Enter>
       )}
 
       {/* Levels */}
       <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Your levels</Text>
-        {levels.map((level) => {
+        <Enter index={3}>
+          <Text style={styles.sectionTitle}>Your levels</Text>
+        </Enter>
+        {levels.map((level, i) => {
           const locked = level.status === 'locked';
           const completed = level.status === 'completed';
+          const active = !locked && !completed;
           const total = level.signs.length;
           const done = level.signs.filter(isSignDone).length;
-          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          const pct = total > 0 ? done / total : 0;
 
           return (
-            <TouchableOpacity
-              key={level.id}
-              style={[styles.levelCard, locked && styles.levelCardLocked]}
-              activeOpacity={locked ? 1 : 0.85}
-              onPress={() => openLevel(level)}
-            >
-              <View
-                style={[
-                  styles.levelBadge,
-                  completed && { backgroundColor: AppColors.primary },
-                  locked && { backgroundColor: AppColors.border },
-                ]}
+            <Enter key={level.id} index={4 + i}>
+              <PressableScale
+                scaleTo={0.98}
+                style={[styles.levelCard, active && styles.levelCardActive, locked && styles.levelCardLocked]}
+                onPress={() => openLevel(level)}
+                disabled={locked}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: locked }}
+                accessibilityLabel={`Level ${level.level_number}, ${level.title.replace(/^Level\s*\d+:\s*/i, '')}, ${locked ? 'locked' : completed ? 'completed' : `${done} of ${total} signs mastered`}`}
               >
+                {active && <View style={styles.activeAccent} />}
+                <IconTile
+                  as={locked ? Lock : completed ? CheckCircle : GraduationCap}
+                  tone={locked ? 'slate' : completed ? 'emerald' : 'indigo'}
+                  size={36}
+                  weight={completed ? 'fill' : 'regular'}
+                />
+
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.levelNumber, locked && { color: Theme.textMuted }, completed && { color: Theme.primary }]}>
+                    Level {level.level_number}
+                  </Text>
+                  <Text style={[styles.levelTitle, locked && { color: Theme.textSecondary }]} numberOfLines={2}>
+                    {level.title.replace(/^Level\s*\d+:\s*/i, '')}
+                  </Text>
+                  {active ? (
+                    <View style={styles.activeRow}>
+                      <ProgressFill value={pct} color={Feature.learn.solid} track={Palette.indigo50} style={{ flex: 1 }} delay={250 + i * 50} />
+                      <Text style={styles.activePct}>{done}/{total}</Text>
+                    </View>
+                  ) : (
+                    <Text style={styles.levelMeta}>
+                      {locked ? 'Finish the previous level to unlock' : `Completed · ${total} signs`}
+                    </Text>
+                  )}
+                </View>
+
                 {locked ? (
-                  <Ionicons name="lock-closed" size={18} color={AppColors.textMuted} />
-                ) : completed ? (
-                  <Ionicons name="checkmark" size={22} color="#FFFFFF" />
-                ) : (
-                  <Text style={styles.levelBadgeText}>{level.level_number}</Text>
-                )}
-              </View>
-
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.levelTitle, locked && { color: AppColors.textMuted }]} numberOfLines={1}>
-                  {level.title}
-                </Text>
-                <Text style={styles.levelMeta}>
-                  {locked
-                    ? 'Finish the previous level to unlock'
-                    : `${done} of ${total} signs mastered`}
-                </Text>
-                {!locked && (
-                  <View style={styles.track}>
-                    <View style={[styles.fill, { width: `${pct}%` }]} />
+                  <View style={styles.lockedPill}>
+                    <Text style={styles.lockedText}>Locked</Text>
                   </View>
+                ) : (
+                  <Icon as={CaretRight} size="sm" color={Theme.textMuted} />
                 )}
-              </View>
-
-              {!locked && <Ionicons name="chevron-forward" size={18} color={AppColors.textMuted} />}
-            </TouchableOpacity>
+              </PressableScale>
+            </Enter>
           );
         })}
 
-        {levels.length === 0 && (
-          <Text style={styles.centerText}>No levels yet. Pull down to refresh.</Text>
-        )}
+        {levels.length === 0 && <Text style={styles.centerText}>No levels yet. Pull down to refresh.</Text>}
       </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: AppColors.background },
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: AppColors.background,
-    gap: 10,
-  },
-  centerText: { color: AppColors.textSecondary, fontSize: FontSize.sm, textAlign: 'center' },
-  errorTitle: { color: AppColors.textPrimary, fontSize: FontSize.md, fontWeight: '800' },
+  container: { flex: 1, backgroundColor: Theme.background },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Theme.background, gap: 10 },
+  centerText: { color: Theme.textSecondary, fontSize: 14, textAlign: 'center', lineHeight: 20 },
+  errorTitle: { color: Theme.textPrimary, fontSize: 18, fontWeight: '700', marginTop: 6 },
   retryBtn: {
-    marginTop: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: AppColors.primary,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: Radius.md,
+    marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48,
+    backgroundColor: Theme.primary, paddingHorizontal: 22, borderRadius: 999,
   },
-  retryText: { color: '#FFFFFF', fontWeight: '800', fontSize: FontSize.sm },
+  retryText: { color: Theme.textWhite, fontWeight: '600', fontSize: 15 },
 
-  headerRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: Spacing.md,
-  },
-  title: { color: AppColors.textPrimary, fontSize: FontSize.xl, fontWeight: '900' },
-  subtitle: { color: AppColors.textSecondary, fontSize: FontSize.sm, marginTop: 2 },
-  progressPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: AppColors.primaryLight,
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: Radius.pill,
-  },
-  progressPillText: { color: AppColors.primary, fontSize: 12, fontWeight: '800' },
+  eyebrow: { fontSize: 13, fontWeight: '600', color: Feature.learn.solid, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
+  title: { color: Theme.textPrimary, fontSize: 30, lineHeight: 36, fontWeight: '700', letterSpacing: -0.6 },
+  subtitle: { color: Theme.textSecondary, fontSize: 15, marginTop: 2 },
 
-  section: { marginTop: Spacing.md },
-  sectionTitle: {
-    color: AppColors.textPrimary,
-    fontSize: FontSize.base,
-    fontWeight: '800',
-    marginBottom: Spacing.sm,
-  },
+  summaryCard: { marginTop: 20, borderRadius: 22, padding: 20, overflow: 'hidden', ...Theme.raisedShadow },
+  summaryWatermark: { position: 'absolute', right: -20, bottom: -26, transform: [{ rotate: '-12deg' }] },
+  summaryTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
+  summaryValue: { color: '#FFFFFF', fontSize: 34, lineHeight: 40, fontWeight: '700', letterSpacing: -0.8, fontVariant: ['tabular-nums'] },
+  summaryTotal: { color: 'rgba(255,255,255,0.75)', fontSize: 20, fontWeight: '500', letterSpacing: 0 },
+  summaryPct: { color: '#FFFFFF', fontSize: 15, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  summaryLabel: { color: 'rgba(255,255,255,0.88)', fontSize: 14, fontWeight: '500', marginTop: 2 },
 
-  recCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: AppColors.surface,
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-    borderRadius: Radius.md,
-    padding: 14,
-    marginBottom: 10,
-  },
-  recIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  recWord: { color: AppColors.textPrimary, fontSize: FontSize.base, fontWeight: '800' },
-  recReason: { color: AppColors.textSecondary, fontSize: 12, marginTop: 2 },
+  section: { marginTop: 28 },
+  sectionTitle: { color: Theme.textPrimary, fontSize: 20, fontWeight: '700', letterSpacing: -0.4, marginBottom: 12 },
+
+  group: { backgroundColor: Theme.surface, borderRadius: 20, overflow: 'hidden', ...Theme.cardShadow },
+  separator: { height: StyleSheet.hairlineWidth, backgroundColor: Theme.border, marginLeft: 62 },
+  recRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 16, minHeight: 64, backgroundColor: Theme.surface },
+  recWord: { color: Theme.textPrimary, fontSize: 16, fontWeight: '600' },
+  recReason: { fontSize: 13, marginTop: 2, fontWeight: '500' },
 
   levelCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: AppColors.surface,
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-    borderRadius: Radius.md,
-    padding: 16,
-    marginBottom: 12,
-    shadowColor: Shadow.color,
-    shadowOpacity: 0.05,
-    shadowRadius: Shadow.radius,
-    shadowOffset: Shadow.offset,
-    elevation: 2,
+    flexDirection: 'row', alignItems: 'center', gap: 14, overflow: 'hidden',
+    backgroundColor: Theme.surface, borderRadius: 20, paddingVertical: 16, paddingHorizontal: 16, marginBottom: 10, minHeight: 72,
+    ...Theme.cardShadow,
   },
-  levelCardLocked: {
-    backgroundColor: AppColors.surfaceMuted,
-    borderColor: AppColors.border,
-    elevation: 0,
-    shadowOpacity: 0,
-  },
-  levelBadge: {
-    width: 46,
-    height: 46,
-    borderRadius: 14,
-    backgroundColor: AppColors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  levelBadgeText: { color: AppColors.primary, fontSize: FontSize.md, fontWeight: '900' },
-  levelTitle: { color: AppColors.textPrimary, fontSize: FontSize.base, fontWeight: '800' },
-  levelMeta: { color: AppColors.textSecondary, fontSize: 12, marginTop: 2 },
-  track: {
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: AppColors.surfaceMuted,
-    overflow: 'hidden',
-    marginTop: 10,
-  },
-  fill: { height: '100%', borderRadius: 3, backgroundColor: AppColors.primary },
+  levelCardActive: { ...Theme.raisedShadow },
+  levelCardLocked: { backgroundColor: Theme.surfaceAlt, shadowOpacity: 0, elevation: 0 },
+  activeAccent: { position: 'absolute', left: 0, top: 16, bottom: 16, width: 4, borderTopRightRadius: 4, borderBottomRightRadius: 4, backgroundColor: Feature.learn.solid },
+  levelNumber: { color: Feature.learn.solid, fontSize: 12, fontWeight: '700', marginBottom: 1, textTransform: 'uppercase', letterSpacing: 0.5 },
+  levelTitle: { color: Theme.textPrimary, fontSize: 16, fontWeight: '600', letterSpacing: -0.2 },
+  levelMeta: { color: Theme.textSecondary, fontSize: 13, marginTop: 3 },
+  activeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
+  activePct: { color: Theme.textSecondary, fontSize: 12, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  lockedPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: Theme.surface },
+  lockedText: { color: Theme.textSecondary, fontSize: 12, fontWeight: '600' },
 });

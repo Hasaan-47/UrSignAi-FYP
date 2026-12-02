@@ -7,15 +7,21 @@ import {
   TouchableOpacity,
   View,
   StatusBar,
-  Platform,
 } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import {
+  ArrowRight, Camera, CameraRotate, CaretLeft, ChatText, Lightning, LightningSlash, Record, ShieldCheck, Stop, X,
+} from 'phosphor-react-native';
+import { Icon } from '@/components/ui/Icon';
+import { Enter, Pop, PulseRing, haptic } from '@/components/ui/Motion';
+import { LinearGradient } from 'expo-linear-gradient';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { useRouter } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { formatWord } from '@/services/learningApi';
 import { predictSignFromVideo, PredictionResult } from '../../services/predictApi';
-import { Theme } from '../../constants/theme';
+import { Feature, Theme } from '../../constants/theme';
 
 const RECORDING_DURATION_MS = 2500;
 
@@ -45,39 +51,46 @@ export default function PracticeScreen() {
     return <View style={styles.container} />;
   }
 
-  // Permission Request Screen (Clean Studio Light)
+  // Permission Request Screen
   if (!permission.granted || !micPermission.granted) {
     return (
       <View style={[styles.centeredContainer, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
         <StatusBar barStyle="dark-content" backgroundColor={Theme.background} />
-        
-        <View style={styles.permissionIconCircle}>
-          <Ionicons name="videocam" size={44} color={Theme.primary} />
-        </View>
 
-        <Text style={styles.permissionTitle}>Camera Access Needed</Text>
-        <Text style={styles.permissionDesc}>
-          UrSignAI requires camera access to recognize Pakistan Sign Language gestures in real time.
-        </Text>
-
-        <View style={styles.privacyNoteBox}>
-          <Ionicons name="shield-checkmark" size={20} color={Theme.primary} />
-          <Text style={styles.privacyNoteText}>
-            Your clips are sent securely to our server, processed in memory, and never stored. Audio is always muted and never used.
+        <Enter index={0} style={{ alignItems: 'center' }}>
+          <Icon as={Camera} size={64} color={Feature.practice.solid} weight="duotone" style={{ marginBottom: 16 }} />
+          <Text style={styles.permissionEyebrow}>Practice</Text>
+          <Text style={styles.permissionTitle}>Camera Access Needed</Text>
+          <Text style={styles.permissionDesc}>
+            UrSignAI requires camera access to recognize Pakistan Sign Language gestures in real time.
           </Text>
-        </View>
+        </Enter>
 
-        <TouchableOpacity
-          style={styles.permissionButton}
-          activeOpacity={0.88}
-          onPress={async () => {
-            await requestPermission();
-            await requestMicPermission();
-          }}
-        >
-          <Text style={styles.permissionButtonText}>Grant Permissions</Text>
-          <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-        </TouchableOpacity>
+        <Enter index={1} style={{ alignSelf: 'stretch' }}>
+          <View style={styles.privacyNoteBox}>
+            <Icon as={ShieldCheck} size="md" color={Feature.practice.solid} weight="duotone" />
+            <Text style={styles.privacyNoteText}>
+              Your clips are sent securely to our server, processed in memory, and never stored. Audio is always muted and never used.
+            </Text>
+          </View>
+        </Enter>
+
+        <Enter index={2} style={{ alignSelf: 'stretch' }}>
+          <PressableScale
+            scaleTo={0.96}
+            accessibilityRole="button"
+            accessibilityLabel="Grant camera and microphone permissions"
+            onPress={async () => {
+              await requestPermission();
+              await requestMicPermission();
+            }}
+          >
+            <LinearGradient colors={[Feature.practice.from, Feature.practice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.permissionButton}>
+              <Text style={styles.permissionButtonText}>Grant Permissions</Text>
+              <Icon as={ArrowRight} size="sm" color={Theme.textWhite} weight="bold" />
+            </LinearGradient>
+          </PressableScale>
+        </Enter>
       </View>
     );
   }
@@ -93,6 +106,7 @@ export default function PracticeScreen() {
     try {
       setLastPrediction(null);
       setIsRecording(true);
+      haptic.record();
       const recordPromise = cameraRef.current.recordAsync({
         maxDuration: 2.5,
       });
@@ -122,6 +136,7 @@ export default function PracticeScreen() {
       const result: PredictionResult = await predictSignFromVideo(videoUri);
       setLastPrediction(result);
       setIsUploading(false);
+      if (result.feedback_band === 'green') haptic.success();
       router.push({
         pathname: '/practice/result',
         params: {
@@ -161,13 +176,15 @@ export default function PracticeScreen() {
       {/* 2. Top Floating Header Bar */}
       <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
         <TouchableOpacity
-          style={styles.backBtn}
+          style={styles.glassButton}
           activeOpacity={0.7}
           onPress={() => router.push('/(tabs)')}
+          accessibilityRole="button"
+          accessibilityLabel="Back to home"
         >
-          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
+          <Icon as={CaretLeft} size="md" color={Theme.onCamera} weight="bold" />
         </TouchableOpacity>
-        
+
         <View style={styles.navTitleCenter}>
           <Text style={styles.navTitle}>Live PSL Practice</Text>
           <Text style={styles.greetingDesc}>Full-screen gesture tracking</Text>
@@ -186,67 +203,74 @@ export default function PracticeScreen() {
         style={styles.switchBanner}
         activeOpacity={0.85}
         onPress={() => router.push('/(tabs)/translate')}
+        accessibilityRole="link"
       >
-        <Ionicons name="chatbubbles" size={13} color="#00F29D" />
+        <Icon as={ChatText} size="xs" color={Theme.onCameraMuted} />
         <Text style={styles.switchBannerText}>
-          Continuous sentence? <Text style={styles.switchBannerLink}>Try Module 5 Sign to Voice →</Text>
+          Continuous sentence? <Text style={styles.switchBannerLink}>Try Sign to Voice</Text>
         </Text>
       </TouchableOpacity>
 
-      {/* Top-Right Floating Camera Controls (Flip & Flash) */}
-      <View style={[styles.cameraOverlayControls, { top: insets.top + 58 }]}>
+      {/* Right-side Floating Camera Controls (Flip & Torch) */}
+      <View style={[styles.cameraOverlayControls, { top: insets.top + 104 }]}>
         <TouchableOpacity
-          style={styles.glassIconButton}
+          style={styles.glassButton}
           onPress={toggleFacing}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Flip camera"
         >
-          <Ionicons name="camera-reverse" size={22} color="#FFFFFF" />
+          <Icon as={CameraRotate} size="md" color={Theme.onCamera} />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={[
-            styles.glassIconButton,
-            torchEnabled && styles.glassIconButtonActive,
-            facing === 'front' && styles.glassIconButtonDisabled,
+            styles.glassButton,
+            torchEnabled && styles.glassButtonActive,
+            facing === 'front' && styles.glassButtonDisabled,
           ]}
           onPress={() => setTorchEnabled((enabled) => !enabled)}
           disabled={facing === 'front'}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel={torchEnabled ? 'Turn torch off' : 'Turn torch on'}
+          accessibilityState={{ selected: torchEnabled, disabled: facing === 'front' }}
         >
-          <Ionicons
-            name={torchEnabled ? 'flash' : 'flash-outline'}
-            size={20}
-            color={facing === 'front' ? 'rgba(255,255,255,0.4)' : '#FFFFFF'}
+          <Icon
+            as={torchEnabled ? Lightning : LightningSlash}
+            size="md"
+            color={Theme.onCamera}
+            weight={torchEnabled ? 'fill' : 'regular'}
           />
         </TouchableOpacity>
       </View>
 
-      {/* 3. Center Guide Corners Overlay (Spanning Full Viewport) */}
+      {/* 3. Center Guide Corners Overlay */}
       <View style={styles.frameOverlay} pointerEvents="none">
         <View style={styles.guideBox}>
           <View style={[styles.corner, styles.cornerTopLeft]} />
           <View style={[styles.corner, styles.cornerTopRight]} />
           <View style={[styles.corner, styles.cornerBottomLeft]} />
           <View style={[styles.corner, styles.cornerBottomRight]} />
-          
+
           <View style={styles.centerAimBadge}>
-            <MaterialCommunityIcons name="hand-back-right" size={15} color="#00F29D" />
+            <View style={styles.aimDot} />
             <Text style={styles.centerAimText}>Signing Area</Text>
           </View>
         </View>
       </View>
 
       {/* 4. Bottom Floating Prediction or Instruction Output */}
-      <View style={[styles.cameraBottomOverlay, { bottom: insets.bottom + 88 }]}>
+      <View style={[styles.cameraBottomOverlay, { bottom: insets.bottom + 92 }]}>
         {lastPrediction && !isRecording && !isUploading ? (
-          <View style={styles.predictionCard}>
+          <Pop from={0.94} style={styles.predictionCard}>
             <View style={styles.predictionRow}>
               <View style={styles.predictionLeft}>
                 <View style={styles.predictionTagRow}>
                   <View style={styles.predictionDot} />
                   <Text style={styles.predictionSubText}>LAST DETECTED SIGN</Text>
                 </View>
-                <Text style={styles.predictionTitle}>{lastPrediction.predicted_word}</Text>
+                <Text style={styles.predictionTitle}>{formatWord(lastPrediction.predicted_word)}</Text>
               </View>
               <View style={styles.predictionRight}>
                 <View style={styles.confidenceBadge}>
@@ -257,14 +281,16 @@ export default function PracticeScreen() {
                 <TouchableOpacity
                   style={styles.closeCardBtn}
                   onPress={() => setLastPrediction(null)}
-                  hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                   activeOpacity={0.7}
+                  accessibilityRole="button"
+                  accessibilityLabel="Dismiss prediction"
                 >
-                  <Ionicons name="close" size={16} color={Theme.textSecondary} />
+                  <Icon as={X} size="xs" color={Theme.textSecondary} weight="bold" />
                 </TouchableOpacity>
               </View>
             </View>
-          </View>
+          </Pop>
         ) : (
           <View style={styles.instructionCard}>
             <Text style={styles.instructionTitle}>
@@ -283,24 +309,37 @@ export default function PracticeScreen() {
       <View style={[styles.controls, { bottom: insets.bottom + 18 }]}>
         {isUploading ? (
           <View style={styles.analyzingCard}>
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={Theme.textWhite} />
             <Text style={styles.analyzingText}>Analyzing gesture with AI...</Text>
           </View>
         ) : (
-          <TouchableOpacity
-            style={[styles.translateCta, isRecording && styles.translateCtaRecording]}
+          <PressableScale
+            scaleTo={0.96}
             onPress={handleRecordPress}
             disabled={isRecording}
-            activeOpacity={0.88}
+            accessibilityRole="button"
+            accessibilityLabel={isRecording ? 'Recording sign' : 'Start sign translation'}
           >
-            <View style={[styles.ctaDot, isRecording && styles.ctaDotRecording]} />
-            <Text style={styles.translateCtaText}>
-              {isRecording ? 'Recording Sign (2.5s)...' : 'Start Sign Translation'}
-            </Text>
-            {!isRecording && (
-              <Ionicons name="videocam" size={20} color="#FFFFFF" style={styles.ctaIcon} />
-            )}
-          </TouchableOpacity>
+            <LinearGradient
+              colors={isRecording ? [Theme.danger, '#B91C1C'] : [Feature.practice.from, Feature.practice.to]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.translateCta}
+            >
+              <View style={styles.ctaIconWrap}>
+                <PulseRing active={isRecording} size={30} color="#FFFFFF" />
+                <Icon
+                  as={isRecording ? Stop : Record}
+                  size="md"
+                  color={Theme.textWhite}
+                  weight="fill"
+                />
+              </View>
+              <Text style={styles.translateCtaText}>
+                {isRecording ? 'Recording Sign (2.5s)...' : 'Start Sign Translation'}
+              </Text>
+            </LinearGradient>
+          </PressableScale>
         )}
       </View>
     </View>
@@ -308,333 +347,145 @@ export default function PracticeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#000000',
-  },
+  container: { flex: 1, backgroundColor: Theme.camera },
   topBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingBottom: 8,
-    backgroundColor: 'transparent',
     zIndex: 10,
   },
+  glassButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Theme.cameraGlass,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  glassButtonActive: { backgroundColor: Feature.practice.solid, borderColor: Feature.practice.solid },
+  glassButtonDisabled: { opacity: 0.4 },
   switchBanner: {
     alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     gap: 6,
-    backgroundColor: 'rgba(15, 23, 42, 0.75)',
-    paddingVertical: 5,
+    backgroundColor: Theme.cameraGlass,
+    minHeight: 32,
     paddingHorizontal: 14,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 242, 157, 0.3)',
+    borderRadius: 16,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
     zIndex: 10,
-    marginTop: 2,
+    marginTop: 4,
   },
-  switchBannerText: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: '#E2E8F0',
-  },
-  switchBannerLink: {
-    fontWeight: '800',
-    color: '#00F29D',
-    textDecorationLine: 'underline',
-  },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  navTitleCenter: {
-    alignItems: 'center',
-  },
-  navTitle: {
-    fontSize: 17,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    textShadowColor: 'rgba(0, 0, 0, 0.75)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 3,
-  },
-  greetingDesc: {
-    fontSize: 11,
-    fontWeight: '500',
-    color: 'rgba(255, 255, 255, 0.8)',
-    marginTop: 1,
-  },
+  switchBannerText: { fontSize: 12, fontWeight: '500', color: Theme.onCameraMuted },
+  switchBannerLink: { fontWeight: '600', color: Theme.primarySoft, textDecorationLine: 'underline' },
+  navTitleCenter: { alignItems: 'center' },
+  navTitle: { fontSize: 17, fontWeight: '700', color: Theme.onCamera, letterSpacing: -0.2 },
+  greetingDesc: { fontSize: 12, fontWeight: '500', color: Theme.onCameraMuted, marginTop: 1 },
   statusIndicatorPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    backgroundColor: Theme.cameraGlass,
+    paddingHorizontal: 12,
+    height: 32,
     borderRadius: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
     gap: 6,
   },
-  liveDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#00F29D',
-  },
-  liveDotRecording: {
-    backgroundColor: '#EF4444',
-  },
-  statusLabel: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    letterSpacing: 0.5,
-  },
-  cameraOverlayControls: {
-    position: 'absolute',
-    right: 16,
-    gap: 12,
-    zIndex: 10,
-  },
-  glassIconButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  glassIconButtonActive: {
-    backgroundColor: Theme.primary,
-    borderColor: Theme.primary,
-  },
-  glassIconButtonDisabled: {
-    opacity: 0.35,
-  },
-  frameOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 5,
-  },
-  guideBox: {
-    width: '90%',
-    height: '62%',
-    position: 'relative',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Theme.accentMint },
+  liveDotRecording: { backgroundColor: Theme.danger },
+  statusLabel: { fontSize: 11, fontWeight: '700', color: Theme.onCamera, letterSpacing: 0.6 },
+  cameraOverlayControls: { position: 'absolute', right: 16, gap: 12, zIndex: 10 },
+  frameOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', zIndex: 5 },
+  guideBox: { width: '88%', height: '58%', alignItems: 'center', justifyContent: 'center' },
   centerAimBadge: {
     position: 'absolute',
     top: 12,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    backgroundColor: Theme.cameraGlass,
     paddingHorizontal: 12,
-    paddingVertical: 5,
+    paddingVertical: 6,
     borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 242, 157, 0.35)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
   },
-  centerAimText: {
-    color: '#00F29D',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.3,
-  },
-  corner: {
-    position: 'absolute',
-    width: 34,
-    height: 34,
-    borderColor: '#00F29D',
-  },
-  cornerTopLeft: {
-    top: 0,
-    left: 0,
-    borderTopWidth: 3.5,
-    borderLeftWidth: 3.5,
-    borderTopLeftRadius: 14,
-  },
-  cornerTopRight: {
-    top: 0,
-    right: 0,
-    borderTopWidth: 3.5,
-    borderRightWidth: 3.5,
-    borderTopRightRadius: 14,
-  },
-  cornerBottomLeft: {
-    bottom: 0,
-    left: 0,
-    borderBottomWidth: 3.5,
-    borderLeftWidth: 3.5,
-    borderBottomLeftRadius: 14,
-  },
-  cornerBottomRight: {
-    bottom: 0,
-    right: 0,
-    borderBottomWidth: 3.5,
-    borderRightWidth: 3.5,
-    borderBottomRightRadius: 14,
-  },
-  cameraBottomOverlay: {
-    position: 'absolute',
-    left: 16,
-    right: 16,
-    zIndex: 10,
-  },
+  aimDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Theme.accentMint },
+  centerAimText: { color: Theme.onCamera, fontSize: 12, fontWeight: '600' },
+  corner: { position: 'absolute', width: 32, height: 32, borderColor: 'rgba(255,255,255,0.85)' },
+  cornerTopLeft: { top: 0, left: 0, borderTopWidth: 2.5, borderLeftWidth: 2.5, borderTopLeftRadius: 14 },
+  cornerTopRight: { top: 0, right: 0, borderTopWidth: 2.5, borderRightWidth: 2.5, borderTopRightRadius: 14 },
+  cornerBottomLeft: { bottom: 0, left: 0, borderBottomWidth: 2.5, borderLeftWidth: 2.5, borderBottomLeftRadius: 14 },
+  cornerBottomRight: { bottom: 0, right: 0, borderBottomWidth: 2.5, borderRightWidth: 2.5, borderBottomRightRadius: 14 },
+  cameraBottomOverlay: { position: 'absolute', left: 16, right: 16, zIndex: 10 },
   instructionCard: {
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: 16,
-    paddingVertical: 10,
+    backgroundColor: Theme.cameraGlass,
+    borderRadius: 18,
+    paddingVertical: 12,
     paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
   },
-  instructionTitle: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  instructionSub: {
-    color: 'rgba(255, 255, 255, 0.8)',
-    fontSize: 11,
-    fontWeight: '500',
-    marginTop: 2,
-  },
+  instructionTitle: { color: Theme.onCamera, fontSize: 15, fontWeight: '600' },
+  instructionSub: { color: Theme.onCameraMuted, fontSize: 13, marginTop: 2 },
   predictionCard: {
-    backgroundColor: 'rgba(255, 255, 255, 0.96)',
-    borderRadius: 16,
-    paddingVertical: 10,
+    backgroundColor: Theme.surface,
+    borderRadius: 18,
+    paddingVertical: 12,
     paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.3)',
-    ...Theme.cardShadow,
+    ...Theme.raisedShadow,
   },
-  predictionRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  predictionLeft: {
-    flex: 1,
-    marginRight: 8,
-  },
-  predictionTagRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  predictionDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: Theme.primary,
-  },
-  predictionSubText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: Theme.textMuted,
-    letterSpacing: 0.8,
-  },
+  predictionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  predictionLeft: { flex: 1, marginRight: 8 },
+  predictionTagRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  predictionDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Feature.practice.solid },
+  predictionSubText: { fontSize: 11, fontWeight: '600', color: Theme.textMuted, letterSpacing: 0.8 },
   predictionTitle: {
     color: Theme.textPrimary,
-    fontSize: 20,
-    fontWeight: '800',
+    fontSize: 22,
+    fontWeight: '700',
+    letterSpacing: -0.4,
     marginTop: 2,
     textTransform: 'capitalize',
   },
-  predictionRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  confidenceBadge: {
-    backgroundColor: Theme.primaryLight,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 10,
-  },
-  confidenceValue: {
-    color: Theme.primary,
-    fontSize: 13,
-    fontWeight: '800',
-  },
+  predictionRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  confidenceBadge: { backgroundColor: Feature.practice.tint, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10 },
+  confidenceValue: { color: Feature.practice.solid, fontSize: 14, fontWeight: '700', fontVariant: ['tabular-nums'] },
   closeCardBtn: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: '#F1F5F9',
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  controls: {
-    position: 'absolute',
-    left: 16,
-    right: 16,
-    alignItems: 'center',
-    zIndex: 10,
-  },
+  controls: { position: 'absolute', left: 16, right: 16, alignItems: 'stretch', zIndex: 10 },
   translateCta: {
-    width: '100%',
     height: 56,
     borderRadius: 16,
-    backgroundColor: Theme.primary,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    ...Theme.cardShadow,
   },
-  translateCtaRecording: {
-    backgroundColor: '#EF4444',
-  },
-  ctaDot: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: '#FFFFFF',
-  },
-  ctaDotRecording: {
-    backgroundColor: '#FFFFFF',
-    transform: [{ scale: 1.2 }],
-  },
-  translateCtaText: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '800',
-    letterSpacing: 0.3,
-  },
-  ctaIcon: {
-    marginLeft: 2,
-  },
+  ctaIconWrap: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
+  translateCtaText: { color: Theme.textWhite, fontSize: 16, fontWeight: '600' },
   analyzingCard: {
-    width: '100%',
     height: 56,
     borderRadius: 16,
-    backgroundColor: Theme.primary,
+    backgroundColor: Feature.practice.to,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
-    ...Theme.cardShadow,
   },
-  analyzingText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-  },
+  analyzingText: { color: Theme.textWhite, fontSize: 15, fontWeight: '600' },
   centeredContainer: {
     flex: 1,
     justifyContent: 'center',
@@ -642,62 +493,50 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     backgroundColor: Theme.background,
   },
-  permissionIconCircle: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
-    backgroundColor: Theme.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 20,
+  permissionEyebrow: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Feature.practice.solid,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+    marginBottom: 8,
   },
   permissionTitle: {
     color: Theme.textPrimary,
-    fontSize: 22,
-    fontWeight: '800',
+    fontSize: 24,
+    fontWeight: '700',
+    letterSpacing: -0.5,
     marginBottom: 8,
     textAlign: 'center',
   },
   permissionDesc: {
     color: Theme.textSecondary,
-    fontSize: 14,
+    fontSize: 15,
     lineHeight: 22,
     textAlign: 'center',
     marginBottom: 24,
   },
   privacyNoteBox: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     backgroundColor: Theme.surface,
-    borderWidth: 1,
+    borderWidth: StyleSheet.hairlineWidth,
     borderColor: Theme.border,
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 14,
     gap: 12,
-    marginBottom: 30,
+    marginBottom: 28,
     ...Theme.cardShadow,
   },
-  privacyNoteText: {
-    flex: 1,
-    fontSize: 12,
-    color: Theme.textSecondary,
-    lineHeight: 18,
-  },
+  privacyNoteText: { flex: 1, fontSize: 13, color: Theme.textSecondary, lineHeight: 19 },
   permissionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: Theme.primary,
-    paddingVertical: 15,
+    height: 52,
     paddingHorizontal: 24,
     borderRadius: 16,
-    width: '100%',
-    ...Theme.cardShadow,
   },
-  permissionButtonText: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
-  },
+  permissionButtonText: { color: Theme.textWhite, fontSize: 16, fontWeight: '600' },
 });

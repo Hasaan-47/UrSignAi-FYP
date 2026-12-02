@@ -13,60 +13,47 @@ import {
   Alert,
   ScrollView,
 } from 'react-native';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+import { Glyph } from '../../components/ui/Glyph';
+import {
+  ArrowUp, ChatCircleDots, Compass, Flame, GraduationCap, HandWaving, Lightbulb, Sparkle, Users,
+} from 'phosphor-react-native';
+import type { Icon as PhosphorIcon } from 'phosphor-react-native';
+import { Icon } from '../../components/ui/Icon';
+import { Enter, TypingDots, haptic } from '../../components/ui/Motion';
+import { LinearGradient } from 'expo-linear-gradient';
+import { PressableScale } from '../../components/ui/PressableScale';
 
-import { Theme } from '../../constants/theme';
+import { Feature, Palette, Theme } from '../../constants/theme';
+
+const F = Feature.assistant;
 import ChatBubble from '../../components/chat/ChatBubble';
 import { useChatHistory, ChatMessage } from '../../hooks/useChatHistory';
 import { sendChatMessage } from '../../services/chatApi';
 
 const MAX_CHARS = 300; // matches backend guard limit
 
-const CAPABILITIES = [
-  { icon: 'hand-left-outline' as const, label: 'PSL Signs' },
-  { icon: 'compass-outline' as const, label: 'App Guide' },
-  { icon: 'people-outline' as const, label: 'Deaf Tips' },
-  { icon: 'flame-outline' as const, label: 'Progress' },
+const CAPABILITIES: { label: string; icon: PhosphorIcon }[] = [
+  { label: 'PSL signs', icon: HandWaving },
+  { label: 'App guide', icon: Compass },
+  { label: 'Deaf tips', icon: Users },
+  { label: 'Progress', icon: Flame },
 ];
 
-const SUGGESTIONS: {
-  icon: keyof typeof Ionicons.glyphMap;
-  title: string;
-  query: string;
-}[] = [
-  {
-    icon: 'compass-outline',
-    title: 'How do I use the app?',
-    query: 'How do I use the app?',
-  },
-  {
-    icon: 'hand-left-outline',
-    title: 'Show me the sign for water',
-    query: 'Show me the sign for water',
-  },
-  {
-    icon: 'people-outline',
-    title: 'Tips for talking with Deaf people',
-    query: 'How should I communicate with Deaf people?',
-  },
-  {
-    icon: 'flame-outline',
-    title: 'What is my current streak?',
-    query: 'What is my current streak?',
-  },
-  {
-    icon: 'school-outline',
-    title: 'How do I start learning signs?',
-    query: 'How do I start learning signs?',
-  },
+const SUGGESTIONS: { title: string; query: string; icon: PhosphorIcon; color: string }[] = [
+  { title: 'How do I use the app?', query: 'How do I use the app?', icon: Compass, color: Palette.blue600 },
+  { title: 'Show me the sign for water', query: 'Show me the sign for water', icon: HandWaving, color: Palette.emerald700 },
+  { title: 'Tips for talking with Deaf people', query: 'How should I communicate with Deaf people?', icon: Users, color: Palette.violet600 },
+  { title: 'What is my current streak?', query: 'What is my current streak?', icon: Flame, color: Palette.orange500 },
+  { title: 'How do I start learning signs?', query: 'How do I start learning signs?', icon: GraduationCap, color: Palette.indigo600 },
 ];
 
 const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 export default function ChatScreen() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const { messages, ready, addMessage, clearHistory, getRecentHistory } = useChatHistory();
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
@@ -96,7 +83,9 @@ export default function ChatScreen() {
   const nearLimit = input.length > MAX_CHARS * 0.85;
   const navPad = Math.max(insets.bottom, 12);
   // When keyboard is open on Android, keyboard covers the nav bar so no extra navPad needed
-  const composerBottomPad = Platform.OS === 'android' && androidKbHeight > 0 ? 8 : navPad;
+  // Edge-to-edge Android doesn't resize the window for the keyboard, so lift the
+  // composer by the keyboard height ourselves (iOS is handled by KeyboardAvoidingView).
+  const composerBottomPad = Platform.OS === 'android' && androidKbHeight > 0 ? androidKbHeight + 8 : navPad;
 
   const toggleSign = useCallback((key: string) => {
     setActiveKey((prev) => (prev === key ? null : key));
@@ -107,6 +96,7 @@ export default function ChatScreen() {
       const text = (raw ?? input).trim();
       if (!text || sending) return;
 
+      haptic.press();
       setInput('');
 
       const userMsg: ChatMessage = {
@@ -171,41 +161,45 @@ export default function ChatScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.heroCard}>
-            <View style={styles.heroIconWrap}>
-              <Ionicons name="sparkles" size={28} color={Theme.primary} />
-            </View>
-            <Text style={styles.heroTitle}>UrSignAI Assistant</Text>
+          <Enter index={0} style={styles.heroCard}>
+            <Icon as={Sparkle} size={44} color={F.solid} weight="duotone" style={{ marginBottom: 12 }} />
+            <Text style={styles.heroEyebrow}>Assistant</Text>
+            <Text style={styles.heroTitle}>How can I help?</Text>
             <Text style={styles.heroSubtitle}>
               Ask me about PSL signs, app features, Deaf communication tips, or your progress. English, Urdu, or Roman Urdu — all welcome!
             </Text>
-
             <View style={styles.capRow}>
               {CAPABILITIES.map((c) => (
-                <View key={c.label} style={styles.capPill}>
-                  <Ionicons name={c.icon} size={13} color={Theme.primary} />
-                  <Text style={styles.capText}>{c.label}</Text>
+                <View key={c.label} style={styles.capChip}>
+                  <Icon as={c.icon} size="sm" color={F.solid} weight="duotone" />
+                  <Text style={styles.capChipText}>{c.label}</Text>
                 </View>
               ))}
             </View>
-          </View>
+          </Enter>
 
           <View style={styles.suggestSection}>
-            <Text style={styles.suggestHeader}>TRY ASKING</Text>
-            {SUGGESTIONS.map((s) => (
-              <TouchableOpacity
-                key={s.query}
-                style={styles.suggestCard}
-                activeOpacity={0.75}
-                onPress={() => send(s.query)}
-              >
-                <View style={styles.suggestIconBox}>
-                  <Ionicons name={s.icon} size={18} color={Theme.primary} />
-                </View>
-                <Text style={styles.suggestText}>{s.title}</Text>
-                <Ionicons name="arrow-forward" size={16} color={Theme.textMuted} />
-              </TouchableOpacity>
-            ))}
+            <Enter index={1} style={styles.suggestHeaderRow}>
+              <Icon as={Lightbulb} size="sm" color={Palette.amber700} weight="duotone" />
+              <Text style={styles.suggestHeader}>Try asking</Text>
+            </Enter>
+            <View style={styles.suggestGroup}>
+              {SUGGESTIONS.map((s, i) => (
+                <Enter key={s.query} index={i + 2}>
+                  <PressableScale
+                    scaleTo={0.985}
+                    style={[styles.suggestRow, i > 0 && styles.suggestRowBorder]}
+                    onPress={() => send(s.query)}
+                    accessibilityRole="button"
+                    accessibilityLabel={s.title}
+                  >
+                    <Icon as={s.icon} size={24} color={s.color} weight="duotone" />
+                    <Text style={styles.suggestText}>{s.title}</Text>
+                    <Glyph name="chevron" size={14} color={Theme.textMuted} />
+                  </PressableScale>
+                </Enter>
+              ))}
+            </View>
           </View>
         </ScrollView>
       ) : (
@@ -216,6 +210,7 @@ export default function ChatScreen() {
           keyExtractor={(m) => m.id}
           contentContainerStyle={styles.list}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
           showsVerticalScrollIndicator={false}
           onContentSizeChange={() =>
             listRef.current?.scrollToEnd({ animated: true })
@@ -224,7 +219,7 @@ export default function ChatScreen() {
             const isLatestAssistant =
               index === messages.length - 1 && item.role === 'assistant';
             return (
-              <View>
+              <Enter index={0}>
                 <ChatBubble
                   message={item}
                   activeKey={activeKey}
@@ -239,36 +234,30 @@ export default function ChatScreen() {
                       contentContainerStyle={styles.chipRow}
                     >
                       {item.suggestedPrompts.map((p) => (
-                        <TouchableOpacity
+                        <PressableScale
                           key={p}
+                          scaleTo={0.95}
                           style={styles.chip}
-                          activeOpacity={0.75}
                           onPress={() => send(p)}
+                          accessibilityRole="button"
                         >
-                          <Ionicons
-                            name="chatbubble-outline"
-                            size={12}
-                            color={Theme.primary}
-                          />
+                          <Icon as={ChatCircleDots} size="sm" color={F.solid} weight="duotone" />
                           <Text style={styles.chipText}>{p}</Text>
-                        </TouchableOpacity>
+                        </PressableScale>
                       ))}
                     </ScrollView>
                   )}
-              </View>
+              </Enter>
             );
           }}
           ListFooterComponent={
             sending ? (
-              <View style={styles.typing}>
-                <View style={styles.typingAvatar}>
-                  <Ionicons name="sparkles" size={13} color={Theme.primary} />
+              <Enter index={0} style={styles.typing}>
+                <Icon as={Sparkle} size={22} color={F.solid} weight="duotone" style={styles.typingAvatar} />
+                <View style={styles.typingBubble} accessibilityLabel="Assistant is thinking">
+                  <TypingDots color={F.solid} />
                 </View>
-                <View style={styles.typingBubble}>
-                  <ActivityIndicator size="small" color={Theme.primary} />
-                  <Text style={styles.typingText}>Thinking...</Text>
-                </View>
-              </View>
+              </Enter>
             ) : null
           }
         />
@@ -283,6 +272,7 @@ export default function ChatScreen() {
         )}
         <View style={styles.composerPill}>
           <TextInput
+            accessibilityLabel="Message"
             style={styles.input}
             value={input}
             onChangeText={setInput}
@@ -292,17 +282,18 @@ export default function ChatScreen() {
             multiline
             textAlignVertical="center"
           />
-          <TouchableOpacity
-            style={[
-              styles.sendBtn,
-              (!input.trim() || sending) && styles.sendBtnDisabled,
-            ]}
+          <PressableScale
+            scaleTo={0.9}
+            style={(!input.trim() || sending) ? styles.sendBtnDisabled : undefined}
             onPress={() => send()}
             disabled={!input.trim() || sending}
-            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Send message"
           >
-            <Ionicons name="arrow-up" size={20} color={Theme.textWhite} />
-          </TouchableOpacity>
+            <LinearGradient colors={[F.from, F.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.sendBtn}>
+              <Icon as={ArrowUp} size="md" color={Theme.textWhite} weight="bold" />
+            </LinearGradient>
+          </PressableScale>
         </View>
       </View>
     </View>
@@ -310,39 +301,41 @@ export default function ChatScreen() {
 
   return (
     <View style={styles.root}>
-      <Stack.Screen
-        options={{
-          headerStyle: { backgroundColor: Theme.surface },
-          headerTintColor: Theme.textPrimary,
-          headerShadowVisible: true,
-          headerTitle: () => (
-            <View style={styles.headerTitleWrap}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
+        <PressableScale
+          scaleTo={0.92}
+          style={styles.backBtn}
+          onPress={() => router.back()}
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+        >
+          <Glyph name="back" size={18} color={Theme.textPrimary} weight={2} />
+        </PressableScale>
+        <View style={styles.headerTitleWrap}>
+          <Icon as={Sparkle} size={26} color={F.solid} weight="duotone" />
+          <View>
+            <Text style={styles.headerTitle}>UrSignAI Assistant</Text>
+            <View style={styles.onlineRow}>
               <View style={styles.onlineDot} />
-              <View>
-                <Text style={styles.headerTitle}>UrSignAI Assistant</Text>
-                <Text style={styles.headerSub}>PSL & App Helper</Text>
-              </View>
+              <Text style={styles.headerSub}>PSL & App Helper</Text>
             </View>
-          ),
-          headerRight: () =>
-            messages.length > 0 ? (
-              <TouchableOpacity
-                onPress={confirmClear}
-                hitSlop={10}
-                style={styles.newChatBtn}
-              >
-                <Ionicons name="create-outline" size={17} color={Theme.primary} />
-                <Text style={styles.newChatText}>New</Text>
-              </TouchableOpacity>
-            ) : null,
-        }}
-      />
+          </View>
+        </View>
+        {messages.length > 0 ? (
+          <TouchableOpacity onPress={confirmClear} hitSlop={10} style={styles.newChatBtn} accessibilityRole="button">
+            <Text style={styles.newChatText}>New chat</Text>
+          </TouchableOpacity>
+        ) : (
+          <View style={{ width: 64 }} />
+        )}
+      </View>
 
       {Platform.OS === 'ios' ? (
         <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior="padding"
-          keyboardVerticalOffset={90}
+          keyboardVerticalOffset={0}
         >
           {content}
         </KeyboardAvoidingView>
@@ -358,197 +351,90 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Theme.background },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 
-  headerTitleWrap: {
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    paddingHorizontal: 16,
+    paddingBottom: 10,
+    backgroundColor: Theme.background,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: Theme.border,
   },
-  onlineDot: {
-    width: 9,
-    height: 9,
-    borderRadius: 5,
-    backgroundColor: Theme.accentMint,
-  },
-  headerTitle: {
-    color: Theme.textPrimary,
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  headerSub: {
-    color: Theme.textSecondary,
-    fontSize: 11,
-    fontWeight: '500',
-  },
-  newChatBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: Theme.primaryLight,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 16,
-  },
-  newChatText: {
-    color: Theme.primary,
-    fontSize: 13,
-    fontWeight: '600',
-  },
-
-  empty: {
-    flexGrow: 1,
-    padding: 16,
-    paddingTop: 20,
-  },
-  heroCard: {
+  backBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: Theme.surface,
-    borderRadius: 20,
-    padding: 20,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Theme.border,
+    justifyContent: 'center',
     ...Theme.cardShadow,
   },
-  heroIconWrap: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: Theme.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-  },
-  heroTitle: {
-    color: Theme.textPrimary,
-    fontSize: 20,
-    fontWeight: '700',
-  },
-  heroSubtitle: {
-    color: Theme.textSecondary,
-    fontSize: 13.5,
-    textAlign: 'center',
-    marginTop: 6,
-    lineHeight: 20,
-  },
-  capRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-    gap: 8,
-    marginTop: 14,
-  },
-  capPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: Theme.primaryLight,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 12,
-  },
-  capText: {
-    color: Theme.primary,
-    fontSize: 12,
-    fontWeight: '600',
-  },
+  headerTitleWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  onlineRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 1 },
+  onlineDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Theme.accentMint },
+  headerTitle: { color: Theme.textPrimary, fontSize: 16, fontWeight: '600' },
+  headerSub: { color: Theme.textMuted, fontSize: 12 },
+  newChatBtn: { width: 64, minHeight: 44, alignItems: 'flex-end', justifyContent: 'center' },
+  newChatText: { color: F.solid, fontSize: 14, fontWeight: '600' },
 
-  suggestSection: {
-    marginTop: 20,
-    gap: 8,
-  },
-  suggestHeader: {
-    color: Theme.textMuted,
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.8,
-    marginLeft: 4,
-    marginBottom: 2,
-  },
-  suggestCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  empty: { flexGrow: 1, padding: 20, paddingTop: 24 },
+  heroCard: { paddingBottom: 4 },
+  heroEyebrow: { color: F.solid, fontSize: 13, fontWeight: '700', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
+  heroTitle: { color: Theme.textPrimary, fontSize: 28, lineHeight: 33, fontWeight: '700', letterSpacing: -0.6 },
+  heroSubtitle: { color: Theme.textSecondary, fontSize: 15, marginTop: 8, lineHeight: 22 },
+  capRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
+  capChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 4, marginRight: 8 },
+  capChipText: { color: Theme.textSecondary, fontSize: 14, fontWeight: '600' },
+
+  suggestSection: { marginTop: 28 },
+  suggestHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10, marginLeft: 2 },
+  suggestHeader: { color: Theme.textSecondary, fontSize: 13, fontWeight: '600' },
+  suggestGroup: {
     backgroundColor: Theme.surface,
-    borderWidth: 1,
-    borderColor: Theme.border,
-    borderRadius: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 11,
+    borderRadius: 22,
+    overflow: 'hidden',
     ...Theme.cardShadow,
   },
-  suggestIconBox: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: Theme.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
+  suggestRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 18, paddingVertical: 12,
+    minHeight: 60, backgroundColor: Theme.surface,
   },
-  suggestText: {
-    flex: 1,
-    color: Theme.textPrimary,
-    fontSize: 14,
-    fontWeight: '500',
-  },
+  suggestRowBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Theme.border },
+  suggestText: { flex: 1, color: Theme.textPrimary, fontSize: 15, fontWeight: '500', paddingRight: 10 },
 
   list: { padding: 14, paddingBottom: 10 },
-  chipRow: {
-    paddingLeft: 36,
-    paddingRight: 10,
-    paddingVertical: 6,
-    gap: 8,
-  },
+  chipRow: { paddingLeft: 38, paddingRight: 10, paddingVertical: 6, gap: 8 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
+    minHeight: 36,
     backgroundColor: Theme.surface,
-    borderRadius: 16,
+    borderRadius: 999,
     paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderWidth: 1,
-    borderColor: '#A7F3D0',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.border,
   },
-  chipText: {
-    color: Theme.primary,
-    fontSize: 13,
-    fontWeight: '600',
-  },
+  chipText: { color: Theme.textPrimary, fontSize: 13, fontWeight: '500' },
 
-  typing: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 6,
-  },
-  typingAvatar: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: Theme.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 8,
-  },
+  typing: { flexDirection: 'row', alignItems: 'center', marginTop: 6 },
+  typingAvatar: { marginRight: 8 },
   typingBubble: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
     backgroundColor: Theme.surface,
-    borderWidth: 1,
-    borderColor: Theme.border,
-    borderRadius: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-  },
-  typingText: {
-    color: Theme.textSecondary,
-    fontSize: 13,
+    borderRadius: 18,
+    borderBottomLeftRadius: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    ...Theme.cardShadow,
   },
 
   composerWrap: {
     paddingHorizontal: 12,
     paddingTop: 8,
     backgroundColor: Theme.background,
-    borderTopWidth: 1,
+    borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: Theme.border,
   },
   composerPill: {
@@ -556,12 +442,10 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     backgroundColor: Theme.surface,
     borderRadius: 26,
-    borderWidth: 1,
-    borderColor: Theme.border,
+    ...Theme.cardShadow,
     paddingLeft: 16,
     paddingRight: 6,
     paddingVertical: 6,
-    ...Theme.cardShadow,
   },
   input: {
     flex: 1,
@@ -572,21 +456,15 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === 'ios' ? 8 : 6,
     paddingBottom: Platform.OS === 'ios' ? 8 : 6,
     marginRight: 8,
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : null),
   },
-  counter: {
-    color: Theme.accentAmber,
-    fontSize: 11,
-    textAlign: 'right',
-    marginBottom: 4,
-    marginRight: 10,
-  },
+  counter: { color: Theme.textMuted, fontSize: 11, textAlign: 'right', marginBottom: 4, marginRight: 10 },
   sendBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: Theme.primary,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sendBtnDisabled: { opacity: 0.4 },
+  sendBtnDisabled: { opacity: 0.35 },
 });

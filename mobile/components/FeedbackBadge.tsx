@@ -1,16 +1,18 @@
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { FontSize, Radius, Spacing } from "../constants/app-theme";
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { CheckCircle, WarningCircle, XCircle } from 'phosphor-react-native';
+import { Palette, Theme } from '@/constants/theme';
+import { Icon } from '@/components/ui/Icon';
 
 interface FeedbackBadgeProps {
-  band: "green" | "amber" | "red";
+  band: 'green' | 'amber' | 'red';
   confidence: number; // 0-1
 }
 
 const BAND_CONFIG = {
-  green: { label: "Great work!", color: "#2BC48A", text: "#071412" },
-  amber: { label: "Close — try again", color: "#F6B94A", text: "#071412" },
-  red: { label: "Not quite yet", color: "#D96A6A", text: "#FFFFFF" },
+  green: { label: 'Great work!', icon: CheckCircle, fg: Theme.success, bg: Theme.successLight },
+  amber: { label: 'Close — try again', icon: WarningCircle, fg: Theme.warning, bg: Theme.warningLight },
+  red: { label: 'Not quite yet', icon: XCircle, fg: Palette.rose600, bg: Palette.rose50 },
 };
 
 export default function FeedbackBadge({ band, confidence }: FeedbackBadgeProps) {
@@ -18,29 +20,26 @@ export default function FeedbackBadge({ band, confidence }: FeedbackBadgeProps) 
   const confidencePercent = Math.round(confidence * 100);
 
   return (
-    <View style={[styles.container, { backgroundColor: config.color }]}>
-      <Text style={[styles.label, { color: config.text }]}>{config.label}</Text>
-      <Text style={[styles.confidence, { color: config.text }]}>{confidencePercent}% confident</Text>
+    <View style={[styles.container, { backgroundColor: config.bg }]} accessibilityLabel={`${config.label}, ${confidencePercent}% confident`}>
+      <Icon as={config.icon} size="lg" color={config.fg} weight="fill" />
+      <View>
+        <Text style={[styles.label, { color: config.fg }]}>{config.label}</Text>
+        <Text style={styles.confidence}>{confidencePercent}% confident</Text>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: Radius?.md ?? 12,
-    padding: Spacing?.md ?? 16,
-    alignItems: "center",
-    marginVertical: Spacing?.sm ?? 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderRadius: 18,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    marginVertical: 8,
   },
-  label: {
-    fontSize: FontSize?.lg ?? 20,
-    fontWeight: "700",
-    color: "#FFFFFF",
-  },
-  confidence: {
-    fontSize: FontSize?.sm ?? 14,
-    color: "#FFFFFF",
-    marginTop: 4,
-    opacity: 0.9,
-  },
+  label: { fontSize: 17, fontWeight: '700', letterSpacing: -0.2 },
+  confidence: { fontSize: 13, color: Theme.textSecondary, marginTop: 2, fontVariant: ['tabular-nums'] },
 });

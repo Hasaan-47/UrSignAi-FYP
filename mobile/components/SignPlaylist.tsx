@@ -1,8 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { Ionicons } from '@expo/vector-icons';
+import { Feature, Theme } from '../constants/theme';
+import { PressableScale } from './ui/PressableScale';
+
+const F = Feature.textToSign;
 import type { SignClip } from '../services/textToSignApi';
+import { ArrowCounterClockwise, Play, VideoCameraSlash } from 'phosphor-react-native';
+import { Icon } from './ui/Icon';
 
 type Props = { clips: SignClip[] };
 
@@ -49,7 +54,27 @@ export default function SignPlaylist({ clips }: Props) {
     if (playable.length) goTo(0);
   }, [clips]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!playable.length) return null;
+  if (!playable.length) {
+    // Matches found but no clips available yet: still list the matched signs.
+    if (!clips.length) return null;
+    return (
+      <View style={styles.wrap}>
+        <View style={[styles.videoBox, styles.emptyBox]}>
+          <Icon as={VideoCameraSlash} size={40} color="rgba(255,255,255,0.85)" weight="duotone" style={{ marginBottom: 10 }} />
+          <Text style={styles.emptyTitle}>Videos unavailable</Text>
+          <Text style={styles.emptySub}>The matched signs are listed below.</Text>
+        </View>
+        <View style={styles.chipsWrap}>
+          {clips.map((c, i) => (
+            <View key={`${c.sign_id}-${i}`} style={styles.chip}>
+              <Text style={styles.chipText}>{c.display_name ?? c.word}</Text>
+              {!!c.urdu_word && <Text style={styles.chipUrdu}>{c.urdu_word}</Text>}
+            </View>
+          ))}
+        </View>
+      </View>
+    );
+  }
   const current = playable[index];
 
   return (
@@ -78,22 +103,26 @@ export default function SignPlaylist({ clips }: Props) {
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {playable.map((c, i) => (
-          <TouchableOpacity
+          <PressableScale
             key={`${c.sign_id}-${i}`}
+            scaleTo={0.95}
             onPress={() => goTo(i)}
             style={[styles.chip, i === index && styles.chipActive]}
+            accessibilityRole="button"
+            accessibilityState={{ selected: i === index }}
           >
+            {i === index && <Play size={12} color="#FFFFFF" weight="fill" />}
             <Text style={[styles.chipText, i === index && styles.chipTextActive]}>
               {c.display_name ?? c.word}
             </Text>
-          </TouchableOpacity>
+          </PressableScale>
         ))}
       </ScrollView>
 
-      <TouchableOpacity style={styles.replay} onPress={() => goTo(0)}>
-        <Ionicons name={finished ? 'refresh' : 'play-skip-back'} size={18} color="#fff" />
+      <PressableScale scaleTo={0.95} style={styles.replay} onPress={() => goTo(0)} accessibilityRole="button">
+        <Icon as={ArrowCounterClockwise} size="sm" color={F.solid} weight="bold" />
         <Text style={styles.replayText}>{finished ? 'Replay all' : 'Restart'}</Text>
-      </TouchableOpacity>
+      </PressableScale>
     </View>
   );
 }
@@ -101,8 +130,8 @@ export default function SignPlaylist({ clips }: Props) {
 const styles = StyleSheet.create({
   wrap: { marginTop: 16 },
   videoBox: {
-    backgroundColor: '#000',
-    borderRadius: 16,
+    backgroundColor: Theme.camera,
+    borderRadius: 22,
     overflow: 'hidden',
     aspectRatio: 3 / 4,
     width: '100%',
@@ -110,37 +139,46 @@ const styles = StyleSheet.create({
   video: { width: '100%', height: '100%' },
   counter: {
     position: 'absolute',
-    top: 10,
-    right: 10,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    top: 12,
+    right: 12,
+    backgroundColor: Theme.cameraGlass,
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 12,
+    borderRadius: 999,
   },
-  counterText: { color: '#fff', fontSize: 12, fontWeight: '600' },
-  labelBox: { alignItems: 'center', marginTop: 14 },
-  english: { color: '#fff', fontSize: 20, fontWeight: '700' },
-  urdu: { color: '#7dd3fc', fontSize: 24, marginTop: 4 },
-  translit: { color: '#9ca3af', fontSize: 14, marginTop: 2 },
+  counterText: { color: '#FFFFFF', fontSize: 12, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  labelBox: { alignItems: 'center', marginTop: 16 },
+  english: { color: Theme.textPrimary, fontSize: 24, fontWeight: '700', letterSpacing: -0.4 },
+  urdu: { color: Theme.textSecondary, fontSize: 22, marginTop: 4 },
+  translit: { color: Theme.textMuted, fontSize: 14, marginTop: 2 },
   chips: { paddingVertical: 14, gap: 8 },
+  emptyBox: { aspectRatio: 16 / 10, alignItems: 'center', justifyContent: 'center' },
+  emptyTitle: { color: '#FFFFFF', fontSize: 15, fontWeight: '600' },
+  emptySub: { color: Theme.onCameraMuted, fontSize: 13, marginTop: 4 },
+  chipsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  chipUrdu: { color: Theme.textMuted, fontSize: 13 },
   chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    minHeight: 40,
     paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
-    backgroundColor: '#1f2937',
+    borderRadius: 999,
+    backgroundColor: Theme.surface,
+    ...Theme.cardShadow,
   },
-  chipActive: { backgroundColor: '#2563eb' },
-  chipText: { color: '#9ca3af', fontSize: 14 },
-  chipTextActive: { color: '#fff', fontWeight: '600' },
+  chipActive: { backgroundColor: F.solid },
+  chipText: { color: Theme.textSecondary, fontSize: 14 },
+  chipTextActive: { color: '#FFFFFF', fontWeight: '600' },
   replay: {
     flexDirection: 'row',
-    alignSelf: 'center',
     alignItems: 'center',
-    gap: 8,
-    backgroundColor: '#374151',
-    paddingHorizontal: 18,
-    paddingVertical: 10,
-    borderRadius: 24,
+    gap: 6,
+    minHeight: 44,
+    alignSelf: 'center',
+    backgroundColor: F.tint,
+    paddingHorizontal: 20,
+    borderRadius: 999,
   },
-  replayText: { color: '#fff', fontWeight: '600' },
+  replayText: { color: F.solid, fontWeight: '700' },
 });

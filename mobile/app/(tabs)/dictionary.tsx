@@ -13,11 +13,18 @@ import {
   Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Glyph } from '@/components/ui/Glyph';
+import { MagnifyingGlass, Play, X, SmileySad } from 'phosphor-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Icon } from '@/components/ui/Icon';
+import { Enter } from '@/components/ui/Motion';
+import { PressableScale } from '@/components/ui/PressableScale';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getAllSigns, searchSigns, getCategories, Sign } from '@/services/signsApi';
 import { supabase } from '@/lib/supabase';
-import { Theme } from '@/constants/theme';
+import { Feature, Theme } from '@/constants/theme';
+
+const F = Feature.dictionary;
 
 export default function DictionaryScreen() {
   const router = useRouter();
@@ -28,7 +35,6 @@ export default function DictionaryScreen() {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [searchFocused, setSearchFocused] = useState(false);
-  const [savedSigns, setSavedSigns] = useState<Set<string>>(new Set());
   const [userInitial, setUserInitial] = useState('U');
 
   // Sirf sabse naya request apna result dikhaye
@@ -80,15 +86,6 @@ export default function DictionaryScreen() {
     loadSigns(category);
   };
 
-  const toggleSaved = (id: string) => {
-    setSavedSigns((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
-
   const handleSearch = useCallback(async (text: string) => {
     const myId = ++requestId.current;
     setQuery(text);
@@ -114,6 +111,7 @@ export default function DictionaryScreen() {
         data={signs}
         keyExtractor={(item) => item.id}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.listContent,
@@ -125,33 +123,36 @@ export default function DictionaryScreen() {
         ListHeaderComponent={
           <View style={styles.headerContainer}>
             {/* Top Bar */}
-            <View style={styles.topBar}>
+            <Enter index={0} style={styles.topBar}>
               <TouchableOpacity
-                style={styles.menuBtn}
-                activeOpacity={0.7}
+                style={styles.backBtn}
+                activeOpacity={0.6}
                 onPress={() => router.push('/(tabs)')}
+                accessibilityLabel="Back"
               >
-                <Ionicons name="arrow-back" size={20} color={Theme.textPrimary} />
+                <Glyph name="back" size={16} color={Theme.textPrimary} />
               </TouchableOpacity>
-              <Text style={styles.navTitle}>PSL Dictionary</Text>
               <View style={styles.profileBtn}>
                 <Text style={styles.profileBtnText}>{userInitial}</Text>
               </View>
-            </View>
+            </Enter>
 
-            <Text style={styles.greetingDesc}>
-              Search the PSL vocabulary in English or Urdu and watch how each sign is performed
-            </Text>
+            <Enter index={1}>
+              <View style={styles.titleRow}>
+                <LinearGradient colors={[F.from, F.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.titleAccent} />
+                <Text style={styles.eyebrow}>Pakistan Sign Language</Text>
+              </View>
+              <Text style={styles.navTitle}>Dictionary</Text>
+              <Text style={styles.greetingDesc}>
+                Search the PSL vocabulary in English or Urdu and watch how each sign is performed
+              </Text>
+            </Enter>
 
-            {/* Search Bar */}
-            <View style={[styles.searchBar, searchFocused && styles.searchBarFocused]}>
-              <Ionicons
-                name="search"
-                size={20}
-                color={searchFocused ? Theme.primary : Theme.textMuted}
-                style={styles.searchIcon}
-              />
+            {/* Search Field */}
+            <Enter index={2} style={[styles.searchBar, searchFocused && styles.searchBarFocused]}>
+              <Icon as={MagnifyingGlass} size="md" color={searchFocused ? F.solid : Theme.textMuted} style={{ marginRight: 10 }} />
               <TextInput
+                accessibilityLabel="Search signs"
                 style={styles.searchInput}
                 placeholder="Search English or اردو (e.g. Help, مدد)"
                 placeholderTextColor={Theme.textMuted}
@@ -163,14 +164,14 @@ export default function DictionaryScreen() {
                 returnKeyType="search"
               />
               {query.length > 0 && (
-                <TouchableOpacity onPress={() => handleSearch('')} hitSlop={12}>
-                  <Ionicons name="close-circle" size={20} color={Theme.textMuted} />
+                <TouchableOpacity onPress={() => handleSearch('')} hitSlop={12} accessibilityRole="button" accessibilityLabel="Clear search" style={styles.clearBtn}>
+                  <Icon as={X} size="sm" color={Theme.textSecondary} weight="bold" />
                 </TouchableOpacity>
               )}
-            </View>
+            </Enter>
 
             {/* Category Filter Chips */}
-            <View style={styles.chipScrollContainer}>
+            <Enter index={3} style={styles.chipScrollContainer}>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -181,105 +182,77 @@ export default function DictionaryScreen() {
                   const isActive =
                     item === 'All' ? activeCategory === null : activeCategory === item;
                   return (
-                    <TouchableOpacity
+                    <PressableScale
                       key={item}
+                      scaleTo={0.95}
                       onPress={() => handleCategoryPress(item === 'All' ? null : item)}
-                      activeOpacity={0.8}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: isActive }}
                       style={[styles.chip, isActive ? styles.chipActive : styles.chipInactive]}
                     >
-                      <Text
-                        style={[
-                          styles.chipText,
-                          isActive ? styles.chipTextActive : styles.chipTextInactive,
-                        ]}
-                      >
+                      <Text style={[styles.chipText, isActive ? styles.chipTextActive : styles.chipTextInactive]}>
                         {item}
                       </Text>
-                    </TouchableOpacity>
+                    </PressableScale>
                   );
                 })}
               </ScrollView>
-            </View>
+            </Enter>
 
             {/* Results Count Header */}
             <View style={styles.resultsRow}>
-              <Text style={styles.resultsCategory}>
-                {activeCategory ?? (query ? `Results for "${query}"` : 'All Signs')}
+              <Text style={styles.resultsCategory} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                {activeCategory ?? (query ? `Results for "${query}"` : 'All signs')}
               </Text>
-              <View style={styles.resultsBadge}>
-                <Text style={styles.resultsCount}>{signs.length} signs</Text>
-              </View>
+              <Text style={styles.resultsCount}>{signs.length} signs</Text>
             </View>
           </View>
         }
         ListEmptyComponent={
           loading ? (
             <View style={styles.loadingBox}>
-              <ActivityIndicator size="large" color={Theme.primary} />
-              <Text style={styles.loadingText}>Fetching PSL vocabulary...</Text>
+              <ActivityIndicator size="small" color={Theme.primary} />
+              <Text style={styles.loadingText}>Fetching PSL vocabulary…</Text>
             </View>
           ) : (
             <View style={styles.emptyBox}>
-              <View style={styles.emptyIconCircle}>
-                <Ionicons name="search-outline" size={32} color={Theme.textMuted} />
-              </View>
+              <Icon as={SmileySad} size={44} color={Theme.textMuted} weight="duotone" style={{ marginBottom: 12 }} />
               <Text style={styles.emptyTitle}>No signs found</Text>
               <Text style={styles.emptySubtitle}>Try a different word or category</Text>
             </View>
           )
         }
-        renderItem={({ item }) => {
-          const isSaved = savedSigns.has(item.id);
+        renderItem={({ item, index }) => {
+          const first = index === 0;
+          const last = index === signs.length - 1;
           return (
-            <TouchableOpacity
-              style={styles.card}
-              activeOpacity={0.82}
+            <PressableScale
+              scaleTo={0.985}
+              style={[styles.row, first && styles.rowFirst, last && styles.rowLast]}
               onPress={() => router.push(`/dictionary/${item.id}`)}
+              accessibilityRole="button"
+              accessibilityLabel={`${item.display_name}, ${item.category || 'Vocabulary'}. Watch sign`}
             >
-              <View style={styles.cardMain}>
-                <View style={styles.cardHeaderRow}>
-                  <Text style={styles.cardTitle}>{item.display_name}</Text>
-                  <TouchableOpacity
-                    onPress={() => toggleSaved(item.id)}
-                    hitSlop={12}
-                    style={styles.bookmarkButton}
-                  >
-                    <Ionicons
-                      name={isSaved ? 'bookmark' : 'bookmark-outline'}
-                      size={22}
-                      color={isSaved ? Theme.accentAmber : Theme.textMuted}
-                    />
-                  </TouchableOpacity>
-                </View>
-
-                {/* Urdu + Roman Urdu */}
+              <View style={styles.rowMain}>
+                <Text style={styles.cardTitle}>{item.display_name}</Text>
                 {!!item.urdu_word && (
-                  <View style={styles.urduRow}>
-                    <Text style={styles.urduText}>{item.urdu_word}</Text>
-                    {!!item.transliteration && (
-                      <Text style={styles.translitText}>• {item.transliteration}</Text>
-                    )}
-                  </View>
+                  <Text style={styles.urduText}>
+                    {item.urdu_word}
+                    {!!item.transliteration && <Text style={styles.translitText}>{`  ${item.transliteration}`}</Text>}
+                  </Text>
                 )}
-
-                {/* Tags Row — only real fields, no fabricated data */}
-                <View style={styles.tagsRow}>
-                  <View style={styles.tagPill}>
-                    <Text style={styles.tagPillText}>{item.category || 'Vocabulary'}</Text>
+                <View style={styles.rowMeta}>
+                  <View style={styles.tag}>
+                    <Text style={styles.tagText}>{item.category || 'Vocabulary'}</Text>
                   </View>
-
-                  {item.variant > 1 && (
-                    <View style={[styles.tagPill, styles.tagVariant]}>
-                      <Text style={[styles.tagPillText, { color: '#7C3AED' }]}>v{item.variant}</Text>
-                    </View>
-                  )}
+                  {item.variant > 1 && <Text style={styles.variantText}>Variant {item.variant}</Text>}
                 </View>
               </View>
-
-              <View style={styles.chevronBox}>
-                <Ionicons name="play-circle-outline" size={26} color={Theme.primary} />
+              <View style={styles.playBtn}>
+                <Play size={26} color={F.solid} weight="duotone" />
               </View>
-            </TouchableOpacity>
+              {!last && <View style={styles.rowSeparator} />}
+            </PressableScale>
           );
         }}
       />
@@ -288,253 +261,81 @@ export default function DictionaryScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Theme.background,
-  },
-  listContent: {
-    paddingHorizontal: 16,
-  },
-  headerContainer: {
-    marginBottom: 12,
-  },
-  topBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  menuBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: Theme.surface,
-    borderWidth: 1,
-    borderColor: Theme.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...Theme.cardShadow,
-  },
-  navTitle: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: Theme.textPrimary,
-    letterSpacing: 0.2,
+  container: { flex: 1, backgroundColor: Theme.background },
+  listContent: { paddingHorizontal: 20 },
+  headerContainer: { marginBottom: 4 },
+
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
+  backBtn: {
+    width: 44, height: 44, borderRadius: 22, backgroundColor: Theme.surface,
+    alignItems: 'center', justifyContent: 'center', ...Theme.cardShadow,
   },
   profileBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: Theme.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: Theme.border,
+    width: 44, height: 44, borderRadius: 22, backgroundColor: Theme.textPrimary,
+    alignItems: 'center', justifyContent: 'center',
   },
-  profileBtnText: {
-    color: Theme.primary,
-    fontSize: 14,
-    fontWeight: '800',
-  },
-  greetingDesc: {
-    color: Theme.textSecondary,
-    fontSize: 13,
-    fontWeight: '500',
-    lineHeight: 18,
-    marginTop: 4,
-    marginBottom: 16,
-  },
+  profileBtnText: { fontSize: 15, fontWeight: '600', color: '#FFFFFF' },
+
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
+  titleAccent: { width: 18, height: 4, borderRadius: 2 },
+  eyebrow: { fontSize: 13, fontWeight: '700', color: F.solid, textTransform: 'uppercase', letterSpacing: 0.6 },
+  navTitle: { fontSize: 30, lineHeight: 36, fontWeight: '700', color: Theme.textPrimary, letterSpacing: -0.6 },
+  greetingDesc: { fontSize: 14, color: Theme.textSecondary, lineHeight: 20, marginTop: 6, marginBottom: 18 },
+
   searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: Theme.surface,
-    borderRadius: 16,
-    paddingHorizontal: 14,
-    height: 50,
-    borderWidth: 1,
-    borderColor: Theme.border,
-    marginBottom: 14,
-    ...Theme.cardShadow,
+    flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.surface,
+    borderRadius: 14, borderWidth: 1.5, borderColor: 'transparent',
+    paddingHorizontal: 14, height: 52, ...Theme.cardShadow,
   },
-  searchBarFocused: {
-    borderColor: Theme.primary,
-    borderWidth: 1.5,
-  },
-  searchIcon: {
-    marginRight: 8,
-  },
+  searchBarFocused: { borderColor: F.solid },
   searchInput: {
-    flex: 1,
-    fontSize: 14,
-    color: Theme.textPrimary,
-    fontWeight: '600',
-    paddingVertical: 10,
+    flex: 1, fontSize: 15, color: Theme.textPrimary, height: '100%',
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : null),
   },
-  chipScrollContainer: {
-    height: 40,
-    marginBottom: 16,
-  },
-  chipScrollContent: {
-    alignItems: 'center',
-    paddingRight: 10,
-    gap: 8,
-  },
-  chip: {
-    paddingHorizontal: 16,
-    height: 36,
-    borderRadius: 18,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  chipActive: {
-    backgroundColor: Theme.primary,
-  },
-  chipInactive: {
-    backgroundColor: Theme.surface,
-    borderWidth: 1,
-    borderColor: Theme.border,
-  },
-  chipText: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  chipTextActive: {
-    color: '#FFFFFF',
-  },
-  chipTextInactive: {
-    color: Theme.textSecondary,
-  },
+  clearBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
+
+  chipScrollContainer: { marginTop: 14, marginHorizontal: -20 },
+  chipScrollContent: { paddingHorizontal: 20, gap: 8 },
+  chip: { paddingHorizontal: 16, minHeight: 40, justifyContent: 'center', borderRadius: 999, borderWidth: 1 },
+  chipActive: { backgroundColor: F.solid, borderColor: F.solid },
+  chipInactive: { backgroundColor: Theme.surface, borderColor: Theme.border },
+  chipText: { fontSize: 13 },
+  chipTextActive: { color: '#FFFFFF', fontWeight: '600' },
+  chipTextInactive: { color: Theme.textSecondary, fontWeight: '500' },
+
   resultsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10,
-    paddingHorizontal: 2,
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline',
+    marginTop: 24, marginBottom: 10, gap: 12,
   },
   resultsCategory: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: Theme.textPrimary,
+    flex: 1, fontSize: 12, fontWeight: '600', color: Theme.textMuted,
+    letterSpacing: 1, textTransform: 'uppercase',
   },
-  resultsBadge: {
-    backgroundColor: Theme.primaryLight,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
+  resultsCount: { fontSize: 12, fontWeight: '500', color: Theme.textMuted, fontVariant: ['tabular-nums'] },
+
+  row: {
+    flexDirection: 'row', alignItems: 'center', backgroundColor: Theme.surface,
+    paddingVertical: 14, paddingHorizontal: 18, minHeight: 68,
   },
-  resultsCount: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: Theme.primary,
+  rowFirst: { borderTopLeftRadius: 22, borderTopRightRadius: 22 },
+  rowLast: { borderBottomLeftRadius: 22, borderBottomRightRadius: 22 },
+  rowSeparator: {
+    position: 'absolute', left: 18, right: 0, bottom: 0,
+    height: StyleSheet.hairlineWidth, backgroundColor: Theme.border,
   },
-  loadingBox: {
-    paddingVertical: 60,
-    alignItems: 'center',
-    gap: 12,
-  },
-  loadingText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: Theme.textMuted,
-  },
-  emptyBox: {
-    paddingVertical: 60,
-    alignItems: 'center',
-  },
-  emptyIconCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: Theme.surfaceAlt,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-  },
-  emptyTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: Theme.textPrimary,
-    marginBottom: 4,
-  },
-  emptySubtitle: {
-    fontSize: 13,
-    color: Theme.textMuted,
-    textAlign: 'center',
-    paddingHorizontal: 30,
-  },
-  card: {
-    backgroundColor: Theme.surface,
-    borderRadius: 20,
-    padding: 16,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Theme.border,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    ...Theme.cardShadow,
-  },
-  cardMain: {
-    flex: 1,
-  },
-  cardHeaderRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 2,
-  },
-  cardTitle: {
-    fontSize: 17,
-    fontWeight: '800',
-    color: Theme.textPrimary,
-  },
-  bookmarkButton: {
-    padding: 4,
-    marginRight: 8,
-  },
-  urduRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 2,
-  },
-  urduText: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: Theme.primary,
-    writingDirection: 'rtl',
-  },
-  translitText: {
-    fontSize: 12,
-    color: Theme.textMuted,
-    fontStyle: 'italic',
-  },
-  tagsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    flexWrap: 'wrap',
-    marginTop: 8,
-  },
-  tagPill: {
-    backgroundColor: Theme.surfaceAlt,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  tagPillText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: Theme.textSecondary,
-    letterSpacing: 0.3,
-  },
-  tagVariant: {
-    backgroundColor: '#F5F3FF',
-  },
-  chevronBox: {
-    paddingLeft: 8,
-  },
+  rowMain: { flex: 1, paddingRight: 12 },
+  rowMeta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+  tag: {},
+  tagText: { fontSize: 12, fontWeight: '700', color: F.solid, textTransform: 'uppercase', letterSpacing: 0.5 },
+  variantText: { fontSize: 12, color: Theme.textMuted },
+  cardTitle: { fontSize: 17, fontWeight: '600', color: Theme.textPrimary, letterSpacing: -0.2 },
+  urduText: { fontSize: 15, color: Theme.textSecondary, marginTop: 3 },
+  translitText: { fontSize: 13, color: Theme.textMuted },
+  playBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+
+  loadingBox: { alignItems: 'center', paddingVertical: 48, gap: 10 },
+  loadingText: { fontSize: 13, color: Theme.textMuted },
+  emptyBox: { alignItems: 'center', paddingVertical: 48 },
+  emptyTitle: { fontSize: 17, fontWeight: '600', color: Theme.textPrimary },
+  emptySubtitle: { fontSize: 14, color: Theme.textSecondary, marginTop: 4 },
 });

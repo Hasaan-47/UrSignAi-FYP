@@ -1,28 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { CameraType, CameraView, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
 import { VideoView, useVideoPlayer } from 'expo-video';
-import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppColors, FontSize, Radius, Spacing } from '../../constants/app-theme';
+import {
+  ArrowClockwise, ArrowLeft, ArrowRight, Camera, CameraRotate, CheckCircle, HandPalm, Lightbulb, Lightning,
+  LightningSlash, PlayCircle, VideoCamera, Warning, XCircle,
+} from 'phosphor-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Feature, Palette, Theme } from '@/constants/theme';
+import { Enter, Pop, PulseRing, haptic } from '@/components/ui/Motion';
+import { Glyph } from '@/components/ui/Glyph';
+import { Icon, IconTile } from '@/components/ui/Icon';
+import { PressableScale } from '@/components/ui/PressableScale';
 import FeedbackBadge from '../../components/FeedbackBadge';
 import MasteryPill from '../../components/MasteryPill';
 import { predictSignFromVideo, PredictionResult } from '../../services/predictApi';
 import { logAttempt, formatWord, AttemptResponse } from '../../services/learningApi';
 
 const RECORDING_DURATION_MS = 2500;
-const MINT_BORDER = '#BFE8D4';
 
 type Phase = 'idle' | 'recording' | 'analyzing' | 'result';
 type Step = 'watch' | 'camera';
@@ -100,6 +98,7 @@ export default function ChallengeScreen() {
     if (!cameraRef.current || phase !== 'idle') return;
 
     try {
+      haptic.record();
       setPhase('recording');
       const recordPromise = cameraRef.current.recordAsync({
         maxDuration: Math.ceil(RECORDING_DURATION_MS / 1000),
@@ -122,6 +121,8 @@ export default function ChallengeScreen() {
       try {
         const saved = await logAttempt(signId, result.predicted_word, result.confidence);
         setAttempt(saved);
+        if (saved.is_correct) haptic.success();
+        else haptic.warning();
       } catch (e: any) {
         setSaveError(e?.message ?? 'Could not save this attempt.');
       }
@@ -142,26 +143,26 @@ export default function ChallengeScreen() {
     return (
       <View style={[styles.permissionWrap, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <View style={styles.permissionIcon}>
-          <Ionicons name="videocam" size={44} color={AppColors.primary} />
-        </View>
+        <Icon as={Camera} size={64} color={Feature.learn.solid} weight="duotone" style={{ marginBottom: 20 }} />
         <Text style={styles.permissionTitle}>Camera access needed</Text>
         <Text style={styles.permissionDesc}>
           We need your camera to check your sign. Clips are sent securely to our server, processed in
           memory, and never stored. Audio is muted and never used.
         </Text>
-        <TouchableOpacity
-          style={styles.primaryBtn}
+        <PressableScale
+          scaleTo={0.97}
+          style={[styles.primaryBtn, { alignSelf: 'stretch' }]}
           onPress={async () => {
             await requestPermission();
             await requestMicPermission();
           }}
+          accessibilityRole="button"
         >
           <Text style={styles.primaryBtnText}>Grant permissions</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.linkBtn} onPress={() => router.back()}>
+        </PressableScale>
+        <Pressable style={styles.linkBtn} onPress={() => router.back()} accessibilityRole="button">
           <Text style={styles.linkBtnText}>Go back</Text>
-        </TouchableOpacity>
+        </Pressable>
       </View>
     );
   }
@@ -169,7 +170,7 @@ export default function ChallengeScreen() {
   const busy = phase === 'recording' || phase === 'analyzing';
 
   // =========================================================================
-  // STEP 2: FULL-SCREEN CAMERA VIEW (Edge-to-Edge like Practice Tab)
+  // STEP 2: FULL-SCREEN CAMERA VIEW
   // =========================================================================
   if (step === 'camera' && phase !== 'result') {
     return (
@@ -177,7 +178,6 @@ export default function ChallengeScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
 
-        {/* 1. True Full-Screen Edge-to-Edge Camera View */}
         {isFocused && (
           <CameraView
             ref={cameraRef}
@@ -190,67 +190,66 @@ export default function ChallengeScreen() {
           />
         )}
 
-        {/* 2. Top Floating Glass Header Bar */}
+        {/* Top bar */}
         <View style={[styles.floatingTopBar, { paddingTop: insets.top + 8 }]}>
-          <TouchableOpacity
+          <PressableScale
+            scaleTo={0.92}
             style={styles.glassCircleBtn}
             onPress={switchToWatch}
             disabled={busy}
-            activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityLabel="Back to reference video"
           >
-            <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
-          </TouchableOpacity>
+            <Glyph name="back" size={20} color={Theme.onCamera} weight={2} />
+          </PressableScale>
 
           <View style={styles.floatingCenterInfo}>
-            <Text style={styles.floatingSubTitle}>TARGET SIGN</Text>
-            <Text style={styles.floatingTargetWord} numberOfLines={1}>
+            <Text style={styles.floatingSubTitle}>Target sign</Text>
+            <Text style={styles.floatingTargetWord} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
               {targetLabel}
             </Text>
           </View>
 
           <View style={styles.floatingStatusPill}>
-            <View
-              style={[
-                styles.floatingDot,
-                phase === 'recording' && styles.floatingDotRecording,
-              ]}
-            />
+            <View style={[styles.floatingDot, phase === 'recording' && styles.floatingDotRecording]} />
             <Text style={styles.floatingStatusText}>
-              {phase === 'recording' ? 'REC' : phase === 'analyzing' ? 'AI' : 'READY'}
+              {phase === 'recording' ? 'Rec' : phase === 'analyzing' ? 'Checking' : 'Ready'}
             </Text>
           </View>
         </View>
 
-        {/* 3. Top-Right Floating Camera Controls (Flip & Torch) */}
-        <View style={[styles.floatingControlsRight, { top: insets.top + 62 }]}>
-          <TouchableOpacity
+        {/* Camera controls */}
+        <View style={[styles.floatingControlsRight, { top: insets.top + 72 }]}>
+          <PressableScale
+            scaleTo={0.92}
             style={styles.glassCircleBtn}
             onPress={toggleFacing}
             disabled={busy}
-            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Flip camera"
           >
-            <Ionicons name="camera-reverse" size={22} color="#FFFFFF" />
-          </TouchableOpacity>
+            <Icon as={CameraRotate} size="md" color={Theme.onCamera} />
+          </PressableScale>
 
-          <TouchableOpacity
-            style={[
-              styles.glassCircleBtn,
-              torchEnabled && styles.glassCircleBtnActive,
-              facing === 'front' && styles.glassCircleBtnDisabled,
-            ]}
+          <PressableScale
+            scaleTo={0.92}
+            style={[styles.glassCircleBtn, torchEnabled && styles.glassBtnActive, facing === 'front' && styles.glassBtnDisabled]}
             onPress={() => setTorchEnabled((e) => !e)}
             disabled={facing === 'front' || busy}
-            activeOpacity={0.8}
+            accessibilityRole="switch"
+            accessibilityLabel="Torch"
+            accessibilityState={{ checked: torchEnabled, disabled: facing === 'front' || busy }}
           >
-            <Ionicons
-              name={torchEnabled ? 'flash' : 'flash-outline'}
-              size={20}
-              color={facing === 'front' ? 'rgba(255,255,255,0.4)' : '#FFFFFF'}
+            <Icon
+              as={torchEnabled ? Lightning : LightningSlash}
+              size="md"
+              color={torchEnabled ? Theme.textPrimary : Theme.onCamera}
+              weight={torchEnabled ? 'fill' : 'regular'}
             />
-          </TouchableOpacity>
+          </PressableScale>
         </View>
 
-        {/* 4. Full-Screen Wide Guide Brackets (92% W x 66% H) */}
+        {/* Guide frame */}
         <View style={styles.fullScreenGuideOverlay} pointerEvents="none">
           <View style={styles.wideGuideBox}>
             <View style={[styles.cornerBracket, styles.bracketTL]} />
@@ -259,63 +258,54 @@ export default function ChallengeScreen() {
             <View style={[styles.cornerBracket, styles.bracketBR]} />
 
             <View style={styles.centerTargetBadge}>
-              <Ionicons name="hand-right" size={15} color="#00F29D" />
+              <Icon as={HandPalm} size="sm" color={Theme.onCamera} />
               <Text style={styles.centerTargetBadgeText}>
-                {phase === 'recording' ? 'Recording Gesture' : `Sign "${targetLabel}" Here`}
+                {phase === 'recording' ? 'Recording' : `Sign “${targetLabel}” here`}
               </Text>
             </View>
           </View>
         </View>
 
-        {/* 5. Bottom Floating Action Controls */}
+        {/* Bottom controls */}
         <View style={[styles.floatingBottomSection, { paddingBottom: insets.bottom + 16 }]}>
-          {/* Status / Hint Card */}
-          <View style={styles.floatingHintCard}>
-            <Text style={styles.floatingHintText}>
-              {phase === 'recording'
-                ? 'Recording sign (2.5s)... keep going!'
-                : phase === 'analyzing'
-                ? `AI is verifying "${targetLabel}"...`
-                : `Align your hand inside brackets and tap record for "${targetLabel}"`}
-            </Text>
-          </View>
+          <Text style={styles.floatingHintText}>
+            {phase === 'recording'
+              ? 'Recording for 2.5 seconds — keep signing'
+              : phase === 'analyzing'
+              ? `Checking your “${targetLabel}”…`
+              : `Frame your hands, then tap record`}
+          </Text>
 
-          {/* Record Button Container */}
           <View style={styles.recordRow}>
+            <PulseRing active={phase === 'recording'} size={76} color={Theme.danger} />
             {phase === 'analyzing' ? (
               <View style={[styles.shutterButtonOuter, styles.shutterButtonAnalyzing]}>
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={Theme.onCamera} />
               </View>
             ) : (
-              <TouchableOpacity
-                style={[
-                  styles.shutterButtonOuter,
-                  phase === 'recording' && styles.shutterButtonOuterRecording,
-                ]}
+              <PressableScale
+                scaleTo={0.92}
+                style={[styles.shutterButtonOuter, phase === 'recording' && styles.shutterButtonOuterRecording]}
                 onPress={handleRecord}
                 disabled={busy}
-                activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel="Record sign"
               >
-                <View
-                  style={[
-                    styles.shutterButtonInner,
-                    phase === 'recording' && styles.shutterButtonInnerRecording,
-                  ]}
-                />
-              </TouchableOpacity>
+                <View style={[styles.shutterButtonInner, phase === 'recording' && styles.shutterButtonInnerRecording]} />
+              </PressableScale>
             )}
           </View>
 
-          {/* Quick Re-Watch Button */}
-          <TouchableOpacity
-            style={styles.reWatchBottomPill}
+          <Pressable
             onPress={switchToWatch}
             disabled={busy}
-            activeOpacity={0.8}
+            hitSlop={10}
+            style={({ pressed }) => [styles.reWatchBtn, pressed && { opacity: 0.6 }]}
+            accessibilityRole="button"
           >
-            <Ionicons name="play" size={13} color="#00F29D" />
-            <Text style={styles.reWatchBottomText}>Watch Reference Video</Text>
-          </TouchableOpacity>
+            <Icon as={PlayCircle} size="sm" color={Theme.onCamera} />
+            <Text style={styles.reWatchBottomText}>Watch reference video</Text>
+          </Pressable>
         </View>
       </View>
     );
@@ -324,94 +314,72 @@ export default function ChallengeScreen() {
   // =========================================================================
   // STEP 1 (WATCH VIDEO) OR STEP 3 (RESULT VIEW)
   // =========================================================================
+  const correct = !!attempt?.is_correct;
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ headerShown: false }} />
-      <StatusBar barStyle="dark-content" backgroundColor={AppColors.background} />
+      <StatusBar barStyle="dark-content" backgroundColor={Theme.background} />
 
       {/* Top bar */}
       <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
-        <TouchableOpacity
+        <PressableScale
+          scaleTo={0.94}
           style={styles.backBtn}
           onPress={() => router.back()}
           disabled={busy}
-          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Back"
         >
-          <Ionicons name="arrow-back" size={22} color={AppColors.textPrimary} />
-        </TouchableOpacity>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.topLabel}>
-            {step === 'watch' ? 'Step 1 • Watch Sign' : 'Step 2 • Practice Result'}
-          </Text>
-          <Text style={styles.topWord} numberOfLines={1}>
-            {targetLabel}
-          </Text>
-        </View>
-        <View style={styles.statusPill}>
-          <View
-            style={[
-              styles.dot,
-              phase === 'recording' && { backgroundColor: AppColors.danger },
-            ]}
-          />
-          <Text style={styles.statusText}>
-            {phase === 'result' ? 'DONE' : 'WATCH'}
-          </Text>
+          <Glyph name="back" size={20} color={Theme.textPrimary} weight={2} />
+        </PressableScale>
+        <View style={styles.stepPill}>
+          <Text style={styles.stepLabel}>{step === 'watch' && phase !== 'result' ? 'Step 1 of 2' : 'Step 2 of 2'}</Text>
         </View>
       </View>
 
       <ScrollView
-        contentContainerStyle={{
-          paddingHorizontal: Spacing.md,
-          paddingBottom: insets.bottom + 60,
-        }}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 60 }}
         showsVerticalScrollIndicator={false}
       >
+        <Text style={styles.eyebrow}>{phase === 'result' ? 'Result' : 'Watch the sign'}</Text>
+        <Text style={styles.pageTitle} numberOfLines={2}>
+          {targetLabel}
+        </Text>
+
         {phase === 'result' && prediction ? (
-          /* ================= STEP 3: RESULT SCREEN ================= */
-          <View style={styles.resultCard}>
-            {attempt ? (
-              <View style={styles.resultHeader}>
-                <View
-                  style={[
-                    styles.resultIcon,
-                    {
-                      backgroundColor: attempt.is_correct
-                        ? AppColors.primaryLight
-                        : AppColors.dangerLight,
-                    },
-                  ]}
-                >
-                  <Ionicons
-                    name={attempt.is_correct ? 'checkmark-circle' : 'close-circle'}
-                    size={38}
-                    color={attempt.is_correct ? AppColors.primary : AppColors.danger}
-                  />
-                </View>
-                <Text style={styles.resultTitle}>
-                  {attempt.is_correct ? 'Correct! Well Done' : 'Not quite yet'}
-                </Text>
-              </View>
-            ) : (
-              <View style={styles.resultHeader}>
-                <Text style={styles.resultTitle}>Result</Text>
-              </View>
+          /* ================= RESULT ================= */
+          <Pop style={styles.resultCard}>
+            {attempt && (
+              <LinearGradient
+                colors={correct ? [Feature.voice.from, Feature.voice.to] : [Feature.practice.from, Feature.practice.to]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.resultTopBar}
+              />
             )}
+            <View style={styles.resultHeader}>
+              {attempt ? (
+                <Icon as={correct ? CheckCircle : XCircle} size={34} color={correct ? Theme.success : Palette.rose600} weight="fill" />
+              ) : null}
+              <Text style={[styles.resultTitle, attempt && { color: correct ? Theme.success : Palette.rose600 }]}>
+                {attempt ? (correct ? 'Correct — well done' : 'Not quite yet') : 'Result'}
+              </Text>
+            </View>
 
-            <Text style={styles.resultLabel}>We Understood</Text>
+            <Text style={styles.resultLabel}>We understood</Text>
             <Text style={styles.resultWord}>{formatWord(prediction.predicted_word)}</Text>
-            <Text style={styles.resultTarget}>Target Sign: {targetLabel}</Text>
+            <Text style={styles.resultTarget}>Target: {targetLabel}</Text>
 
-            {/* If correct, show green badge. If mismatch, show clear amber badge */}
-            {attempt?.is_correct ? (
+            {correct ? (
               <FeedbackBadge band="green" confidence={prediction.confidence} />
             ) : (
               <View style={styles.mismatchBadge}>
-                <Ionicons name="alert-circle" size={22} color="#B45309" />
+                <Icon as={HandPalm} size="md" color={Palette.rose600} />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.mismatchTitle}>Sign Mismatch</Text>
+                  <Text style={styles.mismatchTitle}>Sign mismatch</Text>
                   <Text style={styles.mismatchSub}>
-                    The AI detected "{formatWord(prediction.predicted_word)}" ({Math.round(prediction.confidence * 100)}% match) instead of "{targetLabel}".
+                    Detected “{formatWord(prediction.predicted_word)}” at {Math.round(prediction.confidence * 100)}%
+                    confidence instead of “{targetLabel}”.
                   </Text>
                 </View>
               </View>
@@ -422,7 +390,7 @@ export default function ChallengeScreen() {
                 <Text style={styles.feedbackText}>{attempt.feedback}</Text>
                 <View style={styles.statsRow}>
                   <View style={styles.xpPill}>
-                    <Ionicons name="flash" size={14} color={AppColors.accentDark} />
+                    <Icon as={Lightning} size="xs" color={Theme.accentAmber} weight="fill" />
                     <Text style={styles.xpText}>+{attempt.xp_awarded} XP</Text>
                   </View>
                   <MasteryPill status={attempt.mastery_status} />
@@ -432,544 +400,200 @@ export default function ChallengeScreen() {
 
             {saveError && (
               <View style={styles.warnBox}>
-                <Ionicons name="warning" size={16} color={AppColors.accentDark} />
+                <Icon as={Warning} size="sm" color={Theme.warning} />
                 <Text style={styles.warnText}>
                   Your progress couldn't be saved ({saveError}). Check your connection.
                 </Text>
               </View>
             )}
-
-            {/* Action Buttons */}
-            <TouchableOpacity
-              style={[styles.primaryBtn, { marginTop: Spacing.lg, alignSelf: 'stretch' }]}
-              onPress={switchToCamera}
-              activeOpacity={0.88}
-            >
-              <Ionicons name="camera" size={18} color="#FFFFFF" />
-              <Text style={styles.primaryBtnText}>Try on Full Camera Again</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.secondaryBtn, { marginTop: 10 }]}
-              onPress={switchToWatch}
-              activeOpacity={0.85}
-            >
-              <Ionicons name="play-circle-outline" size={18} color={AppColors.primary} />
-              <Text style={[styles.secondaryBtnText, { color: AppColors.primary }]}>
-                Re-watch Reference Video
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.secondaryBtn, { marginTop: 8 }]}
-              onPress={() => router.back()}
-              activeOpacity={0.85}
-            >
-              <Text style={styles.secondaryBtnText}>Back to Level</Text>
-            </TouchableOpacity>
-          </View>
+          </Pop>
         ) : (
-          /* ================= STEP 1: WATCH VIDEO SCREEN ================= */
-          <View style={styles.flowSection}>
-            <Text style={styles.sectionLabel}>1. Watch & Memorize the Sign</Text>
+          /* ================= WATCH ================= */
+          <Enter index={0}>
             <View style={styles.videoCardLarge}>
               {videoUrl ? (
-                <VideoView
-                  player={player}
-                  style={styles.video}
-                  contentFit="contain"
-                  nativeControls={false}
-                />
+                <VideoView player={player} style={styles.video} contentFit="contain" nativeControls={false} />
               ) : (
                 <View style={[styles.video, styles.center]}>
-                  <Text style={styles.mutedText}>No video available</Text>
+                  <Icon as={VideoCamera} size="xl" color={Theme.onCameraMuted} />
+                  <Text style={styles.mutedText}>No reference video available</Text>
                 </View>
               )}
             </View>
 
             <View style={styles.tipCard}>
-              <View style={styles.tipHeaderRow}>
-                <Ionicons name="bulb-outline" size={20} color={AppColors.primary} />
-                <Text style={styles.tipTitle}>Practice Tips</Text>
+              <IconTile as={Lightbulb} tone="amber" size={32} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.tipTitle}>Practice tips</Text>
+                <Text style={styles.tipDesc}>
+                  Watch the signer's hand shapes, movement direction, and start-to-finish flow.
+                  Repeat the motion in the air a couple of times.
+                </Text>
               </View>
-              <Text style={styles.tipDesc}>
-                Watch the signer's hand shapes, movement direction, and start-to-finish flow.
-                Repeat the motion in the air a couple of times.
-              </Text>
             </View>
+          </Enter>
+        )}
 
-            <TouchableOpacity
-              style={[styles.primaryBtn, { marginTop: Spacing.lg }]}
-              onPress={switchToCamera}
-              activeOpacity={0.88}
-            >
-              <Ionicons name="videocam" size={20} color="#FFFFFF" />
-              <Text style={styles.primaryBtnText}>I'm Ready — Open Full Camera</Text>
-              <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
-            </TouchableOpacity>
-          </View>
+        {/* Actions */}
+        {phase === 'result' && prediction ? (
+          <>
+            <PressableScale scaleTo={0.97} style={[styles.primaryBtn, { marginTop: 24 }]} onPress={switchToCamera} accessibilityRole="button">
+              <Icon as={ArrowClockwise} size="sm" color={Theme.textWhite} weight="bold" />
+              <Text style={styles.primaryBtnText}>Try again</Text>
+            </PressableScale>
+            <PressableScale scaleTo={0.97} style={[styles.secondaryBtn, { marginTop: 10 }]} onPress={switchToWatch} accessibilityRole="button">
+              <Icon as={PlayCircle} size="md" color={Feature.learn.solid} />
+              <Text style={[styles.secondaryBtnText, { color: Feature.learn.solid }]}>Re-watch reference video</Text>
+            </PressableScale>
+            <PressableScale scaleTo={0.97} style={[styles.secondaryBtn, { marginTop: 10 }]} onPress={() => router.back()} accessibilityRole="button">
+              <Icon as={ArrowLeft} size="sm" color={Theme.textPrimary} />
+              <Text style={styles.secondaryBtnText}>Back to level</Text>
+            </PressableScale>
+          </>
+        ) : (
+          <PressableScale scaleTo={0.97} style={[styles.primaryBtn, { marginTop: 24 }]} onPress={switchToCamera} accessibilityRole="button">
+            <Icon as={Camera} size="md" color={Theme.textWhite} />
+            <Text style={styles.primaryBtnText}>I'm ready — open camera</Text>
+            <Icon as={ArrowRight} size="sm" color={Theme.textWhite} weight="bold" />
+          </PressableScale>
         )}
       </ScrollView>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: AppColors.background },
-  center: { alignItems: 'center', justifyContent: 'center' },
-  mutedText: { color: AppColors.textMuted, fontSize: FontSize.sm },
+const RECORD_RED = Theme.danger;
 
-  /* Full Screen Camera Styles */
-  fullScreenContainer: {
-    flex: 1,
-    backgroundColor: '#000000',
-  },
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: Theme.background },
+  center: { alignItems: 'center', justifyContent: 'center', gap: 8 },
+  mutedText: { color: Theme.onCameraMuted, fontSize: 14 },
+
+  eyebrow: { fontSize: 13, fontWeight: '700', color: Feature.learn.solid, marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
+
+  /* Full-screen camera */
+  fullScreenContainer: { flex: 1, backgroundColor: Theme.camera },
   floatingTopBar: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    zIndex: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingBottom: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    position: 'absolute', top: 0, left: 0, right: 0, zIndex: 20, flexDirection: 'row', alignItems: 'center',
+    paddingHorizontal: 16, paddingBottom: 12, backgroundColor: 'rgba(11,17,32,0.45)',
   },
   glassCircleBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 44, height: 44, borderRadius: 22, backgroundColor: Theme.cameraGlass,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: Theme.cameraGlassBorder, alignItems: 'center', justifyContent: 'center',
   },
-  glassCircleBtnActive: {
-    backgroundColor: 'rgba(0, 242, 157, 0.3)',
-    borderColor: '#00F29D',
-  },
-  glassCircleBtnDisabled: {
-    opacity: 0.4,
-  },
-  floatingCenterInfo: {
-    flex: 1,
-    alignItems: 'center',
-    marginHorizontal: 12,
-  },
-  floatingSubTitle: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#00F29D',
-    letterSpacing: 1.2,
-    textTransform: 'uppercase',
-  },
-  floatingTargetWord: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#FFFFFF',
-    marginTop: 1,
-  },
+  glassBtnActive: { backgroundColor: Theme.onCamera, borderColor: Theme.onCamera },
+  glassBtnDisabled: { opacity: 0.4 },
+  floatingCenterInfo: { flex: 1, alignItems: 'center', marginHorizontal: 12 },
+  floatingSubTitle: { fontSize: 12, fontWeight: '500', color: Theme.onCameraMuted },
+  floatingTargetWord: { fontSize: 18, fontWeight: '700', color: Theme.onCamera, marginTop: 1, letterSpacing: -0.2 },
   floatingStatusPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(15, 23, 42, 0.75)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: Radius.pill,
+    flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: Theme.cameraGlass,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: Theme.cameraGlassBorder, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999,
   },
-  floatingDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#00F29D',
-  },
-  floatingDotRecording: {
-    backgroundColor: '#FF4343',
-    transform: [{ scale: 1.2 }],
-  },
-  floatingStatusText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.5,
-  },
-  floatingControlsRight: {
-    position: 'absolute',
-    right: 16,
-    zIndex: 22,
-    gap: 12,
-  },
+  floatingDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#6EE7B7' },
+  floatingDotRecording: { backgroundColor: RECORD_RED },
+  floatingStatusText: { color: Theme.onCamera, fontSize: 12, fontWeight: '600' },
+  floatingControlsRight: { position: 'absolute', right: 16, zIndex: 22, gap: 10, alignItems: 'flex-end' },
 
-  /* Wide Guide Brackets */
-  fullScreenGuideOverlay: {
-    ...StyleSheet.absoluteFillObject,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 10,
-  },
-  wideGuideBox: {
-    width: '92%',
-    height: '66%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cornerBracket: {
-    position: 'absolute',
-    width: 38,
-    height: 38,
-    borderColor: '#00F29D',
-  },
-  bracketTL: {
-    top: 0,
-    left: 0,
-    borderTopWidth: 4,
-    borderLeftWidth: 4,
-    borderTopLeftRadius: 16,
-  },
-  bracketTR: {
-    top: 0,
-    right: 0,
-    borderTopWidth: 4,
-    borderRightWidth: 4,
-    borderTopRightRadius: 16,
-  },
-  bracketBL: {
-    bottom: 0,
-    left: 0,
-    borderBottomWidth: 4,
-    borderLeftWidth: 4,
-    borderBottomLeftRadius: 16,
-  },
-  bracketBR: {
-    bottom: 0,
-    right: 0,
-    borderBottomWidth: 4,
-    borderRightWidth: 4,
-    borderBottomRightRadius: 16,
-  },
+  fullScreenGuideOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'flex-start', paddingTop: '26%', zIndex: 10 },
+  wideGuideBox: { width: '86%', height: '50%', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 18 },
+  cornerBracket: { position: 'absolute', width: 32, height: 32, borderColor: 'rgba(255,255,255,0.85)' },
+  bracketTL: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 14 },
+  bracketTR: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 14 },
+  bracketBL: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 14 },
+  bracketBR: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 14 },
   centerTargetBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)',
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 242, 157, 0.4)',
+    flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: Theme.cameraGlass,
+    paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: StyleSheet.hairlineWidth, borderColor: Theme.cameraGlassBorder,
   },
-  centerTargetBadgeText: {
-    color: '#00F29D',
-    fontSize: 13,
-    fontWeight: '800',
-    letterSpacing: 0.3,
-  },
+  centerTargetBadgeText: { color: Theme.onCamera, fontSize: 13, fontWeight: '600' },
 
-  /* Floating Bottom Section */
   floatingBottomSection: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 25,
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
-    paddingTop: 12,
+    position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 25, alignItems: 'center',
+    backgroundColor: 'rgba(11,17,32,0.6)', paddingTop: 16, paddingHorizontal: 24,
   },
-  floatingHintCard: {
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
-    borderRadius: Radius.pill,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    marginBottom: 12,
-    maxWidth: '90%',
-  },
-  floatingHintText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
-    textAlign: 'center',
-  },
-  recordRow: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
+  floatingHintText: { color: Theme.onCameraMuted, fontSize: 13, fontWeight: '500', textAlign: 'center', marginBottom: 14 },
+  recordRow: { alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   shutterButtonOuter: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    borderWidth: 4,
-    borderColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    width: 76, height: 76, borderRadius: 38, borderWidth: 4, borderColor: Theme.onCamera,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.12)',
   },
-  shutterButtonOuterRecording: {
-    borderColor: '#FF4343',
-    backgroundColor: 'rgba(255, 67, 67, 0.25)',
-  },
-  shutterButtonAnalyzing: {
-    borderColor: '#00F29D',
-    backgroundColor: 'rgba(0, 242, 157, 0.2)',
-  },
-  shutterButtonInner: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#FF4343',
-  },
-  shutterButtonInnerRecording: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    backgroundColor: '#FF4343',
-  },
-  reWatchBottomPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
-    borderWidth: 1,
-    borderColor: 'rgba(0, 242, 157, 0.4)',
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderRadius: Radius.pill,
-  },
-  reWatchBottomText: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: '#00F29D',
-  },
+  shutterButtonOuterRecording: { borderColor: RECORD_RED, backgroundColor: 'rgba(220,38,38,0.2)' },
+  shutterButtonAnalyzing: { borderColor: 'rgba(255,255,255,0.6)' },
+  shutterButtonInner: { width: 60, height: 60, borderRadius: 30, backgroundColor: RECORD_RED },
+  shutterButtonInnerRecording: { width: 30, height: 30, borderRadius: 7 },
+  reWatchBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 8 },
+  reWatchBottomText: { fontSize: 13, fontWeight: '600', color: Theme.onCamera },
 
-  /* Standard Watch and Result Screen Styles */
+  /* Watch & result */
   topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: Spacing.md,
-    paddingBottom: Spacing.sm,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 12,
   },
   backBtn: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: AppColors.surface,
-    borderWidth: 1,
-    borderColor: AppColors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 44, height: 44, borderRadius: 22, backgroundColor: Theme.surface,
+    alignItems: 'center', justifyContent: 'center', ...Theme.cardShadow,
   },
-  topLabel: { color: AppColors.textSecondary, fontSize: 12, fontWeight: '700' },
-  topWord: { color: AppColors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
-  statusPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: AppColors.primaryLight,
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: Radius.pill,
-  },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: AppColors.primary },
-  statusText: { color: AppColors.primary, fontSize: 11, fontWeight: '800' },
+  stepPill: { backgroundColor: Theme.surfaceAlt, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  stepLabel: { color: Theme.textSecondary, fontSize: 12, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  pageTitle: { color: Theme.textPrimary, fontSize: 30, lineHeight: 36, fontWeight: '700', letterSpacing: -0.6, marginBottom: 18 },
 
-  flowSection: {
-    marginTop: Spacing.xs,
-  },
-  sectionLabel: {
-    color: AppColors.textPrimary,
-    fontSize: FontSize.sm,
-    fontWeight: '800',
-    marginBottom: 8,
-  },
-
-  videoCardLarge: {
-    width: '100%',
-    aspectRatio: 16 / 9,
-    borderRadius: Radius.lg,
-    overflow: 'hidden',
-    backgroundColor: '#000000',
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-  },
+  videoCardLarge: { width: '100%', aspectRatio: 16 / 9, borderRadius: 22, overflow: 'hidden', backgroundColor: Theme.camera, ...Theme.raisedShadow },
   video: { width: '100%', height: '100%' },
 
   tipCard: {
-    backgroundColor: AppColors.surface,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-    padding: 16,
-    marginTop: 16,
+    flexDirection: 'row', gap: 12, alignItems: 'flex-start', backgroundColor: Theme.surface, borderRadius: 20,
+    padding: 16, marginTop: 14, ...Theme.cardShadow,
   },
-  tipHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 6,
-  },
-  tipTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: AppColors.textPrimary,
-  },
-  tipDesc: {
-    fontSize: 13,
-    color: AppColors.textSecondary,
-    lineHeight: 20,
-  },
+  tipTitle: { fontSize: 15, fontWeight: '600', color: Theme.textPrimary, marginBottom: 4 },
+  tipDesc: { fontSize: 14, color: Theme.textSecondary, lineHeight: 21 },
 
   primaryBtn: {
-    height: 54,
-    borderRadius: Radius.md,
-    backgroundColor: AppColors.primary,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
-    paddingHorizontal: 24,
+    minHeight: 52, borderRadius: 999, backgroundColor: Feature.learn.solid, flexDirection: 'row',
+    alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 24,
   },
-  primaryBtnText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '800' },
+  primaryBtnText: { color: Theme.textWhite, fontSize: 16, fontWeight: '600' },
   secondaryBtn: {
-    height: 50,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: AppColors.border,
-    backgroundColor: AppColors.surface,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    alignSelf: 'stretch',
+    minHeight: 50, borderRadius: 999,
+    backgroundColor: Theme.surface, ...Theme.cardShadow, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch',
   },
-  secondaryBtnText: { color: AppColors.textPrimary, fontSize: FontSize.sm, fontWeight: '800' },
+  secondaryBtnText: { color: Theme.textPrimary, fontSize: 15, fontWeight: '600' },
 
   resultCard: {
-    marginTop: Spacing.xs,
-    backgroundColor: AppColors.surface,
-    borderWidth: 1,
-    borderColor: MINT_BORDER,
-    borderRadius: Radius.lg,
-    padding: Spacing.lg,
-    alignItems: 'center',
+    backgroundColor: Theme.surface, borderRadius: 22, padding: 20, paddingTop: 24, overflow: 'hidden', ...Theme.raisedShadow,
   },
-  resultHeader: { alignItems: 'center', gap: 8, marginBottom: Spacing.md },
-  resultIcon: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  resultTitle: { color: AppColors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
-  resultLabel: {
-    color: AppColors.textSecondary,
-    fontSize: 12,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
-  },
-  resultWord: {
-    color: AppColors.textPrimary,
-    fontSize: FontSize.xl,
-    fontWeight: '900',
-    marginTop: 4,
-    textAlign: 'center',
-  },
-  resultTarget: { color: AppColors.textSecondary, fontSize: FontSize.sm, marginBottom: 8 },
+  resultTopBar: { position: 'absolute', top: 0, left: 0, right: 0, height: 5 },
+  resultHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 18 },
+  resultTitle: { color: Theme.textPrimary, fontSize: 18, fontWeight: '700', letterSpacing: -0.2, flex: 1 },
+  resultLabel: { color: Theme.textMuted, fontSize: 13, fontWeight: '500' },
+  resultWord: { color: Theme.textPrimary, fontSize: 30, lineHeight: 36, fontWeight: '700', letterSpacing: -0.6, marginTop: 2 },
+  resultTarget: { color: Theme.textSecondary, fontSize: 14, marginTop: 2, marginBottom: 6 },
 
   mismatchBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#FEF3C7',
-    borderWidth: 1,
-    borderColor: '#FDE68A',
-    borderRadius: Radius.md,
-    padding: 14,
-    marginVertical: 12,
-    alignSelf: 'stretch',
+    flexDirection: 'row', gap: 10, alignItems: 'flex-start', backgroundColor: Palette.rose50,
+    borderRadius: 14, padding: 14, marginTop: 10,
   },
-  mismatchTitle: {
-    color: '#B45309',
-    fontSize: 13,
-    fontWeight: '800',
-  },
-  mismatchSub: {
-    color: '#78350F',
-    fontSize: 12,
-    marginTop: 2,
-    lineHeight: 16,
-  },
+  mismatchTitle: { color: Palette.rose600, fontSize: 14, fontWeight: '700' },
+  mismatchSub: { color: Theme.textSecondary, fontSize: 13, marginTop: 4, lineHeight: 19 },
 
-  feedbackText: {
-    color: AppColors.textSecondary,
-    fontSize: FontSize.sm,
-    lineHeight: 20,
-    textAlign: 'center',
-    marginTop: 6,
+  feedbackText: { color: Theme.textSecondary, fontSize: 14, lineHeight: 21, marginTop: 14 },
+  statsRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, paddingTop: 14,
+    borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Theme.border,
   },
-  statsRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: Spacing.md },
   xpPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: AppColors.accentLight,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: Radius.pill,
+    flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: Theme.accentAmberLight,
+    borderRadius: 999, paddingHorizontal: 8, paddingVertical: 4,
   },
-  xpText: { color: AppColors.accentDark, fontSize: 11, fontWeight: '800' },
+  xpText: { color: Theme.accentAmber, fontSize: 12, fontWeight: '700', fontVariant: ['tabular-nums'] },
   warnBox: {
-    flexDirection: 'row',
-    gap: 8,
-    alignItems: 'flex-start',
-    backgroundColor: AppColors.accentLight,
-    borderRadius: Radius.sm,
-    padding: 10,
-    marginTop: 10,
+    flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: Theme.warningLight,
+    borderRadius: 12, padding: 12, marginTop: 14,
   },
-  warnText: { color: AppColors.accentDark, fontSize: 12, flex: 1, lineHeight: 16 },
+  warnText: { flex: 1, color: Theme.warning, fontSize: 13, lineHeight: 18 },
 
-  permissionWrap: {
-    flex: 1,
-    backgroundColor: AppColors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: Spacing.xl,
-  },
-  permissionIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: AppColors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: Spacing.lg,
-  },
-  permissionTitle: {
-    fontSize: FontSize.lg,
-    fontWeight: '800',
-    color: AppColors.textPrimary,
-    marginBottom: Spacing.sm,
-  },
-  permissionDesc: {
-    fontSize: FontSize.sm,
-    color: AppColors.textSecondary,
-    textAlign: 'center',
-    lineHeight: 20,
-    marginBottom: Spacing.xl,
-  },
-  linkBtn: { marginTop: Spacing.md, padding: Spacing.sm },
-  linkBtnText: { color: AppColors.textSecondary, fontSize: FontSize.sm, fontWeight: '700' },
+  permissionWrap: { flex: 1, backgroundColor: Theme.background, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
+  permissionTitle: { fontSize: 24, fontWeight: '700', letterSpacing: -0.4, color: Theme.textPrimary, marginBottom: 10, textAlign: 'center' },
+  permissionDesc: { fontSize: 14, color: Theme.textSecondary, textAlign: 'center', lineHeight: 21, marginBottom: 32 },
+  linkBtn: { marginTop: 16, minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
+  linkBtnText: { color: Theme.textSecondary, fontSize: 14, fontWeight: '600' },
 });

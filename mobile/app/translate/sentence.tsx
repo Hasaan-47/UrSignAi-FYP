@@ -1,13 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import {
+  ArrowClockwise, CaretLeft, ChatText, SpeakerHigh, SpeakerSlash, Sparkle, VideoCamera, Warning, X,
+} from 'phosphor-react-native';
+import { Icon } from '@/components/ui/Icon';
+import { PressableScale } from '@/components/ui/PressableScale';
+import { Feature, Theme } from '@/constants/theme';
+import { Enter, Pop, haptic } from '@/components/ui/Motion';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppColors, FontSize, Radius, Spacing, Shadow } from '../../constants/app-theme';
+import { Radius, Spacing } from '../../constants/app-theme';
 import { buildSentence, SentenceResult, SentenceWordInput } from '../../services/sentenceApi';
 import { hasUrduVoice, speak, stopSpeaking } from '../../lib/speech';
-
-const MINT_BORDER = '#BFE8D4';
 
 interface KeyedWord extends SentenceWordInput {
   key: string;
@@ -80,6 +85,7 @@ export default function SentenceScreen() {
       return;
     }
     const id = ++speakIdRef.current;
+    haptic.press();
     setSpeaking(lang);
     speak(lang === 'ur' ? result.urdu : result.english, lang === 'ur' ? 'ur-PK' : 'en-US', () => {
       if (speakIdRef.current === id) setSpeaking(null);
@@ -88,17 +94,25 @@ export default function SentenceScreen() {
 
   const isAi = result?.source === 'gemini';
 
+  const disabledSpeak = !result || loading;
+
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ headerShown: false }} />
 
       <View style={[styles.topBar, { paddingTop: insets.top + 8 }]}>
-        <TouchableOpacity style={styles.backBtn} onPress={() => router.back()} activeOpacity={0.7}>
-          <Ionicons name="arrow-back" size={22} color={AppColors.textPrimary} />
+        <TouchableOpacity
+          style={styles.backBtn}
+          onPress={() => router.back()}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+        >
+          <Icon as={CaretLeft} size="md" color={Theme.textPrimary} weight="bold" />
         </TouchableOpacity>
         <View style={{ flex: 1 }}>
           <Text style={styles.topTitle}>Your Sentence</Text>
-          <Text style={styles.topSub}>Module 5 • Sign to Voice</Text>
+          <Text style={styles.topSub}>Module 5 · Sign to Voice</Text>
         </View>
       </View>
 
@@ -107,6 +121,7 @@ export default function SentenceScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* Signed words */}
+        <Enter index={0}>
         <Text style={styles.sectionTitle}>Signed words ({words.length})</Text>
         {words.length === 0 ? (
           <View style={styles.emptyBox}>
@@ -115,7 +130,7 @@ export default function SentenceScreen() {
         ) : (
           <View style={styles.chipWrap}>
             {words.map((w, i) => (
-              <View key={w.key} style={styles.chip}>
+              <Pop key={w.key} from={0.85} delay={i * 40} style={styles.chip}>
                 <View style={styles.indexBadge}>
                   <Text style={styles.indexText}>{i + 1}</Text>
                 </View>
@@ -123,29 +138,45 @@ export default function SentenceScreen() {
                   <Text style={styles.chipUrdu}>{w.urdu}</Text>
                   <Text style={styles.chipEnglish}>{w.english}</Text>
                 </View>
-                <TouchableOpacity onPress={() => removeWord(w.key)} hitSlop={8}>
-                  <Ionicons name="close-circle" size={18} color={AppColors.textSecondary} />
+                <TouchableOpacity
+                  onPress={() => removeWord(w.key)}
+                  hitSlop={12}
+                  style={styles.chipRemove}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Remove ${w.english}`}
+                >
+                  <Icon as={X} size={12} color={Theme.textSecondary} weight="bold" />
                 </TouchableOpacity>
-              </View>
+              </Pop>
             ))}
           </View>
         )}
+        </Enter>
 
         {/* Sentence card */}
-        <View style={styles.sentenceCard}>
+        <Pop delay={120} style={styles.sentenceCard}>
+          <LinearGradient
+            colors={[Feature.voice.from, Feature.voice.to]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={styles.sentenceAccent}
+          />
           <View style={styles.sentenceHeader}>
-            <Ionicons name="chatbubble-ellipses" size={18} color={AppColors.primary} />
+            <Icon as={ChatText} size="sm" color={Feature.voice.solid} weight="duotone" />
             <Text style={styles.sentenceHeaderText}>Sentence</Text>
             {result && !loading && (
               <View style={[styles.sourceBadge, isAi ? styles.sourceAi : styles.sourcePlain]}>
-                <Text style={styles.sourceText}>{isAi ? 'AI-polished' : 'Simple join'}</Text>
+                {isAi && <Icon as={Sparkle} size={12} color={Theme.indigo} weight="fill" />}
+                <Text style={[styles.sourceText, { color: isAi ? Theme.indigo : Theme.accentAmber }]}>
+                  {isAi ? 'AI-polished' : 'Simple join'}
+                </Text>
               </View>
             )}
           </View>
 
           {loading ? (
             <View style={styles.loadingRow}>
-              <ActivityIndicator size="small" color={AppColors.primary} />
+              <ActivityIndicator size="small" color={Theme.primary} />
               <Text style={styles.loadingText}>Building sentence...</Text>
             </View>
           ) : result ? (
@@ -161,37 +192,40 @@ export default function SentenceScreen() {
           ) : (
             <Text style={styles.sentenceEnglish}>Nothing to show yet.</Text>
           )}
-        </View>
+        </Pop>
 
         {/* Speak buttons */}
+        <Enter index={2}>
         <View style={styles.actionRow}>
-          <TouchableOpacity
-            style={[styles.primaryBtn, { flex: 1 }, (!result || loading) && { opacity: 0.5 }]}
-            disabled={!result || loading}
+          <PressableScale
+            scaleTo={0.96}
+            style={{ flex: 1 }}
+            disabled={disabledSpeak}
             onPress={() => onSpeak('ur')}
-            activeOpacity={0.88}
+            accessibilityRole="button"
+            accessibilityLabel={speaking === 'ur' ? 'Stop Urdu speech' : 'Speak Urdu'}
           >
-            <Ionicons name={speaking === 'ur' ? 'stop-circle' : 'volume-high'} size={18} color="#FFFFFF" />
-            <Text style={styles.primaryBtnText}>{speaking === 'ur' ? 'Stop' : 'Speak Urdu'}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.secondaryBtn, { flex: 1 }, (!result || loading) && { opacity: 0.5 }]}
-            disabled={!result || loading}
+            <LinearGradient colors={[Feature.voice.from, Feature.voice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primaryBtn}>
+              <Icon as={speaking === 'ur' ? SpeakerSlash : SpeakerHigh} size="md" color={Theme.textWhite} />
+              <Text style={styles.primaryBtnText}>{speaking === 'ur' ? 'Stop' : 'Speak Urdu'}</Text>
+            </LinearGradient>
+          </PressableScale>
+          <PressableScale
+            scaleTo={0.96}
+            style={[styles.secondaryBtn, { flex: 1 }]}
+            disabled={disabledSpeak}
             onPress={() => onSpeak('en')}
-            activeOpacity={0.88}
+            accessibilityRole="button"
+            accessibilityLabel={speaking === 'en' ? 'Stop English speech' : 'Speak English'}
           >
-            <Ionicons
-              name={speaking === 'en' ? 'stop-circle' : 'volume-medium'}
-              size={18}
-              color={AppColors.primary}
-            />
+            <Icon as={speaking === 'en' ? SpeakerSlash : SpeakerHigh} size="md" color={Feature.voice.solid} />
             <Text style={styles.secondaryBtnText}>{speaking === 'en' ? 'Stop' : 'Speak English'}</Text>
-          </TouchableOpacity>
+          </PressableScale>
         </View>
 
         {urduVoice === false && (
           <View style={styles.voiceNote}>
-            <Ionicons name="warning-outline" size={16} color="#B45309" />
+            <Icon as={Warning} size="md" color={Theme.warning} />
             <Text style={styles.voiceNoteText}>
               No Urdu voice found on this phone. Install it from Settings → Language → Text-to-speech output →
               Google Text-to-speech → Install voice data → Urdu. The English voice works without it.
@@ -200,57 +234,103 @@ export default function SentenceScreen() {
         )}
 
         <View style={styles.actionRow}>
-          <TouchableOpacity
-            style={[styles.secondaryBtn, { flex: 1 }, (words.length === 0 || loading) && { opacity: 0.5 }]}
+          <PressableScale
+            scaleTo={0.96}
+            style={[styles.outlineBtn, { flex: 1 }]}
             disabled={words.length === 0 || loading}
             onPress={() => build(words)}
-            activeOpacity={0.88}
+            accessibilityRole="button"
+            accessibilityLabel="Rebuild sentence"
           >
-            <Ionicons name="refresh" size={16} color={AppColors.primary} />
-            <Text style={styles.secondaryBtnText}>Rebuild</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={[styles.secondaryBtn, { flex: 1 }]} onPress={() => router.back()} activeOpacity={0.88}>
-            <Ionicons name="videocam" size={16} color={AppColors.primary} />
-            <Text style={styles.secondaryBtnText}>Back to signing</Text>
-          </TouchableOpacity>
+            <Icon as={ArrowClockwise} size="md" color={Theme.textPrimary} />
+            <Text style={styles.outlineBtnText}>Rebuild</Text>
+          </PressableScale>
+          <PressableScale
+            scaleTo={0.96}
+            style={[styles.outlineBtn, { flex: 1 }]}
+            onPress={() => router.back()}
+            accessibilityRole="button"
+            accessibilityLabel="Back to signing"
+          >
+            <Icon as={VideoCamera} size="md" color={Theme.textPrimary} />
+            <Text style={styles.outlineBtnText}>Back to signing</Text>
+          </PressableScale>
         </View>
+        </Enter>
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: AppColors.background },
+  container: { flex: 1, backgroundColor: Theme.background },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm },
-  backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: AppColors.surface, borderWidth: 1, borderColor: AppColors.border, alignItems: 'center', justifyContent: 'center' },
-  topTitle: { color: AppColors.textPrimary, fontSize: FontSize.lg, fontWeight: '900' },
-  topSub: { color: AppColors.textSecondary, fontSize: FontSize.xs },
-  sectionTitle: { fontSize: 12, fontWeight: '800', color: AppColors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.8, marginTop: Spacing.sm, marginBottom: 8 },
+  backBtn: {
+    width: 44, height: 44, borderRadius: 22, backgroundColor: Theme.surface,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: Theme.border, alignItems: 'center', justifyContent: 'center',
+    ...Theme.cardShadow,
+  },
+  topTitle: { color: Theme.textPrimary, fontSize: 24, fontWeight: '700', letterSpacing: -0.5 },
+  topSub: { color: Theme.textSecondary, fontSize: 13 },
+  sectionTitle: { fontSize: 13, fontWeight: '600', color: Theme.textSecondary, marginTop: Spacing.sm, marginBottom: 10 },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 6, paddingRight: 10, paddingVertical: 8, borderRadius: Radius.pill, borderWidth: 1.5, backgroundColor: '#F0FDF4', borderColor: '#86EFAC' },
-  indexBadge: { width: 20, height: 20, borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.06)', alignItems: 'center', justifyContent: 'center' },
-  indexText: { fontSize: 10, fontWeight: '800', color: AppColors.textSecondary },
-  chipUrdu: { fontSize: 15, fontWeight: '800', color: AppColors.textPrimary },
-  chipEnglish: { fontSize: 11, fontWeight: '600', color: AppColors.textSecondary },
-  emptyBox: { padding: 16, borderRadius: Radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: AppColors.border, alignItems: 'center' },
-  emptyText: { fontSize: 12, fontWeight: '600', color: AppColors.textMuted },
-  sentenceCard: { marginTop: Spacing.md, backgroundColor: AppColors.surface, borderRadius: Radius.md, borderWidth: 1, borderColor: MINT_BORDER, padding: 16, ...Shadow },
+  chip: {
+    flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 6, paddingRight: 6, paddingVertical: 6,
+    borderRadius: Radius.pill, borderWidth: 1, backgroundColor: Feature.voice.tint, borderColor: Theme.primarySoft,
+  },
+  indexBadge: { width: 22, height: 22, borderRadius: 11, backgroundColor: Theme.surface, alignItems: 'center', justifyContent: 'center' },
+  indexText: { fontSize: 11, fontWeight: '700', color: Theme.textSecondary, fontVariant: ['tabular-nums'] },
+  chipUrdu: { fontSize: 16, fontWeight: '700', color: Theme.textPrimary },
+  chipEnglish: { fontSize: 12, fontWeight: '500', color: Theme.textSecondary },
+  chipRemove: {
+    width: 24, height: 24, borderRadius: 12,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  emptyBox: { padding: 16, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: Theme.borderStrong, alignItems: 'center' },
+  emptyText: { fontSize: 13, fontWeight: '500', color: Theme.textMuted },
+  sentenceCard: {
+    marginTop: Spacing.md, backgroundColor: Theme.surface, borderRadius: 18, overflow: 'hidden',
+    borderWidth: StyleSheet.hairlineWidth, borderColor: Theme.border, padding: 18, paddingTop: 22, ...Theme.cardShadow,
+  },
+  sentenceAccent: { position: 'absolute', top: 0, left: 0, right: 0, height: 4 },
   sentenceHeader: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
-  sentenceHeaderText: { fontSize: 12, fontWeight: '800', color: AppColors.primary, textTransform: 'uppercase' },
-  sourceBadge: { marginLeft: 'auto', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10 },
-  sourceAi: { backgroundColor: '#DCFCE7' },
-  sourcePlain: { backgroundColor: '#FEF3C7' },
-  sourceText: { fontSize: 10, fontWeight: '800', color: '#334155' },
+  sentenceHeaderText: { fontSize: 13, fontWeight: '600', color: Feature.voice.solid },
+  sourceBadge: {
+    marginLeft: 'auto', flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 8, paddingVertical: 3, borderRadius: 10,
+  },
+  sourceAi: { backgroundColor: Theme.indigoLight },
+  sourcePlain: { backgroundColor: Theme.accentAmberLight },
+  sourceText: { fontSize: 12, fontWeight: '600' },
   loadingRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 14 },
-  loadingText: { color: AppColors.textSecondary, fontSize: FontSize.sm, fontWeight: '600' },
-  sentenceUrdu: { fontSize: 24, fontWeight: '800', color: AppColors.textPrimary, textAlign: 'right', writingDirection: 'rtl', marginTop: 4, lineHeight: 40 },
-  sentenceEnglish: { fontSize: 15, fontWeight: '600', color: AppColors.textSecondary, marginTop: 6 },
-  fallbackHint: { fontSize: 11, color: '#B45309', marginTop: 10, lineHeight: 16 },
+  loadingText: { color: Theme.textSecondary, fontSize: 14, fontWeight: '500' },
+  sentenceUrdu: {
+    fontSize: 26, fontWeight: '700', color: Theme.textPrimary, textAlign: 'right',
+    writingDirection: 'rtl', marginTop: 4, lineHeight: 42,
+  },
+  sentenceEnglish: { fontSize: 16, fontWeight: '500', color: Theme.textSecondary, marginTop: 6 },
+  fallbackHint: { fontSize: 13, color: Theme.warning, marginTop: 10, lineHeight: 18 },
   actionRow: { flexDirection: 'row', gap: 10, marginTop: Spacing.md },
-  primaryBtn: { height: 52, borderRadius: Radius.md, backgroundColor: AppColors.primary, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 16 },
-  primaryBtnText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '800' },
-  secondaryBtn: { height: 52, borderRadius: Radius.md, backgroundColor: AppColors.primaryLight, borderWidth: 1.5, borderColor: MINT_BORDER, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 12 },
-  secondaryBtnText: { color: AppColors.primary, fontSize: FontSize.sm, fontWeight: '800' },
-  voiceNote: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: Spacing.md, backgroundColor: '#FFFBEB', borderRadius: Radius.md, borderWidth: 1, borderColor: '#FDE68A', padding: 12 },
-  voiceNoteText: { flex: 1, color: '#92400E', fontSize: FontSize.xs, lineHeight: 18 },
+  primaryBtn: {
+    height: 52, borderRadius: 16,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 16,
+  },
+  primaryBtnText: { color: Theme.textWhite, fontSize: 15, fontWeight: '600' },
+  secondaryBtn: {
+    minHeight: 52, borderRadius: 16, backgroundColor: Theme.surface, borderWidth: 1.5, borderColor: Feature.voice.solid,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 12,
+  },
+  secondaryBtnText: { color: Feature.voice.solid, fontSize: 15, fontWeight: '600' },
+  outlineBtn: {
+    minHeight: 52, borderRadius: 16, backgroundColor: Theme.surface, borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.borderStrong, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
+    gap: 8, paddingHorizontal: 12,
+  },
+  outlineBtnText: { color: Theme.textPrimary, fontSize: 15, fontWeight: '600' },
+  voiceNote: {
+    flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginTop: Spacing.md,
+    backgroundColor: Theme.warningLight, borderRadius: 16, padding: 14,
+    borderWidth: 1, borderColor: '#FDE7B0',
+  },
+  voiceNoteText: { flex: 1, color: '#92400E', fontSize: 13, lineHeight: 19 },
 });

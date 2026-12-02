@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -13,21 +13,37 @@ import {
 } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import { makeRedirectUri } from 'expo-auth-session';
-import { Ionicons } from '@expo/vector-icons';
 import { supabase } from '@/lib/supabase';
-import { AppColors, Radius, Spacing, FontSize } from '@/constants/app-theme';
+import { AppColors, Spacing, FontSize } from '@/constants/app-theme';
+import { Feature, Theme } from '@/constants/theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Enter, haptic } from '@/components/ui/Motion';
+
+const F = Feature.voice;
+import {
+  Envelope, Eye, EyeSlash, GoogleLogo, HandWaving, LockKey, ShieldCheck, User,
+} from 'phosphor-react-native';
+import type { Icon as PhosphorIcon } from 'phosphor-react-native';
+import { Icon } from '@/components/ui/Icon';
+import { PressableScale } from '@/components/ui/PressableScale';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
+  const insets = useSafeAreaInsets();
+  const emailRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [isSignup, setIsSignup] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleEmailAuth = async () => {
     if (!email || !password || (isSignup && !fullName)) {
+      haptic.warning();
       Alert.alert('Missing fields', 'Please fill in all fields.');
       return;
     }
@@ -41,6 +57,7 @@ export default function LoginScreen() {
           options: { data: { full_name: fullName } },
         });
         if (error) throw error;
+        haptic.success();
         Alert.alert('Success', 'Account created! You can now log in.');
         setIsSignup(false);
       } else {
@@ -48,6 +65,7 @@ export default function LoginScreen() {
         if (error) throw error;
       }
     } catch (err: any) {
+      haptic.error();
       Alert.alert('Error', err.message);
     } finally {
       setLoading(false);
@@ -108,40 +126,52 @@ export default function LoginScreen() {
       return;
     }
   } catch (err: any) {
+    haptic.error();
     Alert.alert('Error', err.message);
   } finally {
     setLoading(false);
   }
 };
+  // Inset-aware padding so the brand header never sits under the notch / status bar
+  // and the last button never sits under the home indicator.
+  const safeTop = insets.top + 20;
+  const safeBottom = insets.bottom + 20;
+
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      behavior="padding">
+      <LinearGradient
+        pointerEvents="none"
+        colors={[Theme.primaryLight, Theme.background]}
+        style={styles.headerBand}
+      />
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, { paddingTop: safeTop, paddingBottom: safeBottom }]}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
         showsVerticalScrollIndicator={false}>
-        {/* Top Logo / Brand Header */}
-        <View style={styles.header}>
-          <View style={styles.brandIconWrap}>
-            <Ionicons name="hand-left" size={28} color={AppColors.primary} />
-          </View>
+        {/* Brand Header */}
+        <Enter index={0} style={styles.header}>
+          <Icon as={HandWaving} size={56} color={F.solid} weight="duotone" style={styles.brandMark} />
           <Text style={styles.logo}>UrSignAI</Text>
           <Text style={styles.subtitle}>Pakistani Sign Language Platform</Text>
           <View style={styles.trustRow}>
-            <Ionicons name="shield-checkmark-outline" size={14} color={AppColors.secondary} />
+            <Icon as={ShieldCheck} size="sm" color={F.solid} weight="duotone" />
             <Text style={styles.trustText}>Private, accessible learning for everyone</Text>
           </View>
-        </View>
+        </Enter>
 
         {/* Auth Card */}
-        <View style={styles.card}>
+        <Enter index={1} style={styles.card}>
           {/* Segmented Mode Switcher */}
-          <View style={styles.segmentContainer}>
+          <View style={styles.segmentContainer} accessibilityRole="tablist">
             <TouchableOpacity
               style={[styles.segmentBtn, !isSignup && styles.segmentBtnActive]}
-              onPress={() => setIsSignup(false)}
-              activeOpacity={0.8}>
+              onPress={() => { haptic.tap(); setIsSignup(false); }}
+              activeOpacity={0.8}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: !isSignup }}>
               <Text style={[styles.segmentText, !isSignup && styles.segmentTextActive]}>
                 Sign In
               </Text>
@@ -149,8 +179,10 @@ export default function LoginScreen() {
 
             <TouchableOpacity
               style={[styles.segmentBtn, isSignup && styles.segmentBtnActive]}
-              onPress={() => setIsSignup(true)}
-              activeOpacity={0.8}>
+              onPress={() => { haptic.tap(); setIsSignup(true); }}
+              activeOpacity={0.8}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isSignup }}>
               <Text style={[styles.segmentText, isSignup && styles.segmentTextActive]}>
                 Register
               </Text>
@@ -162,236 +194,208 @@ export default function LoginScreen() {
           </Text>
 
           {isSignup && (
-            <View style={styles.inputWrapper}>
-              <Ionicons name="person-outline" size={19} color={AppColors.textSecondary} style={styles.inputIcon} />
-              <TextInput
-                style={styles.input}
-                placeholder="Full Name"
-                placeholderTextColor={AppColors.textMuted}
-                value={fullName}
-                onChangeText={setFullName}
-              />
-            </View>
+            <Field
+              label="Full name"
+              icon={User}
+              placeholder="Full Name"
+              value={fullName}
+              onChangeText={setFullName}
+              textContentType="name"
+              autoComplete="name"
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => emailRef.current?.focus()}
+            />
           )}
 
-          <View style={styles.inputWrapper}>
-            <Ionicons name="mail-outline" size={19} color={AppColors.textSecondary} style={styles.inputIcon} />
-            <TextInput
-              style={styles.input}
-              placeholder="Email Address"
-              placeholderTextColor={AppColors.textMuted}
-              value={email}
-              onChangeText={setEmail}
-              autoCapitalize="none"
-              keyboardType="email-address"
-            />
-          </View>
+          <Field
+            label="Email"
+            icon={Envelope}
+            placeholder="Email Address"
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            ref={emailRef}
+            keyboardType="email-address"
+            textContentType="emailAddress"
+            autoComplete="email"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => passwordRef.current?.focus()}
+          />
 
-          <View style={styles.inputWrapper}>
-            <Ionicons name="lock-closed-outline" size={19} color={AppColors.textSecondary} style={styles.inputIcon} />
-            <TextInput
-              style={styles.input}
-              placeholder="Password"
-              placeholderTextColor={AppColors.textMuted}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-            />
-          </View>
+          <Field
+            label="Password"
+            icon={LockKey}
+            placeholder="Password"
+            value={password}
+            onChangeText={setPassword}
+            ref={passwordRef}
+            secureTextEntry={!showPassword}
+            textContentType="password"
+            returnKeyType="go"
+            onSubmitEditing={handleEmailAuth}
+            autoComplete={isSignup ? 'new-password' : 'password'}
+            trailing={
+              <TouchableOpacity
+                onPress={() => setShowPassword((v) => !v)}
+                hitSlop={10}
+                style={styles.eyeBtn}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
+                <Icon as={showPassword ? EyeSlash : Eye} size="md" color={Theme.textMuted} />
+              </TouchableOpacity>
+            }
+          />
 
-          <TouchableOpacity
-            style={styles.primaryButton}
+          <PressableScale
+            scaleTo={0.97}
+            style={styles.primaryButtonOuter}
             onPress={handleEmailAuth}
             disabled={loading}
-            activeOpacity={0.88}>
-            {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <Text style={styles.primaryButtonText}>
-                {isSignup ? 'Create Account' : 'Sign In'}
-              </Text>
-            )}
-          </TouchableOpacity>
+            accessibilityRole="button">
+            <LinearGradient colors={[F.from, F.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primaryButton}>
+              {loading ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <Text style={styles.primaryButtonText}>
+                  {isSignup ? 'Create Account' : 'Sign In'}
+                </Text>
+              )}
+            </LinearGradient>
+          </PressableScale>
 
           <View style={styles.divider}>
             <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>OR CONTINUE WITH</Text>
+            <Text style={styles.dividerText}>or</Text>
             <View style={styles.dividerLine} />
           </View>
 
-          <TouchableOpacity
+          <PressableScale
+            scaleTo={0.97}
             style={styles.googleButton}
             onPress={handleGoogleAuth}
             disabled={loading}
-            activeOpacity={0.88}>
-            <Ionicons name="logo-google" size={18} color="#1F2937" style={{ marginRight: 8 }} />
+            accessibilityRole="button">
+            <Icon as={GoogleLogo} size="md" color={Theme.textPrimary} weight="bold" />
             <Text style={styles.googleButtonText}>Continue with Google</Text>
-          </TouchableOpacity>
-        </View>
+          </PressableScale>
+        </Enter>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
+/** Labelled input with a leading icon and a primary-colour focus border. */
+function Field({
+  label,
+  icon,
+  trailing,
+  ...inputProps
+}: React.ComponentProps<typeof TextInput> & { label: string; icon: PhosphorIcon; trailing?: React.ReactNode; ref?: React.Ref<TextInput> }) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <View style={styles.inputWrapper}>
+      <Text style={styles.inputLabel}>{label}</Text>
+      <View style={[styles.inputBox, focused && styles.inputBoxFocused]}>
+        <Icon as={icon} size="md" color={focused ? F.solid : Theme.textMuted} weight={focused ? 'duotone' : 'regular'} />
+        <TextInput
+          {...inputProps}
+          accessibilityLabel={label}
+          style={styles.input}
+          placeholderTextColor={AppColors.textMuted}
+          onFocus={(e) => {
+            setFocused(true);
+            inputProps.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            inputProps.onBlur?.(e);
+          }}
+        />
+        {trailing}
+      </View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: AppColors.background,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    padding: Spacing.lg,
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: Spacing.xl,
-  },
-  brandIconWrap: {
-    width: 60,
-    height: 60,
-    borderRadius: Radius.lg,
-    backgroundColor: 'rgba(16, 185, 129, 0.16)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(16, 185, 129, 0.32)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: Spacing.sm,
-  },
-  logo: {
-    fontSize: FontSize.xxl,
-    fontWeight: '900',
-    color: AppColors.textPrimary,
-    letterSpacing: -0.5,
-  },
-  subtitle: {
-    fontSize: FontSize.sm,
-    color: AppColors.textSecondary,
-    marginTop: 4,
-    fontWeight: '600',
-  },
-  trustRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginTop: 12,
-  },
-  trustText: {
-    fontSize: FontSize.xs,
-    color: AppColors.textMuted,
-    fontWeight: '600',
-  },
+  container: { flex: 1, backgroundColor: AppColors.background },
+  headerBand: { position: 'absolute', top: 0, left: 0, right: 0, height: 320 },
+  scrollContent: { flexGrow: 1, justifyContent: 'center', padding: 20, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  header: { alignItems: 'center', marginBottom: Spacing.xl },
+  brandMark: { marginBottom: 12 },
+  logo: { fontSize: 32, lineHeight: 38, fontWeight: '700', color: AppColors.textPrimary, letterSpacing: -0.6 },
+  subtitle: { fontSize: FontSize.sm, color: AppColors.textSecondary, marginTop: 4, fontWeight: '500' },
+  trustRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12 },
+  trustText: { fontSize: 13, color: AppColors.textSecondary, fontWeight: '500' },
   card: {
     backgroundColor: AppColors.surface,
-    borderRadius: Radius.xl,
+    borderRadius: 22,
     padding: Spacing.lg,
-    borderWidth: 1,
-    borderColor: AppColors.border,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.4,
-    shadowRadius: 20,
-    elevation: 10,
+    ...Theme.raisedShadow,
   },
   segmentContainer: {
     flexDirection: 'row',
-    backgroundColor: AppColors.background,
-    borderRadius: Radius.pill,
+    backgroundColor: AppColors.surfaceMuted,
+    borderRadius: 12,
     padding: 4,
     marginBottom: Spacing.lg,
-    borderWidth: 1,
-    borderColor: AppColors.border,
   },
-  segmentBtn: {
-    flex: 1,
-    paddingVertical: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: Radius.pill,
-  },
-  segmentBtnActive: {
-    backgroundColor: AppColors.secondary,
-  },
-  segmentText: {
-    color: AppColors.textSecondary,
-    fontSize: FontSize.sm,
-    fontWeight: '700',
-  },
-  segmentTextActive: {
-    color: AppColors.textPrimary,
-    fontWeight: '800',
-  },
+  segmentBtn: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
+  segmentBtnActive: { backgroundColor: AppColors.surface, ...Theme.cardShadow },
+  segmentText: { color: AppColors.textSecondary, fontSize: FontSize.sm, fontWeight: '500' },
+  segmentTextActive: { color: F.solid, fontWeight: '700' },
   cardTitle: {
-    fontSize: FontSize.lg,
-    fontWeight: '800',
+    fontSize: 22,
+    fontWeight: '700',
     color: AppColors.textPrimary,
+    letterSpacing: -0.4,
     marginBottom: Spacing.md,
   },
-  inputWrapper: {
+  inputWrapper: { marginBottom: 14 },
+  inputLabel: { fontSize: 13, fontWeight: '600', color: AppColors.textPrimary, marginBottom: 6 },
+  inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: AppColors.surfaceElevated,
-    borderRadius: Radius.md,
-    borderWidth: 1,
-    borderColor: AppColors.border,
-    marginBottom: 12,
+    gap: 10,
+    minHeight: 52,
     paddingHorizontal: 14,
+    backgroundColor: Theme.surfaceAlt,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
   },
-  inputIcon: {
-    marginRight: 10,
-  },
+  inputBoxFocused: { borderColor: F.solid, backgroundColor: AppColors.surface },
   input: {
     flex: 1,
-    paddingVertical: 14,
+    alignSelf: 'stretch',
     fontSize: FontSize.base,
     color: AppColors.textPrimary,
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : null),
   },
+  eyeBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
+  primaryButtonOuter: { marginTop: 8 },
   primaryButton: {
-    backgroundColor: AppColors.secondary,
-    borderRadius: Radius.pill,
-    paddingVertical: 15,
+    borderRadius: 16,
+    minHeight: 54,
+    justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 8,
-    shadowColor: AppColors.secondary,
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 6,
   },
-  primaryButtonText: {
-    color: AppColors.background,
-    fontSize: FontSize.base,
-    fontWeight: '800',
-    letterSpacing: 0.2,
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 20,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.10)',
-  },
-  dividerText: {
-    color: AppColors.textMuted,
-    fontSize: FontSize.xs,
-    fontWeight: '700',
-    marginHorizontal: 12,
-    letterSpacing: 0.5,
-  },
+  primaryButtonText: { color: '#FFFFFF', fontSize: FontSize.base, fontWeight: '700' },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 18 },
+  dividerLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: AppColors.border },
+  dividerText: { color: AppColors.textMuted, fontSize: 13, fontWeight: '500', marginHorizontal: 12 },
   googleButton: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
-    borderRadius: Radius.pill,
-    paddingVertical: 14,
+    gap: 10,
+    backgroundColor: AppColors.surface,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Theme.borderStrong,
+    minHeight: 54,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  googleButtonText: {
-    color: '#1F2937',
-    fontSize: FontSize.sm,
-    fontWeight: '800',
-  },
+  googleButtonText: { color: AppColors.textPrimary, fontSize: FontSize.base, fontWeight: '600' },
 });

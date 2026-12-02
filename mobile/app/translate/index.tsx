@@ -11,15 +11,20 @@ import {
   View,
 } from 'react-native';
 import { CameraView, CameraType, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
-import { Ionicons } from '@expo/vector-icons';
+import {
+  ArrowClockwise, Camera, CameraRotate, CaretLeft, ChatText, Lightning, LightningSlash, Record, ShieldCheck, Sparkle, Stop,
+} from 'phosphor-react-native';
+import { Icon } from '@/components/ui/Icon';
+import { Enter, PulseRing, haptic } from '@/components/ui/Motion';
+import { LinearGradient } from 'expo-linear-gradient';
+import { PressableScale } from '@/components/ui/PressableScale';
+import { Feature, Theme } from '@/constants/theme';
 import { Stack, useRouter } from 'expo-router';
 import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AppColors, FontSize, Radius, Spacing, Shadow } from '../../constants/app-theme';
+import { Radius, Spacing } from '../../constants/app-theme';
 import WordChips from '../../components/translate/WordChips';
 import { useSignSession } from '../../hooks/useSignSession';
-
-const MINT_BORDER = '#BFE8D4';
 
 export default function TranslateScreen() {
   const router = useRouter();
@@ -87,6 +92,13 @@ export default function TranslateScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRunning]);
 
+  // Success haptic each time a new word is captured (not on removal / reset).
+  const prevChipCount = useRef(0);
+  useEffect(() => {
+    if (chips.length > prevChipCount.current) haptic.success();
+    prevChipCount.current = chips.length;
+  }, [chips.length]);
+
   // ── Session controls ──────────────────────────────────────────────────────
 
   const handleStartSession = () => {
@@ -94,6 +106,7 @@ export default function TranslateScreen() {
       Alert.alert('Camera not ready', 'Please wait a moment for the camera to initialise.');
       return;
     }
+    haptic.record();
     startPulse();
     startSession(cameraRef);
   };
@@ -128,27 +141,41 @@ export default function TranslateScreen() {
     return (
       <View style={[styles.permissionWrap, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <View style={styles.permissionIcon}>
-          <Ionicons name="chatbubbles" size={44} color={AppColors.primary} />
-        </View>
-        <Text style={styles.permissionTitle}>Camera Access Needed</Text>
-        <Text style={styles.permissionDesc}>
-          UrSignAI needs camera access to capture and translate your sign gestures in real time.
-          Short clips are sent to the server only for translation, are not kept permanently, and are deleted from your phone after upload.
-        </Text>
-        <TouchableOpacity
-          style={styles.primaryBtn}
-          activeOpacity={0.88}
-          onPress={async () => {
-            await requestPermission();
-            await requestMicPermission();
-          }}
-        >
-          <Text style={styles.primaryBtnText}>Grant Permissions</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.linkBtn} onPress={() => router.back()}>
-          <Text style={styles.linkBtnText}>Go back</Text>
-        </TouchableOpacity>
+        <Enter index={0} style={{ alignItems: 'center' }}>
+          <Icon as={Camera} size={64} color={Feature.voice.solid} weight="duotone" style={{ marginBottom: 16 }} />
+          <Text style={styles.permissionEyebrow}>Sign to Voice</Text>
+          <Text style={styles.permissionTitle}>Camera Access Needed</Text>
+          <Text style={styles.permissionDesc}>
+            UrSignAI needs camera access to capture and translate your sign gestures in real time.
+          </Text>
+        </Enter>
+        <Enter index={1} style={{ alignSelf: 'stretch' }}>
+          <View style={styles.privacyNoteBox}>
+            <Icon as={ShieldCheck} size="md" color={Feature.voice.solid} weight="duotone" />
+            <Text style={styles.privacyNoteText}>
+              Short clips are sent to the server only for translation, are not kept permanently, and are deleted from your phone after upload.
+            </Text>
+          </View>
+        </Enter>
+        <Enter index={2} style={{ alignSelf: 'stretch', alignItems: 'center' }}>
+          <PressableScale
+            scaleTo={0.96}
+            style={{ alignSelf: 'stretch' }}
+            accessibilityRole="button"
+            accessibilityLabel="Grant camera and microphone permissions"
+            onPress={async () => {
+              await requestPermission();
+              await requestMicPermission();
+            }}
+          >
+            <LinearGradient colors={[Feature.voice.from, Feature.voice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primaryBtn}>
+              <Text style={styles.primaryBtnText}>Grant Permissions</Text>
+            </LinearGradient>
+          </PressableScale>
+          <TouchableOpacity style={styles.linkBtn} onPress={() => router.back()} accessibilityRole="button">
+            <Text style={styles.linkBtnText}>Go back</Text>
+          </TouchableOpacity>
+        </Enter>
       </View>
     );
   }
@@ -160,22 +187,30 @@ export default function TranslateScreen() {
       if (lastFeedback) {
         return `${lastFeedback} (Slot ${slotIndex + 1} active)`;
       }
-      if (slotIndex === 0) return '● Recording continuous slot 1...';
-      if (consecutiveEmpty > 0) return `⏸ Slot ${slotIndex + 1} — pause detected (${consecutiveEmpty}/4)`;
-      return `● Recording slot ${slotIndex + 1}...`;
+      if (slotIndex === 0) return 'Recording continuous slot 1...';
+      if (consecutiveEmpty > 0) return `Slot ${slotIndex + 1} — pause detected (${consecutiveEmpty}/4)`;
+      return `Recording slot ${slotIndex + 1}...`;
     }
     if (isFinishing) {
       if (pendingCount > 0) {
         return `AI is processing ${pendingCount} clip${pendingCount !== 1 ? 's' : ''}...`;
       }
       return chips.length > 0
-        ? `✓ Session complete — ${chips.length} sign${chips.length !== 1 ? 's' : ''} captured`
-        : (lastFeedback ? `${lastFeedback} • Tap Start to retry` : '✓ Session ended — no signs detected');
+        ? `Session complete — ${chips.length} sign${chips.length !== 1 ? 's' : ''} captured`
+        : (lastFeedback ? `${lastFeedback} • Tap Start to retry` : 'Session ended — no signs detected');
     }
     return facing === 'front'
-      ? 'Front Camera Active • Tap START SESSION'
-      : 'Back Camera Active • Tap START SESSION';
+      ? 'Front camera active • Tap Start to begin'
+      : 'Back camera active • Tap Start to begin';
   };
+
+  const goToSentence = () =>
+    router.push({
+      pathname: '/translate/sentence',
+      params: {
+        chips: JSON.stringify(chips.map((c) => ({ word: c.word, urdu: c.urdu, english: c.english }))),
+      },
+    } as any);
 
   // ── Main Full-Screen Render ───────────────────────────────────────────────
 
@@ -200,7 +235,7 @@ export default function TranslateScreen() {
       {/* 2. Top Floating Glass Header Bar */}
       <View style={[styles.floatingTopBar, { paddingTop: insets.top + 8 }]}>
         <TouchableOpacity
-          style={styles.glassCircleBtn}
+          style={styles.glassButton}
           onPress={() => {
             if (isRunning) handleStopSession();
             if (router.canGoBack()) {
@@ -210,13 +245,15 @@ export default function TranslateScreen() {
             }
           }}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
-          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
+          <Icon as={CaretLeft} size="md" color={Theme.onCamera} weight="bold" />
         </TouchableOpacity>
 
         <View style={styles.floatingCenterInfo}>
           <Text style={styles.floatingTopTitle}>Sign to Voice</Text>
-          <Text style={styles.floatingTopSub}>Module 5 • Continuous PSL</Text>
+          <Text style={styles.floatingTopSub}>Module 5 · Continuous PSL</Text>
         </View>
 
         {/* LIVE badge (visible only while running) */}
@@ -233,36 +270,43 @@ export default function TranslateScreen() {
         )}
       </View>
 
-      {/* 3. Top-Right Floating Camera Controls (Flip & Flash) */}
-      <View style={[styles.floatingControlsRight, { top: insets.top + 62 }]}>
+      {/* 3. Right-side Floating Camera Controls (Flip & Torch) */}
+      <View style={[styles.floatingControlsRight, { top: insets.top + 70 }]}>
         <TouchableOpacity
-          style={[styles.glassCircleBtn, isRunning && { opacity: 0.4 }]}
+          style={[styles.glassButton, isRunning && styles.glassButtonDisabled]}
           onPress={toggleFacing}
           disabled={isRunning}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Flip camera"
+          accessibilityState={{ disabled: isRunning }}
         >
-          <Ionicons name="camera-reverse" size={22} color="#FFFFFF" />
+          <Icon as={CameraRotate} size="md" color={Theme.onCamera} />
         </TouchableOpacity>
 
         <TouchableOpacity
           style={[
-            styles.glassCircleBtn,
-            torchEnabled && styles.glassCircleBtnActive,
-            facing === 'front' && styles.glassCircleBtnDisabled,
+            styles.glassButton,
+            torchEnabled && styles.glassButtonActive,
+            (facing === 'front' || isRunning) && styles.glassButtonDisabled,
           ]}
           onPress={() => setTorchEnabled((e) => !e)}
           disabled={facing === 'front' || isRunning}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel={torchEnabled ? 'Turn torch off' : 'Turn torch on'}
+          accessibilityState={{ selected: torchEnabled, disabled: facing === 'front' || isRunning }}
         >
-          <Ionicons
-            name={torchEnabled ? 'flash' : 'flash-outline'}
-            size={20}
-            color={facing === 'front' ? 'rgba(255,255,255,0.4)' : '#FFFFFF'}
+          <Icon
+            as={torchEnabled ? Lightning : LightningSlash}
+            size="md"
+            color={Theme.onCamera}
+            weight={torchEnabled ? 'fill' : 'regular'}
           />
         </TouchableOpacity>
       </View>
 
-      {/* 4. Full-Screen Wide Guide Brackets (92% W x 66% H) */}
+      {/* 4. Full-Screen Wide Guide Brackets */}
       <View style={styles.fullScreenGuideOverlay} pointerEvents="none">
         <View style={styles.wideGuideBox}>
           <View style={[styles.cornerBracket, styles.bracketTL, isRunning && styles.bracketLive]} />
@@ -271,11 +315,9 @@ export default function TranslateScreen() {
           <View style={[styles.cornerBracket, styles.bracketBR, isRunning && styles.bracketLive]} />
 
           <View style={[styles.centerTargetBadge, isRunning && styles.centerTargetBadgeLive]}>
-            <Ionicons name="chatbubbles" size={14} color={isRunning ? '#EF4444' : '#00F29D'} />
-            <Text style={[styles.centerTargetBadgeText, isRunning && { color: '#EF4444' }]}>
-              {isRunning
-                ? `Recording Slot ${slotIndex + 1}`
-                : 'Continuous Sign Language Viewport'}
+            <View style={[styles.badgeDot, isRunning && { backgroundColor: Theme.danger }]} />
+            <Text style={styles.centerTargetBadgeText}>
+              {isRunning ? `Recording Slot ${slotIndex + 1}` : 'Continuous Sign Language Viewport'}
             </Text>
           </View>
         </View>
@@ -286,7 +328,7 @@ export default function TranslateScreen() {
         {/* Status / Slot Banner */}
         <View style={[styles.statusBanner, isRunning && styles.statusBannerLive]}>
           <View style={[styles.statusDot, isRunning && styles.statusDotLive]} />
-          <Text style={styles.statusBannerText} numberOfLines={1}>
+          <Text style={styles.statusBannerText} numberOfLines={2}>
             {cameraStatusText()}
           </Text>
           {!isIdle && (
@@ -298,16 +340,16 @@ export default function TranslateScreen() {
           )}
         </View>
 
-        {/* Word Chips Strip (Floating horizontally over camera) */}
+        {/* Word Chips Strip */}
         {chips.length > 0 ? (
           <View style={styles.chipsWrap}>
             <WordChips chips={chips} onDeleteChip={deleteChip} onClearAll={handleClearAll} />
           </View>
         ) : isIdle ? (
           <View style={styles.helpHintPill}>
-            <Ionicons name="sparkles" size={13} color="#00F29D" />
+            <Icon as={Sparkle} size="sm" color={Theme.primarySoft} />
             <Text style={styles.helpHintText}>
-              Perform signs continuously — detected words will appear as chips!
+              Perform signs continuously — detected words will appear as chips.
             </Text>
           </View>
         ) : null}
@@ -316,77 +358,76 @@ export default function TranslateScreen() {
         <View style={styles.actionRow}>
           {isIdle && (
             <>
-              <TouchableOpacity
-                style={[styles.primaryActionBtn, { flex: 1 }]}
+              <PressableScale
+                scaleTo={0.96}
+                style={{ flex: 1 }}
                 onPress={handleStartSession}
-                activeOpacity={0.88}
+                accessibilityRole="button"
+                accessibilityLabel="Start live session"
               >
-                <Ionicons name="radio-button-on" size={20} color="#FFFFFF" />
-                <Text style={styles.primaryActionBtnText}>Start Live Session</Text>
-              </TouchableOpacity>
+                <LinearGradient colors={[Feature.voice.from, Feature.voice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primaryActionBtn}>
+                  <Icon as={Record} size="md" color={Theme.textWhite} weight="fill" />
+                  <Text style={styles.actionBtnText}>Start Live Session</Text>
+                </LinearGradient>
+              </PressableScale>
 
               {chips.length > 0 && (
-                <TouchableOpacity
-                  style={[styles.buildSentenceBtn, { flex: 1 }]}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/translate/sentence',
-                      params: {
-                        chips: JSON.stringify(
-                          chips.map((c) => ({ word: c.word, urdu: c.urdu, english: c.english }))
-                        ),
-                      },
-                    } as any)
-                  }
-                  activeOpacity={0.88}
+                <PressableScale
+                  scaleTo={0.96}
+                  style={[styles.glassBtnSecondary, { flex: 1 }]}
+                  onPress={goToSentence}
+                  accessibilityRole="button"
+                  accessibilityLabel="Build sentence"
                 >
-                  <Ionicons name="volume-medium" size={20} color="#FFFFFF" />
-                  <Text style={styles.primaryActionBtnText}>Build Sentence</Text>
-                </TouchableOpacity>
+                  <Icon as={ChatText} size="md" color={Theme.onCamera} />
+                  <Text style={styles.actionBtnText}>Build Sentence</Text>
+                </PressableScale>
               )}
             </>
           )}
 
           {isRunning && (
-            <TouchableOpacity
+            <PressableScale
+              scaleTo={0.96}
               style={[styles.stopActionBtn, { flex: 1 }]}
               onPress={handleStopSession}
-              activeOpacity={0.88}
+              accessibilityRole="button"
+              accessibilityLabel="Done signing"
             >
-              <Ionicons name="stop-circle" size={22} color="#FFFFFF" />
-              <Text style={styles.stopActionBtnText}>Done Signing (Finish)</Text>
-            </TouchableOpacity>
+              <View style={styles.ctaIconWrap}>
+                <PulseRing active={isRunning} size={30} color="#6EE7B7" />
+                <Icon as={Stop} size="md" color={Theme.textWhite} weight="fill" />
+              </View>
+              <Text style={styles.actionBtnText}>Done Signing (Finish)</Text>
+            </PressableScale>
           )}
 
           {isFinishing && (
             <>
-              <TouchableOpacity
+              <PressableScale
+                scaleTo={0.96}
                 style={[styles.glassBtnSecondary, { flex: 1 }]}
                 onPress={handleNewSession}
-                activeOpacity={0.88}
+                accessibilityRole="button"
+                accessibilityLabel="New session"
               >
-                <Ionicons name="refresh" size={18} color="#FFFFFF" />
-                <Text style={styles.glassBtnSecondaryText}>New Session</Text>
-              </TouchableOpacity>
+                <Icon as={ArrowClockwise} size="md" color={Theme.onCamera} />
+                <Text style={styles.actionBtnText}>New Session</Text>
+              </PressableScale>
 
               {chips.length > 0 && (
-                <TouchableOpacity
-                  style={[styles.buildSentenceBtn, { flex: 2 }]}
-                  onPress={() =>
-                    router.push({
-                      pathname: '/translate/sentence',
-                      params: {
-                        chips: JSON.stringify(
-                          chips.map((c) => ({ word: c.word, urdu: c.urdu, english: c.english }))
-                        ),
-                      },
-                    } as any)
-                  }
-                  activeOpacity={0.88}
+                <PressableScale
+                  scaleTo={0.96}
+                  style={{ flex: 1.6 }}
+                  onPress={goToSentence}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Build sentence from ${chips.length} signs`}
                 >
-                  <Ionicons name="volume-medium" size={20} color="#FFFFFF" />
-                  <Text style={styles.primaryActionBtnText}>Build Sentence ({chips.length})</Text>
-                </TouchableOpacity>
+                  <LinearGradient colors={[Feature.voice.from, Feature.voice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.buildSentenceBtn}>
+                    <Icon as={ChatText} size="md" color={Theme.textWhite} />
+                    <Text style={styles.actionBtnText}>Build Sentence ({chips.length})</Text>
+                  </LinearGradient>
+                </PressableScale>
               )}
             </>
           )}
@@ -397,54 +438,62 @@ export default function TranslateScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000000' },
-  fullScreenContainer: {
-    flex: 1,
-    backgroundColor: '#000000',
-  },
+  container: { flex: 1, backgroundColor: Theme.camera },
+  fullScreenContainer: { flex: 1, backgroundColor: Theme.camera },
   permissionWrap: {
     flex: 1,
-    backgroundColor: AppColors.background,
+    backgroundColor: Theme.background,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: Spacing.xl,
+    paddingHorizontal: Spacing.lg,
   },
-  permissionIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: AppColors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: Spacing.lg,
+  permissionEyebrow: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Feature.voice.solid,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+    marginBottom: 8,
   },
   permissionTitle: {
-    fontSize: FontSize.lg,
-    fontWeight: '800',
-    color: AppColors.textPrimary,
-    marginBottom: Spacing.sm,
+    fontSize: 24,
+    letterSpacing: -0.5,
+    fontWeight: '700',
+    color: Theme.textPrimary,
+    marginBottom: 8,
   },
   permissionDesc: {
-    fontSize: FontSize.sm,
-    color: AppColors.textSecondary,
+    fontSize: 15,
+    color: Theme.textSecondary,
     textAlign: 'center',
-    lineHeight: 20,
-    marginBottom: Spacing.xl,
+    lineHeight: 22,
+    marginBottom: 20,
   },
+  privacyNoteBox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: Theme.surface,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.border,
+    borderRadius: 18,
+    padding: 14,
+    gap: 12,
+    marginBottom: 24,
+    ...Theme.cardShadow,
+  },
+  privacyNoteText: { flex: 1, fontSize: 13, color: Theme.textSecondary, lineHeight: 19 },
   primaryBtn: {
-    height: 54,
-    borderRadius: Radius.md,
-    backgroundColor: AppColors.primary,
+    height: 52,
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
     paddingHorizontal: 24,
-    alignSelf: 'stretch',
   },
-  primaryBtnText: { color: '#FFFFFF', fontSize: FontSize.sm, fontWeight: '800' },
-  linkBtn: { marginTop: Spacing.md, padding: Spacing.sm },
-  linkBtnText: { color: AppColors.textSecondary, fontSize: FontSize.sm, fontWeight: '700' },
+  primaryBtnText: { color: Theme.textWhite, fontSize: 16, fontWeight: '600' },
+  linkBtn: { marginTop: Spacing.md, minHeight: 44, justifyContent: 'center', paddingHorizontal: Spacing.md },
+  linkBtnText: { color: Theme.textSecondary, fontSize: 15, fontWeight: '600' },
 
   /* Top Floating Glass Header */
   floatingTopBar: {
@@ -457,93 +506,49 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingBottom: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.45)',
+    backgroundColor: 'rgba(11,17,32,0.55)',
   },
-  glassCircleBtn: {
+  glassButton: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(15, 23, 42, 0.65)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    backgroundColor: Theme.cameraGlass,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  glassCircleBtnActive: {
-    backgroundColor: 'rgba(0, 242, 157, 0.3)',
-    borderColor: '#00F29D',
-  },
-  glassCircleBtnDisabled: {
-    opacity: 0.4,
-  },
-  floatingCenterInfo: {
-    flex: 1,
-    alignItems: 'center',
-    marginHorizontal: 12,
-  },
-  floatingTopTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-    color: '#FFFFFF',
-  },
-  floatingTopSub: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#00F29D',
-    letterSpacing: 0.5,
-  },
+  glassButtonActive: { backgroundColor: Feature.voice.solid, borderColor: Feature.voice.solid },
+  glassButtonDisabled: { opacity: 0.4 },
+  badgeDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Theme.accentMint },
+  floatingCenterInfo: { flex: 1, alignItems: 'center', marginHorizontal: 12 },
+  floatingTopTitle: { fontSize: 18, fontWeight: '700', color: Theme.onCamera, letterSpacing: -0.2 },
+  floatingTopSub: { fontSize: 12, fontWeight: '500', color: Theme.onCameraMuted, marginTop: 1 },
   liveBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(69, 10, 10, 0.85)',
+    backgroundColor: Theme.danger,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    height: 32,
     borderRadius: Radius.pill,
-    borderWidth: 1.5,
-    borderColor: '#EF4444',
   },
-  liveDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#EF4444',
-  },
-  liveText: {
-    color: '#EF4444',
-    fontSize: 11,
-    fontWeight: '900',
-    letterSpacing: 1,
-  },
+  liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Theme.textWhite },
+  liveText: { color: Theme.textWhite, fontSize: 11, fontWeight: '700', letterSpacing: 1 },
   idleBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(15, 23, 42, 0.75)',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    backgroundColor: Theme.cameraGlass,
+    paddingHorizontal: 12,
+    height: 32,
     borderRadius: Radius.pill,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
   },
-  idleDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#00F29D',
-  },
-  idleText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-    letterSpacing: 0.5,
-  },
-  floatingControlsRight: {
-    position: 'absolute',
-    right: 16,
-    zIndex: 22,
-    gap: 12,
-  },
+  idleDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Theme.accentMint },
+  idleText: { color: Theme.onCamera, fontSize: 11, fontWeight: '700', letterSpacing: 0.6 },
+  floatingControlsRight: { position: 'absolute', right: 16, zIndex: 22, gap: 12 },
 
   /* Wide Guide Overlay */
   fullScreenGuideOverlay: {
@@ -552,69 +557,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: 10,
   },
-  wideGuideBox: {
-    width: '92%',
-    height: '66%',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cornerBracket: {
-    position: 'absolute',
-    width: 38,
-    height: 38,
-    borderColor: '#00F29D',
-  },
-  bracketLive: {
-    borderColor: '#EF4444',
-  },
-  bracketTL: {
-    top: 0,
-    left: 0,
-    borderTopWidth: 4,
-    borderLeftWidth: 4,
-    borderTopLeftRadius: 16,
-  },
-  bracketTR: {
-    top: 0,
-    right: 0,
-    borderTopWidth: 4,
-    borderRightWidth: 4,
-    borderTopRightRadius: 16,
-  },
-  bracketBL: {
-    bottom: 0,
-    left: 0,
-    borderBottomWidth: 4,
-    borderLeftWidth: 4,
-    borderBottomLeftRadius: 16,
-  },
-  bracketBR: {
-    bottom: 0,
-    right: 0,
-    borderBottomWidth: 4,
-    borderRightWidth: 4,
-    borderBottomRightRadius: 16,
-  },
+  wideGuideBox: { width: '88%', height: '60%', alignItems: 'center', justifyContent: 'center' },
+  cornerBracket: { position: 'absolute', width: 34, height: 34, borderColor: 'rgba(255,255,255,0.85)' },
+  bracketLive: { borderColor: Theme.danger },
+  bracketTL: { top: 0, left: 0, borderTopWidth: 2.5, borderLeftWidth: 2.5, borderTopLeftRadius: 14 },
+  bracketTR: { top: 0, right: 0, borderTopWidth: 2.5, borderRightWidth: 2.5, borderTopRightRadius: 14 },
+  bracketBL: { bottom: 0, left: 0, borderBottomWidth: 2.5, borderLeftWidth: 2.5, borderBottomLeftRadius: 14 },
+  bracketBR: { bottom: 0, right: 0, borderBottomWidth: 2.5, borderRightWidth: 2.5, borderBottomRightRadius: 14 },
   centerTargetBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    backgroundColor: Theme.cameraGlass,
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 242, 157, 0.4)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
   },
-  centerTargetBadgeLive: {
-    borderColor: 'rgba(239, 68, 68, 0.5)',
-  },
-  centerTargetBadgeText: {
-    color: '#00F29D',
-    fontSize: 12,
-    fontWeight: '800',
-    letterSpacing: 0.3,
-  },
+  centerTargetBadgeLive: { borderColor: Theme.danger },
+  centerTargetBadgeText: { color: Theme.onCamera, fontSize: 12, fontWeight: '600' },
 
   /* Bottom Floating Console */
   floatingBottomConsole: {
@@ -623,139 +585,90 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 25,
-    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    backgroundColor: 'rgba(11,17,32,0.72)',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: Theme.cameraGlassBorder,
     paddingHorizontal: 16,
-    paddingTop: 10,
+    paddingTop: 12,
   },
   statusBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: Theme.cameraGlass,
     borderRadius: Radius.pill,
     paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.15)',
-    marginBottom: 8,
+    minHeight: 36,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
+    marginBottom: 10,
     gap: 8,
   },
-  statusBannerLive: {
-    borderColor: 'rgba(239, 68, 68, 0.5)',
-  },
-  statusDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#00F29D',
-  },
-  statusDotLive: {
-    backgroundColor: '#EF4444',
-  },
-  statusBannerText: {
-    flex: 1,
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '700',
-  },
+  statusBannerLive: { borderColor: Theme.danger },
+  statusDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Theme.accentMint },
+  statusDotLive: { backgroundColor: Theme.danger },
+  statusBannerText: { flex: 1, color: Theme.onCamera, fontSize: 13, fontWeight: '500' },
   slotCountPill: {
-    backgroundColor: 'rgba(0, 242, 157, 0.2)',
+    backgroundColor: Feature.voice.solid,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
   },
-  slotCountText: {
-    color: '#00F29D',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-  chipsWrap: {
-    marginBottom: 8,
-  },
+  slotCountText: { color: Theme.textWhite, fontSize: 12, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  chipsWrap: { marginBottom: 10 },
   helpHintPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
-    borderRadius: Radius.pill,
+    gap: 8,
+    backgroundColor: Theme.cameraGlass,
+    borderRadius: 14,
     paddingHorizontal: 14,
-    paddingVertical: 6,
-    borderWidth: 1,
-    borderColor: 'rgba(0, 242, 157, 0.25)',
-    marginBottom: 8,
+    paddingVertical: 9,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
+    marginBottom: 10,
   },
-  helpHintText: {
-    flex: 1,
-    color: 'rgba(255, 255, 255, 0.85)',
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  actionRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
+  helpHintText: { flex: 1, color: Theme.onCameraMuted, fontSize: 13, lineHeight: 18 },
+  actionRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  ctaIconWrap: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
   primaryActionBtn: {
     height: 52,
-    borderRadius: Radius.lg,
-    backgroundColor: AppColors.primary,
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 18,
-    ...Shadow,
   },
-  primaryActionBtnText: {
-    color: '#FFFFFF',
-    fontSize: FontSize.sm,
-    fontWeight: '800',
-  },
+  actionBtnText: { color: Theme.textWhite, fontSize: 15, fontWeight: '600' },
   stopActionBtn: {
     height: 52,
-    borderRadius: Radius.lg,
-    backgroundColor: '#EF4444',
+    borderRadius: 16,
+    backgroundColor: Theme.danger,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 18,
-    shadowColor: '#EF4444',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 8,
-    elevation: 4,
-  },
-  stopActionBtnText: {
-    color: '#FFFFFF',
-    fontSize: FontSize.sm,
-    fontWeight: '800',
   },
   buildSentenceBtn: {
     height: 52,
-    borderRadius: Radius.lg,
-    backgroundColor: '#0D9488', // Teal accent
+    borderRadius: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    paddingHorizontal: 18,
-    ...Shadow,
+    paddingHorizontal: 16,
   },
   glassBtnSecondary: {
     height: 52,
-    borderRadius: Radius.lg,
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderRadius: 16,
+    backgroundColor: Theme.cameraGlass,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Theme.cameraGlassBorder,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 14,
-  },
-  glassBtnSecondaryText: {
-    color: '#FFFFFF',
-    fontSize: FontSize.sm,
-    fontWeight: '800',
   },
 });

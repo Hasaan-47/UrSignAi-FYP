@@ -1,55 +1,51 @@
 /**
- * UrSignAI app-wide design tokens.
- * UrSignAI product theme. Keep these values centralized so every surface
- * feels consistent across the learning, dictionary, and camera journeys.
+ * UrSignAI app-wide design tokens (legacy names). Values come from
+ * constants/theme.ts so both token sets stay in sync.
  */
+import { Palette, Theme } from './theme';
 
 export const AppColors = {
-  background: '#F8FAFC',
-  surface: '#FFFFFF',
-  surfaceElevated: '#FFFFFF',
-  surfaceMuted: '#F1F5F9',
+  background: Theme.background,
+  surface: Theme.surface,
+  surfaceElevated: Theme.surface,
+  surfaceMuted: Theme.surfaceAlt,
   surfaceGlass: 'rgba(255, 255, 255, 0.94)',
-  surfaceHighlight: '#E6F4EA',
-  border: '#E2E8F0',
-  borderLight: '#F1F5F9',
-  borderActive: '#00875A',
+  surfaceHighlight: Theme.primaryLight,
+  border: Theme.border,
+  borderLight: Palette.slate100,
+  borderActive: Theme.primary,
 
-  primary: '#00875A',
-  primaryDark: '#006B47',
-  primaryVibrant: '#00875A',
-  primaryLight: '#E6F4EA',
+  primary: Theme.primary,
+  primaryDark: Theme.primaryDark,
+  primaryVibrant: Theme.accentMint,
+  primaryLight: Theme.primaryLight,
 
-  accent: '#D97706',
-  accentLight: '#FEF3C7',
-  accentDark: '#B45309',
+  accent: Theme.accentAmber,
+  accentLight: Palette.amber100,
+  accentDark: Theme.accentAmber,
 
   cyan: '#0F766E',
-  secondary: '#00875A',
-  orange: '#D97706',
-  purple: '#7C3AED',
-  purpleLight: '#F3E8FF',
-  blue: '#2563EB',
-  blueLight: '#DBEAFE',
-  danger: '#DC2626',
-  dangerLight: '#FEE2E2',
+  secondary: Theme.primary,
+  orange: Theme.accentAmber,
+  purple: Theme.indigo,
+  purpleLight: Theme.indigoLight,
+  blue: Theme.indigo,
+  blueLight: Theme.indigoLight,
+  danger: Theme.danger,
+  dangerLight: Palette.red100,
 
-  textPrimary: '#0F172A',
-  textSecondary: '#475569',
-  textMuted: '#94A3B8',
+  textPrimary: Theme.textPrimary,
+  textSecondary: Theme.textSecondary,
+  textMuted: Theme.textMuted,
   textOnPrimary: '#FFFFFF',
 };
 
 export const Shadow = {
-  shadowColor: '#0F172A',
-  shadowOffset: { width: 0, height: 4 },
-  shadowOpacity: 0.08,
-  shadowRadius: 10,
-  elevation: 3,
+  ...Theme.cardShadow,
   // Backwards-compatibility aliases for components reading raw values
   color: '#0F172A',
-  radius: 10,
-  offset: { width: 0, height: 4 },
+  radius: 3,
+  offset: { width: 0, height: 1 },
 };
 
 export const Spacing = {
@@ -65,8 +61,8 @@ export const Radius = {
   xs: 8,
   sm: 12,
   md: 16,
-  lg: 24,
-  xl: 32,
+  lg: 20,
+  xl: 28,
   pill: 999,
 };
 
@@ -77,5 +73,5 @@ export const FontSize = {
   md: 18,
   lg: 22,
   xl: 28,
-  xxl: 36,
-};
+  xxl: 34,
+};

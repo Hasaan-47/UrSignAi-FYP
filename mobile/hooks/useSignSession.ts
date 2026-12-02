@@ -117,19 +117,19 @@ export function useSignSession(): SignSessionControls {
      detectedAnyRef.current = true;
      consecutiveEmptyRef.current = 0;
      setConsecutiveEmpty(0);
-     setLastFeedback(`✓ Captured: ${result.english || result.word} (${result.urdu})`);
+     setLastFeedback(`Captured: ${result.english || result.word} (${result.urdu})`);
      // keep chips in SLOT order, no matter which response comes back first
      setSlotChips((prev) => [...prev, { slot, chip }].sort((a, b) => a.slot - b.slot));
     } else {
      if (result.reason === 'no_hands') {
-      setLastFeedback('⚠ No hands detected in slot');
+      setLastFeedback('No hands detected in slot');
      } else if (result.reason === 'low_confidence') {
-      setLastFeedback(`⚠ Unclear sign (${Math.round((result.confidence || 0) * 100)}% match)`);
+      setLastFeedback(`Unclear sign (${Math.round((result.confidence || 0) * 100)}% match)`);
      } else if (result.reason === 'not_in_vocab') {
       const topW = (result as any).top3?.[0]?.word || '';
-      setLastFeedback(topW ? `⚠ Sign "${topW}" not in active vocab` : '⚠ Gesture not in vocabulary');
+      setLastFeedback(topW ? `Sign "${topW}" not in active vocab` : 'Gesture not in vocabulary');
      } else {
-      setLastFeedback('⚠ Gesture not recognized');
+      setLastFeedback('Gesture not recognized');
      }
      registerEmpty();
     }

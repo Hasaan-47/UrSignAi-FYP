@@ -1,7 +1,10 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { AppColors, FontSize, Radius, Spacing } from '../../constants/app-theme';
+import { HandWaving, X } from 'phosphor-react-native';
+import { Icon } from '@/components/ui/Icon';
+import { Feature, Theme } from '@/constants/theme';
+import { Animated, Pop, layoutSpring } from '@/components/ui/Motion';
+import { Radius } from '../../constants/app-theme';
 
 export interface DetectedChip {
   id: string;
@@ -22,7 +25,7 @@ export default function WordChips({ chips, onDeleteChip, onClearAll }: WordChips
   if (chips.length === 0) {
     return (
       <View style={styles.emptyContainer}>
-        <Ionicons name="chatbubbles-outline" size={20} color={AppColors.textMuted} />
+        <Icon as={HandWaving} size="md" color={Theme.onCameraMuted} weight="duotone" />
         <Text style={styles.emptyText}>Perform a sign — detected words will appear here</Text>
       </View>
     );
@@ -33,7 +36,7 @@ export default function WordChips({ chips, onDeleteChip, onClearAll }: WordChips
       <View style={styles.headerRow}>
         <Text style={styles.headerTitle}>Detected Sign Tokens ({chips.length})</Text>
         {onClearAll && chips.length > 1 && (
-          <TouchableOpacity onPress={onClearAll} hitSlop={8}>
+          <TouchableOpacity onPress={onClearAll} hitSlop={12} accessibilityRole="button" accessibilityLabel="Clear all detected signs">
             <Text style={styles.clearText}>Clear all</Text>
           </TouchableOpacity>
         )}
@@ -48,8 +51,9 @@ export default function WordChips({ chips, onDeleteChip, onClearAll }: WordChips
         {chips.map((chip, index) => {
           const isAmber = chip.level === 'amber';
           return (
-            <View
-              key={chip.id}
+            <Animated.View key={chip.id} layout={layoutSpring}>
+            <Pop
+              from={0.85}
               style={[
                 styles.chip,
                 isAmber ? styles.chipAmber : styles.chipGreen,
@@ -67,16 +71,15 @@ export default function WordChips({ chips, onDeleteChip, onClearAll }: WordChips
               <TouchableOpacity
                 onPress={() => onDeleteChip(chip.id)}
                 style={styles.deleteButton}
-                hitSlop={8}
+                hitSlop={12}
                 activeOpacity={0.7}
+                accessibilityRole="button"
+                accessibilityLabel={`Remove ${chip.english}`}
               >
-                <Ionicons
-                  name="close-circle"
-                  size={18}
-                  color={isAmber ? AppColors.accentDark : AppColors.primaryDark}
-                />
+                <Icon as={X} size={12} weight="bold" color={isAmber ? Theme.accentAmber : Feature.voice.to} />
               </TouchableOpacity>
-            </View>
+            </Pop>
+            </Animated.View>
           );
         })}
       </ScrollView>
@@ -85,9 +88,7 @@ export default function WordChips({ chips, onDeleteChip, onClearAll }: WordChips
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingVertical: 10,
-  },
+  container: { paddingVertical: 4 },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -97,73 +98,43 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontSize: 12,
-    fontWeight: '800',
-    color: AppColors.textSecondary,
+    fontWeight: '600',
+    color: Theme.onCameraMuted,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
   },
-  clearText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: AppColors.danger,
-  },
-  scrollContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingRight: 10,
-  },
+  clearText: { fontSize: 13, fontWeight: '600', color: '#FCA5A5' },
+  scrollContent: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 10 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingLeft: 6,
-    paddingRight: 10,
-    paddingVertical: 8,
+    paddingRight: 8,
+    paddingVertical: 7,
     borderRadius: Radius.pill,
-    borderWidth: 1.5,
+    borderWidth: 1,
     gap: 8,
-    shadowColor: '#000',
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
   },
-  chipGreen: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#86EFAC',
-  },
-  chipAmber: {
-    backgroundColor: '#FFFBEB',
-    borderColor: '#FDE68A',
-  },
+  chipGreen: { backgroundColor: Feature.voice.tint, borderColor: Theme.primarySoft },
+  chipAmber: { backgroundColor: Theme.accentAmberLight, borderColor: '#FDE7B0' },
   indexBadge: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: 'rgba(0,0,0,0.06)',
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: Theme.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  indexText: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: AppColors.textSecondary,
-  },
-  chipBody: {
-    alignItems: 'flex-start',
-  },
-  urduText: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: AppColors.textPrimary,
-  },
-  englishText: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: AppColors.textSecondary,
-  },
+  indexText: { fontSize: 11, fontWeight: '700', color: Theme.textSecondary, fontVariant: ['tabular-nums'] },
+  chipBody: { alignItems: 'flex-start' },
+  urduText: { fontSize: 16, fontWeight: '700', color: Theme.textPrimary },
+  englishText: { fontSize: 12, fontWeight: '500', color: Theme.textSecondary },
   deleteButton: {
-    padding: 2,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginLeft: 2,
   },
   emptyContainer: {
@@ -173,16 +144,11 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 18,
     paddingHorizontal: 16,
-    backgroundColor: AppColors.surfaceMuted,
-    borderRadius: Radius.md,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: AppColors.border,
+    borderColor: Theme.cameraGlassBorder,
     borderStyle: 'dashed',
     marginVertical: 4,
   },
-  emptyText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: AppColors.textMuted,
-  },
+  emptyText: { fontSize: 13, fontWeight: '500', color: Theme.onCameraMuted },
 });
