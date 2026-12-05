@@ -16,6 +16,9 @@ from app.api.routes import text_to_sign
 from app.services.sign_predictor import load_predictor
 from app.services.translation_service import warm_up
 from app.api.routes import chat
+from app.api.routes import admin
+from app.api.routes import admin_users
+
 
 app = FastAPI(
     title=settings.app_name,
@@ -32,6 +35,8 @@ app.include_router(translate_router.router)
 app.include_router(translate_sentence.router)
 app.include_router(text_to_sign.router)
 app.include_router(chat.router)
+app.include_router(admin.router)
+app.include_router(admin_users.router)
 
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "ml_assets", "ursignai_attention_best_model.h5")
 LABEL_MAP_PATH = os.path.join(os.path.dirname(__file__), "ml_assets", "label_map.json")

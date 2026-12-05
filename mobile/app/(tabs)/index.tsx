@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  Pressable,
   StatusBar,
   RefreshControl,
 } from 'react-native';
@@ -12,9 +13,10 @@ import { useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import {
-  ArrowRight, ArrowUpRight, BookOpenText, Flame, HandWaving, Play, SealCheck, Sparkle, Stack, TextAa, VideoCamera,
+  ArrowRight, ArrowUpRight, BookOpenText, Flame, HandWaving, List, Play, SealCheck, Sparkle, Stack, TextAa, VideoCamera,
 } from 'phosphor-react-native';
 import type { Icon as PhosphorIcon } from 'phosphor-react-native';
+import Sidebar from '@/components/Sidebar';
 import { Icon } from '@/components/ui/Icon';
 import { Enter } from '@/components/ui/Motion';
 import { PressableScale } from '@/components/ui/PressableScale';
@@ -48,6 +50,7 @@ export default function HomeScreen() {
   const [dailySign, setDailySign] = useState<Sign | null>(null);
   const [loadFailed, setLoadFailed] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
   const loadDashboardData = useCallback(async () => {
     setLoadFailed(false);
@@ -135,14 +138,29 @@ export default function HomeScreen() {
       >
         {/* Header */}
         <Enter index={0} style={styles.headerRow}>
+          <Pressable
+            onPress={() => setMenuOpen(true)}
+            hitSlop={10}
+            style={styles.menuBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Open navigation menu"
+          >
+            <Icon as={List} size={22} color={Theme.textPrimary} weight="bold" />
+          </Pressable>
           <View style={{ flex: 1 }}>
             <Text style={styles.eyebrow}>{dateLabel}</Text>
             <Text style={styles.greeting} numberOfLines={1}>{greeting},</Text>
             <Text style={styles.name} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{userName}</Text>
           </View>
-          <View style={styles.avatarCircle}>
+          <Pressable
+            onPress={() => setMenuOpen(true)}
+            hitSlop={8}
+            style={styles.avatarCircle}
+            accessibilityRole="button"
+            accessibilityLabel="Open account menu"
+          >
             <Text style={styles.avatarText}>{userInitial}</Text>
-          </View>
+          </Pressable>
         </Enter>
 
         {/* Primary feature */}
@@ -240,6 +258,8 @@ export default function HomeScreen() {
           )}
         </Enter>
       </ScrollView>
+
+      <Sidebar visible={menuOpen} onClose={() => setMenuOpen(false)} />
     </View>
   );
 }
@@ -286,6 +306,11 @@ const styles = StyleSheet.create({
   scrollContent: { paddingHorizontal: 20, paddingTop: 12 },
 
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20, gap: 12 },
+  menuBtn: {
+    width: 42, height: 42, borderRadius: 13, backgroundColor: Theme.surface,
+    borderWidth: 1, borderColor: Theme.border, alignItems: 'center', justifyContent: 'center',
+    alignSelf: 'flex-start', marginTop: 2, ...Theme.cardShadow,
+  },
   eyebrow: { fontSize: 13, fontWeight: '600', color: Theme.textMuted, marginBottom: 6, textTransform: 'uppercase', letterSpacing: 0.6 },
   greeting: { fontSize: 17, fontWeight: '500', color: Theme.textSecondary },
   name: { fontSize: 30, lineHeight: 36, fontWeight: '700', color: Theme.textPrimary, letterSpacing: -0.8 },
