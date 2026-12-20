@@ -27,7 +27,7 @@
       "permissions": ["CAMERA", "RECORD_AUDIO"]
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [

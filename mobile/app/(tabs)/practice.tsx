@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -21,6 +22,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatWord } from '@/services/learningApi';
 import { predictSignFromVideo, PredictionResult } from '../../services/predictApi';
+import { pickWebVideo } from '../../lib/webVideoPicker';
 import { Feature, Theme } from '../../constants/theme';
 
 const RECORDING_DURATION_MS = 2500;
@@ -46,6 +48,91 @@ export default function PracticeScreen() {
     }, 4500);
     return () => clearTimeout(timer);
   }, [lastPrediction]);
+
+  const uploadAndPredict = async (videoUri: string) => {
+    setIsUploading(true);
+    try {
+      const result: PredictionResult = await predictSignFromVideo(videoUri);
+      setLastPrediction(result);
+      setIsUploading(false);
+      if (result.feedback_band === 'green') haptic.success();
+      router.push({
+        pathname: '/practice/result',
+        params: {
+          predicted_word: result.predicted_word,
+          confidence: String(result.confidence),
+          feedback_band: result.feedback_band,
+        },
+      });
+    } catch (error: any) {
+      setIsUploading(false);
+      const rawMsg = error?.message;
+      const displayMsg =
+        rawMsg && rawMsg !== 'Network request failed'
+          ? rawMsg
+          : 'Cannot reach the AI server right now. Please try again in a moment.';
+      if (Platform.OS === 'web' && typeof window !== 'undefined') {
+        window.alert(displayMsg);
+      } else {
+        Alert.alert('Prediction error', displayMsg);
+      }
+    }
+  };
+
+  if (Platform.OS === 'web') {
+    const handleWebPick = async () => {
+      if (isUploading) return;
+      const picked = await pickWebVideo();
+      if (!picked) return;
+      await uploadAndPredict(picked.uri);
+    };
+
+    return (
+      <View style={[styles.centeredContainer, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}>
+        <StatusBar barStyle="dark-content" backgroundColor={Theme.background} />
+        <Enter index={0} style={{ alignItems: 'center' }}>
+          <Icon as={Camera} size={64} color={Feature.practice.solid} weight="duotone" style={{ marginBottom: 16 }} />
+          <Text style={styles.permissionEyebrow}>AI Sign Practice</Text>
+          <Text style={styles.permissionTitle}>Record or Upload a Sign Clip</Text>
+          <Text style={styles.permissionDesc}>
+            Capture a short 2–3 second Pakistan Sign Language clip with your phone camera or upload a video to get instant Green / Amber / Red AI feedback.
+          </Text>
+        </Enter>
+
+        <Enter index={1} style={{ alignSelf: 'stretch' }}>
+          <View style={styles.privacyNoteBox}>
+            <Icon as={ShieldCheck} size="md" color={Feature.practice.solid} weight="duotone" />
+            <Text style={styles.privacyNoteText}>
+              Processed in memory via MediaPipe 3D Hand Landmarks + BiLSTM Self-Attention (91.85% Top-1 accuracy). Clips are never stored.
+            </Text>
+          </View>
+        </Enter>
+
+        <Enter index={2} style={{ alignSelf: 'stretch' }}>
+          <PressableScale
+            scaleTo={0.96}
+            accessibilityRole="button"
+            disabled={isUploading}
+            onPress={handleWebPick}
+          >
+            <LinearGradient colors={[Feature.practice.from, Feature.practice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.permissionButton}>
+              {isUploading ? (
+                <>
+                  <ActivityIndicator color={Theme.textWhite} />
+                  <Text style={styles.permissionButtonText}>Analyzing Sign...</Text>
+                </>
+              ) : (
+                <>
+                  <Text style={styles.permissionButtonText}>Record / Upload Sign Video</Text>
+                  <Icon as={ArrowRight} size="sm" color={Theme.textWhite} weight="bold" />
+                </>
+              )}
+            </LinearGradient>
+          </PressableScale>
+        </Enter>
+      </View>
+    );
+  }
 
   if (!permission || !micPermission) {
     return <View style={styles.container} />;
@@ -127,32 +214,6 @@ export default function PracticeScreen() {
       setIsRecording(false);
       setIsUploading(false);
       Alert.alert('Recording error', error?.message ?? 'Something went wrong while recording.');
-    }
-  };
-
-  const uploadAndPredict = async (videoUri: string) => {
-    setIsUploading(true);
-    try {
-      const result: PredictionResult = await predictSignFromVideo(videoUri);
-      setLastPrediction(result);
-      setIsUploading(false);
-      if (result.feedback_band === 'green') haptic.success();
-      router.push({
-        pathname: '/practice/result',
-        params: {
-          predicted_word: result.predicted_word,
-          confidence: String(result.confidence),
-          feedback_band: result.feedback_band,
-        },
-      });
-    } catch (error: any) {
-      setIsUploading(false);
-      const rawMsg = error?.message;
-      const displayMsg =
-        rawMsg && rawMsg !== 'Network request failed'
-          ? rawMsg
-          : "Cannot reach the server. Check that the laptop and phone are on the same WiFi and uvicorn is running.";
-      Alert.alert('Prediction error', displayMsg);
     }
   };
 

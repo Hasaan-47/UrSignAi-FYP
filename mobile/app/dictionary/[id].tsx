@@ -86,7 +86,7 @@ export default function SignDetailScreen() {
       <Enter index={0} style={styles.videoCard}>
         {sign.video_url ? (
           <>
-            <VideoView style={styles.video} player={player} fullscreenOptions={{ enable: true }} />
+            <VideoView style={styles.video} player={player} contentFit="cover" fullscreenOptions={{ enable: true }} />
             <View style={styles.videoHint}>
               <Icon as={ArrowsOut} size="xs" color="#FFFFFF" />
               <Text style={styles.videoHintText}>Looping example · tap fullscreen to focus</Text>
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
   videoCard: {
     borderRadius: 22, overflow: 'hidden', backgroundColor: Theme.camera, ...Theme.raisedShadow,
   },
-  video: { width: '100%', height: 300 },
+  video: { width: '100%', aspectRatio: 16 / 9 },
   videoEmpty: { alignItems: 'center', justifyContent: 'center' },
   videoEmptyText: { color: '#FFFFFF', fontSize: 15, fontWeight: '600' },
   videoEmptySub: { color: Theme.onCameraMuted, fontSize: 13, marginTop: 4 },

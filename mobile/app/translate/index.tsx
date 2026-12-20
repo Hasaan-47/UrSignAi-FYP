@@ -4,6 +4,7 @@ import {
   Alert,
   Animated,
   Easing,
+  Platform,
   StatusBar,
   StyleSheet,
   Text,
@@ -25,6 +26,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Radius, Spacing } from '../../constants/app-theme';
 import WordChips from '../../components/translate/WordChips';
 import { useSignSession } from '../../hooks/useSignSession';
+import { translateClip } from '../../services/translateApi';
+import { pickWebVideo } from '../../lib/webVideoPicker';
 
 export default function TranslateScreen() {
   const router = useRouter();
@@ -35,6 +38,9 @@ export default function TranslateScreen() {
   const [micPermission, requestMicPermission] = useMicrophonePermissions();
   const [facing, setFacing] = useState<CameraType>('front');
   const [torchEnabled, setTorchEnabled] = useState(false);
+  const [webChips, setWebChips] = useState<{ id: string; word: string; urdu: string; english: string; confidence: number; level: 'green' | 'amber' }[]>([]);
+  const [webBusy, setWebBusy] = useState(false);
+  const [webMsg, setWebMsg] = useState<string | null>(null);
 
   // ── Camera ref passed into the session hook ──────────────────────────────
   const cameraRef = useRef<CameraView>(null);
@@ -131,6 +137,114 @@ export default function TranslateScreen() {
     if (isRunning) return; // don't flip mid-session
     setFacing((current) => (current === 'back' ? 'front' : 'back'));
   };
+
+  // ── Web Sign-to-Voice Fallback ────────────────────────────────────────────
+  if (Platform.OS === 'web') {
+    const handleWebAddSign = async () => {
+      if (webBusy) return;
+      const picked = await pickWebVideo();
+      if (!picked) return;
+      setWebBusy(true);
+      setWebMsg('Analyzing sign clip...');
+      try {
+        const res = await translateClip(picked.uri);
+        if (res.status === 'ok' && res.word) {
+          setWebChips((prev) => [
+            ...prev,
+            {
+              id: `${Date.now()}-${prev.length}`,
+              word: res.word!,
+              urdu: res.urdu ?? res.word!,
+              english: res.english ?? res.word!,
+              confidence: res.confidence,
+              level: res.level ?? 'green',
+            },
+          ]);
+          setWebMsg(`Detected: ${res.english ?? res.word} (${Math.round(res.confidence * 100)}%)`);
+        } else {
+          setWebMsg(res.message || 'Sign unclear — please try another clip.');
+        }
+      } catch (e: any) {
+        setWebMsg(e?.message ?? 'Could not reach translation server.');
+      } finally {
+        setWebBusy(false);
+      }
+    };
+
+    const goToWebSentence = () =>
+      router.push({
+        pathname: '/translate/sentence',
+        params: {
+          chips: JSON.stringify(webChips.map((c) => ({ word: c.word, urdu: c.urdu, english: c.english }))),
+        },
+      } as any);
+
+    return (
+      <View style={[styles.permissionWrap, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <Enter index={0} style={{ alignItems: 'center' }}>
+          <Icon as={Camera} size={60} color={Feature.voice.solid} weight="duotone" style={{ marginBottom: 14 }} />
+          <Text style={styles.permissionEyebrow}>Sign to Voice (Web)</Text>
+          <Text style={styles.permissionTitle}>Translate PSL Clips to Speech</Text>
+          <Text style={styles.permissionDesc}>
+            Record or upload one or more short PSL sign clips to build a natural Urdu &amp; English spoken sentence.
+          </Text>
+        </Enter>
+
+        {webMsg ? (
+          <View style={[styles.privacyNoteBox, { marginBottom: 14 }]}>
+            <Icon as={Sparkle} size="sm" color={Feature.voice.solid} weight="duotone" />
+            <Text style={styles.privacyNoteText}>{webMsg}</Text>
+          </View>
+        ) : null}
+
+        {webChips.length > 0 ? (
+          <View style={{ alignSelf: 'stretch', marginBottom: 16 }}>
+            <WordChips
+              chips={webChips}
+              onDeleteChip={(id: string) => setWebChips((prev) => prev.filter((c) => c.id !== id))}
+              onClearAll={() => setWebChips([])}
+            />
+          </View>
+        ) : null}
+
+        <Enter index={2} style={{ alignSelf: 'stretch', alignItems: 'center', gap: 12 }}>
+          <PressableScale
+            scaleTo={0.96}
+            style={{ alignSelf: 'stretch' }}
+            disabled={webBusy}
+            accessibilityRole="button"
+            onPress={handleWebAddSign}
+          >
+            <LinearGradient colors={[Feature.voice.from, Feature.voice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primaryBtn}>
+              {webBusy ? (
+                <ActivityIndicator color={Theme.textWhite} />
+              ) : (
+                <Text style={styles.primaryBtnText}>Record / Upload Sign Clip</Text>
+              )}
+            </LinearGradient>
+          </PressableScale>
+
+          {webChips.length > 0 ? (
+            <PressableScale
+              scaleTo={0.96}
+              style={{ alignSelf: 'stretch' }}
+              accessibilityRole="button"
+              onPress={goToWebSentence}
+            >
+              <LinearGradient colors={[Feature.practice.from, Feature.practice.to]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.primaryBtn}>
+                <Text style={styles.primaryBtnText}>Build Urdu &amp; English Sentence ({webChips.length})</Text>
+              </LinearGradient>
+            </PressableScale>
+          ) : null}
+
+          <TouchableOpacity style={styles.linkBtn} onPress={() => router.back()} accessibilityRole="button">
+            <Text style={styles.linkBtnText}>Go back</Text>
+          </TouchableOpacity>
+        </Enter>
+      </View>
+    );
+  }
 
   // ── Permission Guard ──────────────────────────────────────────────────────
   if (!permission || !micPermission) {

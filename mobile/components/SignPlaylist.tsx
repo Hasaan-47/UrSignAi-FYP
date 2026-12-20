@@ -83,7 +83,8 @@ export default function SignPlaylist({ clips }: Props) {
         <VideoView
           player={player}
           style={styles.video}
-          contentFit="contain"
+          contentFit="cover"
+          fullscreenOptions={{ enable: true }}
           nativeControls={false}
         />
         <View style={styles.counter}>
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
     backgroundColor: Theme.camera,
     borderRadius: 22,
     overflow: 'hidden',
-    aspectRatio: 3 / 4,
+    aspectRatio: 16 / 9,
     width: '100%',
   },
   video: { width: '100%', height: '100%' },

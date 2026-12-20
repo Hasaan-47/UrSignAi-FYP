@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { API_URL } from '../lib/config';
 
 export interface Top3Item {
@@ -34,11 +35,16 @@ const CLIP_TIMEOUT_MS = 20000;
 */
 export async function translateClip(videoUri: string): Promise<TranslateClipResponse> {
  const formData = new FormData();
- formData.append('file', {
-  uri: videoUri,
-  name: 'convo_clip.mp4',
-  type: 'video/mp4',
- } as any);
+ if (Platform.OS === 'web') {
+  const blob = await (await fetch(videoUri)).blob();
+  formData.append('file', blob, 'convo_clip.mp4');
+ } else {
+  formData.append('file', {
+   uri: videoUri,
+   name: 'convo_clip.mp4',
+   type: 'video/mp4',
+  } as any);
+ }
 
  const controller = new AbortController();
  const timer = setTimeout(() => controller.abort(), CLIP_TIMEOUT_MS);

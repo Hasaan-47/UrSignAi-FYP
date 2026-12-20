@@ -73,6 +73,11 @@ CONFIDENCE_AMBER = 0.50   # uncertain — ask user to retry
 MIN_HAND_FRAME_RATIO = 0.20   # at least 20% of frames (12/60) must contain detected hand landmarks
 MIN_MOTION_VARIANCE = 0.0015  # hands must display active dynamic movement, not standing still
 
+# Inference-time Test-Time Augmentation (horizontal mirror) for handedness invariance
+DIRECTION_SENSITIVE = {"left_hand", "right_hand", "left", "right"}
+MIRROR_MARGIN = 0.10   # mirrored only overrides original if >10% more confident
+DEBUG_TTA = True       # set False before final demo to keep uvicorn terminal clean
+
 
 class SignPredictor:
     def __init__(self, model_path: str, label_map_path: str):
@@ -102,16 +107,22 @@ class SignPredictor:
             min_tracking_confidence=0.5,
         )
 
-    def _normalize_hand(self, landmarks) -> np.ndarray:
+    def _normalize_hand(self, landmarks, frame_shape=None) -> np.ndarray:
         """
         Wrist-relative normalization: subtract the wrist (landmark 0) position
         from every landmark in the hand, so the representation is translation-
-        invariant. Matches the training-time preprocessing described in project
-        notes. If Colab also scaled by hand size, add that here.
+        invariant. For portrait mobile videos (h > w), rescales dx/dy/dz to
+        match the 16:9 landscape coordinate aspect ratio used during training.
         """
         coords = np.array([[lm.x, lm.y, lm.z] for lm in landmarks.landmark])
         wrist = coords[0].copy()
         coords -= wrist
+        if frame_shape is not None:
+            h, w = frame_shape[:2]
+            if h > w:
+                coords[:, 0] *= (w / h)
+                coords[:, 1] *= (h / w)
+                coords[:, 2] *= (w / h)
         return coords.flatten()  # shape (63,)
 
     def _extract_landmarks_from_frame(self, frame_bgr) -> np.ndarray:
@@ -138,7 +149,7 @@ class SignPredictor:
                 # mobile app does NOT mirror the preview — verify against a
                 # known test clip before trusting it.
                 label = handedness.classification[0].label  # "Left" or "Right"
-                vec = self._normalize_hand(hand_landmarks)
+                vec = self._normalize_hand(hand_landmarks, frame_bgr.shape)
                 if label == "Left":
                     right[:] = vec  # camera "Left" == subject's right hand
                 else:
@@ -165,6 +176,9 @@ class SignPredictor:
         if len(frames) == 0:
             raise ValueError("No frames could be read from the uploaded video.")
 
+        if DEBUG_TTA:
+            print(f"[TTA DEBUG] raw video frames={len(frames)}, frame_shape(H,W,C)={frames[0].shape}")
+
         # Uniformly sample/pad to SEQUENCE_LENGTH
         if len(frames) >= SEQUENCE_LENGTH:
             idxs = np.linspace(0, len(frames) - 1, SEQUENCE_LENGTH).astype(int)
@@ -176,6 +190,65 @@ class SignPredictor:
             [self._extract_landmarks_from_frame(f) for f in sampled_frames]
         )  # (60, 126)
         return sequence
+
+    def _mirror_sequence(self, sequence: np.ndarray) -> np.ndarray:
+        """
+        Horizontally mirrors a (60, 126) wrist-relative hand sequence:
+        negates wrist-relative X coordinates (0, 3, 6, ...) and swaps
+        left (0..62) and right (63..125) hand slots.
+        """
+        left = sequence[:, :FEATURES_PER_HAND].copy()
+        right = sequence[:, FEATURES_PER_HAND:].copy()
+
+        left[:, 0::3] *= -1.0
+        right[:, 0::3] *= -1.0
+
+        return np.concatenate([right, left], axis=1)
+
+    def _debug_slots(self, sequence: np.ndarray) -> None:
+        if not DEBUG_TTA:
+            return
+        left_frames = int(np.count_nonzero(np.abs(sequence[:, :FEATURES_PER_HAND]).sum(axis=1)))
+        right_frames = int(np.count_nonzero(np.abs(sequence[:, FEATURES_PER_HAND:]).sum(axis=1)))
+        nz = sequence[np.any(sequence != 0, axis=1)]
+        dx_rng = f"[{nz[:, 0::3].min():.3f}, {nz[:, 0::3].max():.3f}]" if len(nz) else "none"
+        dy_rng = f"[{nz[:, 1::3].min():.3f}, {nz[:, 1::3].max():.3f}]" if len(nz) else "none"
+        print(f"[TTA DEBUG] LEFT(0-62)={left_frames}/60 | RIGHT(63-125)={right_frames}/60 | dx={dx_rng} | dy={dy_rng}")
+
+    def _predict_with_tta(self, sequence: np.ndarray):
+        """
+        Runs a single batched forward pass on [original, mirrored] of shape (2, 60, 126)
+        and returns (winning_probs, used_mirror).
+        """
+        mirrored_seq = self._mirror_sequence(sequence)
+        batch = np.stack([sequence, mirrored_seq], axis=0)  # (2, 60, 126)
+        all_probs = self.model.predict(batch, verbose=0)
+        probs_orig, probs_mirr = all_probs[0], all_probs[1]
+
+        idx_orig = int(np.argmax(probs_orig))
+        idx_mirr = int(np.argmax(probs_mirr))
+        conf_orig = float(probs_orig[idx_orig])
+        conf_mirr = float(probs_mirr[idx_mirr])
+
+        word_orig = self.idx_to_word[idx_orig]
+        word_mirr = self.idx_to_word[idx_mirr]
+
+        use_mirror = (
+            conf_mirr > conf_orig + MIRROR_MARGIN
+            and word_mirr.lower() != "nothing"
+            and word_mirr.lower() not in DIRECTION_SENSITIVE
+            and word_orig.lower() not in DIRECTION_SENSITIVE
+        )
+
+        if DEBUG_TTA:
+            print(
+                f"[TTA DEBUG] orig={word_orig} ({conf_orig:.2f}) | "
+                f"mirr={word_mirr} ({conf_mirr:.2f}) | used_mirror={use_mirror}"
+            )
+
+        if use_mirror:
+            return probs_mirr, True
+        return probs_orig, False
 
     def predict_from_video_bytes(self, video_bytes: bytes, suffix: str = ".mp4") -> dict:
         """
@@ -193,6 +266,7 @@ class SignPredictor:
 
         try:
             sequence = self._video_to_sequence(tmp_path)  # (60, 126)
+            self._debug_slots(sequence)
 
             # 1. Hand Presence Validation:
             # Each frame is 126 values. If no hands detected, all 126 are 0.
@@ -222,9 +296,8 @@ class SignPredictor:
                         "message": "Movement was too stationary. Please perform the full sign gesture.",
                     }
 
-            # 3. Model Inference:
-            batch = np.expand_dims(sequence, axis=0)       # (1, 60, 126)
-            probs = self.model.predict(batch, verbose=0)[0]  # (255,)
+            # 3. Model Inference (with horizontal-mirror TTA for left/right hand invariance):
+            probs, _ = self._predict_with_tta(sequence)  # (255,)
 
             top_idx = np.argsort(probs)[::-1][:3]
             top3 = [

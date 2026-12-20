@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { CameraType, CameraView, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -18,6 +18,7 @@ import { PressableScale } from '@/components/ui/PressableScale';
 import FeedbackBadge from '../../components/FeedbackBadge';
 import MasteryPill from '../../components/MasteryPill';
 import { predictSignFromVideo, PredictionResult } from '../../services/predictApi';
+import { pickWebVideo } from '../../lib/webVideoPicker';
 import { logAttempt, formatWord, AttemptResponse } from '../../services/learningApi';
 
 const RECORDING_DURATION_MS = 2500;
@@ -134,12 +135,12 @@ export default function ChallengeScreen() {
     }
   };
 
-  // ----- Permission screen -----
-  if (!permission || !micPermission) {
+  // ----- Permission screen (native only) -----
+  if (Platform.OS !== 'web' && (!permission || !micPermission)) {
     return <View style={styles.container} />;
   }
 
-  if (!permission.granted || !micPermission.granted) {
+  if (Platform.OS !== 'web' && (!permission?.granted || !micPermission?.granted)) {
     return (
       <View style={[styles.permissionWrap, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}>
         <Stack.Screen options={{ headerShown: false }} />
@@ -168,6 +169,60 @@ export default function ChallengeScreen() {
   }
 
   const busy = phase === 'recording' || phase === 'analyzing';
+
+  const handleWebRecord = async () => {
+    if (phase !== 'idle') return;
+    const picked = await pickWebVideo();
+    if (!picked) return;
+    try {
+      setPhase('analyzing');
+      const result = await predictSignFromVideo(picked.uri);
+      setPrediction(result);
+      try {
+        const saved = await logAttempt(signId, result.predicted_word, result.confidence);
+        setAttempt(saved);
+      } catch (e: any) {
+        setSaveError(e?.message ?? 'Could not save this attempt.');
+      }
+      setPhase('result');
+    } catch (e: any) {
+      setPhase('idle');
+      const msg = e?.message ?? 'Could not process your video. Please try again.';
+      if (typeof window !== 'undefined') window.alert(msg);
+    }
+  };
+
+  // =========================================================================
+  // STEP 2: FULL-SCREEN CAMERA VIEW (WEB UPLOAD FALLBACK)
+  // =========================================================================
+  if (step === 'camera' && phase !== 'result' && Platform.OS === 'web') {
+    return (
+      <View style={[styles.permissionWrap, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }]}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <Icon as={Camera} size={64} color={Feature.learn.solid} weight="duotone" style={{ marginBottom: 16 }} />
+        <Text style={styles.permissionTitle}>Perform: {targetLabel}</Text>
+        <Text style={styles.permissionDesc}>
+          Record a 2–3 second video clip of "{targetLabel}" on your phone or upload a clip to verify mastery.
+        </Text>
+        <PressableScale
+          scaleTo={0.97}
+          style={[styles.primaryBtn, { alignSelf: 'stretch' }]}
+          disabled={busy}
+          onPress={handleWebRecord}
+          accessibilityRole="button"
+        >
+          {busy ? (
+            <ActivityIndicator color={Theme.textWhite} />
+          ) : (
+            <Text style={styles.primaryBtnText}>Record / Upload Sign Video</Text>
+          )}
+        </PressableScale>
+        <Pressable style={styles.linkBtn} onPress={switchToWatch} disabled={busy} accessibilityRole="button">
+          <Text style={styles.linkBtnText}>Watch reference video again</Text>
+        </Pressable>
+      </View>
+    );
+  }
 
   // =========================================================================
   // STEP 2: FULL-SCREEN CAMERA VIEW

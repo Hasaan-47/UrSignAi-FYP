@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import { API_URL } from "../lib/config";
 
 export interface WordConfidence {
@@ -51,14 +52,20 @@ export async function predictSignFromVideo(
     console.log(`predict attempt ${attempt} -> ${url}`);
 
     const formData = new FormData();
-    // React Native's FormData expects this specific shape for file uploads —
-    // not a real Blob, just an object with uri/name/type. This matches what
-    // FastAPI's UploadFile expects on the other end.
-    formData.append("file", {
-      uri: videoUri,
-      name: "practice_clip.mp4",
-      type: "video/mp4",
-    } as any);
+    if (Platform.OS === "web") {
+      // On web browsers, FormData requires a real Blob/File rather than RN's { uri, name, type } shim.
+      const blob = await (await fetch(videoUri)).blob();
+      formData.append("file", blob, "practice_clip.mp4");
+    } else {
+      // React Native's FormData expects this specific shape for file uploads —
+      // not a real Blob, just an object with uri/name/type. This matches what
+      // FastAPI's UploadFile expects on the other end.
+      formData.append("file", {
+        uri: videoUri,
+        name: "practice_clip.mp4",
+        type: "video/mp4",
+      } as any);
+    }
 
     try {
       const response = await fetchWithTimeout(

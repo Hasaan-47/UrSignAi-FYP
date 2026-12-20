@@ -8,7 +8,7 @@ function resolveApiUrl(): string {
   const host = hostUri?.split(':')[0];
   if (host) return `http://${host}:8000`;
 
-  return 'http://172.16.110.158:8000';
+  return 'http://192.168.137.1:8000';
 }
 
 export const API_URL = resolveApiUrl();

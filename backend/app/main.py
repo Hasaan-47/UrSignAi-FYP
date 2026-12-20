@@ -5,6 +5,7 @@ UrSignAI Backend — entrypoint.
 import os
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.api.routes import auth, users, progress, learning
@@ -23,6 +24,14 @@ from app.api.routes import admin_users
 app = FastAPI(
     title=settings.app_name,
     debug=settings.debug,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(auth.router)
@@ -46,6 +55,11 @@ LABEL_MAP_PATH = os.path.join(os.path.dirname(__file__), "ml_assets", "label_map
 def startup_event():
     load_predictor(MODEL_PATH, LABEL_MAP_PATH)
     warm_up()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "app": settings.app_name}
 
 
 @app.get("/")

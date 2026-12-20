@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.pytest_cache/
+tests/
+*.npz
+app/ml_assets/final_combined_dataset.npz
+app/alert_1.mp4
+.git/
+.gitignore
