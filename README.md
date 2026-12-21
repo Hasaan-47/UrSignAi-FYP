@@ -135,18 +135,6 @@ pytest tests/ -v
 
 ---
 
-## 👥 Project Team & Supervision
-
-**COMSATS University Islamabad** — Department of Computer Science (`BS Data Science, 2023–2027`)
-
-- **Muhammad Hassan Zafar** (`SP23-BDS-057`) — AI/ML Pipeline, FastAPI Backend, Cloud Deployment & Full-Stack Development  
-  [GitHub](https://github.com/Hasaan-47) • [LinkedIn](https://www.linkedin.com/in/hassaan-zafar-34488541b/) • `hassaanch575@gmail.com`
-- **Bilal Mehmood** (`SP23-BDS-058`) — Co-Developer • Mobile UI/UX, Backend Integration & QA Testing  
-  `mehmoodbilal177@gmail.com`
-- **Supervisor:** **Dr. Nusrat Shaheen** — Faculty Advisor, Department of Computer Science, CUI
-
----
-
 <div align="center">
   Built with ❤️ for inclusive communication in Pakistan • <a href="https://ursignai.vercel.app">Try UrSignAI Live</a>
 </div>
