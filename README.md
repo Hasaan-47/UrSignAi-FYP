@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🤟 UrSignAI
-### AI-Powered Pakistan Sign Language (PSL) Learning & Two-Way Communication Platform
+### AI-Powered Pakistan Sign Language (PSL) Learning & Two-Way Communication Application
 
 [![Live Web App](https://img.shields.io/badge/Live%20Web%20App-ursignai.vercel.app-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://ursignai.vercel.app)
 [![Live AI API](https://img.shields.io/badge/AI%20Backend-Hugging%20Face%20Spaces-F59E0B?style=for-the-badge&logo=huggingface&logoColor=white)](https://hassaan35-ursignai-api.hf.space/health)
