@@ -4,7 +4,9 @@ import {
   Animated,
   Dimensions,
   Modal,
+  Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -89,19 +91,27 @@ export default function Sidebar({ visible, onClose }: Props) {
     setTimeout(() => router.push(route as any), 200);
   };
 
+  const performSignOut = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch {}
+    onClose();
+    router.replace('/(auth)/login' as any);
+  };
+
   const signOut = () => {
+    if (Platform.OS === 'web') {
+      if (typeof window === 'undefined' || window.confirm('Are you sure you want to sign out?')) {
+        performSignOut();
+      }
+      return;
+    }
     Alert.alert('Sign out', 'Are you sure you want to sign out?', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Sign out',
         style: 'destructive',
-        onPress: async () => {
-          try {
-            await supabase.auth.signOut();
-          } catch {}
-          onClose();
-          router.replace('/(auth)/login' as any);
-        },
+        onPress: performSignOut,
       },
     ]);
   };
@@ -146,7 +156,11 @@ export default function Sidebar({ visible, onClose }: Props) {
             </View>
           </View>
 
-          <View style={styles.menuList}>
+          <ScrollView
+            style={styles.menuList}
+            contentContainerStyle={styles.menuContent}
+            showsVerticalScrollIndicator={false}
+          >
             {ITEMS.map((it) => (
               <Pressable key={it.label} style={styles.row} onPress={() => go(it.route)}>
                 <Icon as={it.icon} size={21} color={Theme.textSecondary} weight="duotone" />
@@ -162,7 +176,7 @@ export default function Sidebar({ visible, onClose }: Props) {
                 </Text>
               </Pressable>
             )}
-          </View>
+          </ScrollView>
 
           <Pressable style={styles.signout} onPress={signOut}>
             <Icon as={SignOut} size={20} color={Theme.danger} weight="bold" />
@@ -213,7 +227,8 @@ const styles = StyleSheet.create({
   rolePillAdmin: { backgroundColor: Theme.primarySoft },
   roleText: { color: Theme.textSecondary, fontSize: 12, fontWeight: '600' },
   roleTextAdmin: { color: Theme.primary },
-  menuList: { flex: 1, paddingTop: 8 },
+  menuList: { flex: 1 },
+  menuContent: { paddingTop: 8, paddingBottom: 12 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
