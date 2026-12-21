@@ -1,92 +1,152 @@
-# UrSign AI — Pakistan Sign Language (PSL) Recognition, Learning & Translation
+<div align="center">
 
-UrSign AI is an end-to-end AI-powered mobile and backend platform designed to bridge the communication barrier for the Deaf and Non-Verbal community in Pakistan. It provides real-time Pakistan Sign Language (PSL) recognition, interactive structured learning with spaced repetition, and continuous sign-to-voice translation.
+# 🤟 UrSignAI
+### AI-Powered Pakistan Sign Language (PSL) Learning & Two-Way Communication Platform
 
----
+[![Live Web App](https://img.shields.io/badge/Live%20Web%20App-ursignai.vercel.app-10B981?style=for-the-badge&logo=vercel&logoColor=white)](https://ursignai.vercel.app)
+[![Live AI API](https://img.shields.io/badge/AI%20Backend-Hugging%20Face%20Spaces-F59E0B?style=for-the-badge&logo=huggingface&logoColor=white)](https://hassaan35-ursignai-api.hf.space/health)
+[![Expo Profile](https://img.shields.io/badge/COMSATS%20Expo-Project%20Portfolio-0F172A?style=for-the-badge)](https://cui-career-expo.pages.dev/fa26/ursign-ai/)
 
-## 🌟 Core Modules
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-Expo%2054-0EA5E9?style=flat-square&logo=react&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-059669?style=flat-square&logo=fastapi&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-BiLSTM%20%2B%20Attention-EA580C?style=flat-square&logo=tensorflow&logoColor=white)
+![MediaPipe](https://img.shields.io/badge/MediaPipe-21%203D%20Landmarks-06B6D4?style=flat-square)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-Urdu%20AI%20%26%20NLP-8B5CF6?style=flat-square&logo=googlegemini&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-10B981?style=flat-square&logo=supabase&logoColor=white)
 
-1. **Module 1: Authentication & User Progress**
-   - User sign-up, sign-in, daily practice streaks, and gamification tracking (XP points).
-2. **Module 2: PSL Sign Dictionary**
-   - Searchable bilingual (English & Urdu) dictionary of 255+ PSL concepts with category filtering and video reference streaming.
-3. **Module 3: Real-Time Sign Practice & Recognition**
-   - Camera video upload, MediaPipe 126-D coordinate extraction, BiLSTM inference with 3-Band Confidence scoring (Green >= 0.80, Amber 0.50-0.79, Red < 0.50).
-4. **Module 4: Structured Learning & Spaced Repetition**
-   - Spaced Repetition System (SRS) review engine scheduling (4-day retention interval, 1-day decay interval, weak sign revision).
-5. **Module 5: Continuous Sign-to-Voice Translation**
-   - Live continuous camera gesture pipeline, token accumulation, stutter de-duplication, pause detection, and bilingual TTS playback.
+**Hands Speak. AI Bridges Both Worlds.**  
+*Connecting Pakistan's deaf and hearing communities across English, Urdu (اردو), and Roman Urdu — with zero human interpreter barrier.*
 
----
-
-## 🏗️ Architecture & Tech Stack
-
-- **Mobile App**: React Native (Expo SDK 54), TypeScript, Expo Camera, Expo AV.
-- **Backend API**: Python 3.12, FastAPI, Uvicorn, Pydantic v2.
-- **AI Core**:
-  - **Feature Extraction**: Google MediaPipe Holistic (126 coordinates: 21 landmarks × 3 coords × 2 hands).
-  - **Sequence Resampling**: Uniform 60-frame linear interpolation.
-  - **Deep Learning Model**: Bidirectional LSTM (128 units) + Multi-Head Temporal Self-Attention (4 heads, key_dim=256) + Dense classification across 255 classes.
-  - **Framework**: TensorFlow / Keras 2.16+.
-- **Database & Storage**: Supabase (PostgreSQL with Row-Level Security, Supabase Storage).
+</div>
 
 ---
 
-## 🚀 Getting Started
+## 📊 Key Performance Highlights
 
-### 1. Backend Setup
+| Metric | Result | Details |
+| :--- | :--- | :--- |
+| **Top-1 Unseen-Signer Accuracy** | **`91.85%`** | Evaluated on held-out signers with Mirror TTA |
+| **Top-3 Accuracy** | **`97.88%`** | Multi-Head Self-Attention + BiLSTM temporal model |
+| **Top-5 Accuracy** | **`99.14%`** | Across wrist-relative 3D hand landmark sequences |
+| **Curated PSL Library** | **`255 Signs`** | Real human signer reference videos in tri-script |
+| **Learning Curriculum** | **`15 Levels`** | Structured 5-sign levels with spaced repetition |
+| **CPU Inference Latency** | **`~120 ms`** | Lightweight 126-feature landmark pipeline |
 
-`ash
+---
+
+## ✨ Platform Capabilities
+
+- **Sign-to-Voice Translation (Deaf → Hearing):** Captures 60-frame gesture clips from mobile or web, extracts 21 wrist-relative 3D hand landmarks per hand (`126` features), classifies via **BiLSTM + Self-Attention + Mirror TTA**, synthesizes natural sentences with **Google Gemini**, and speaks aloud in **Urdu & English TTS**.
+- **Text-to-PSL Video Signer (Hearing → Deaf):** Type naturally in **English, Urdu, or Roman Urdu** to retrieve auto-sequenced real human PSL signer video playlists from the verified 255-sign catalog.
+- **Interactive AI Practice Mode:** Instant **Green (`≥ 80%`) / Amber (`50–79%`) / Red (`< 50%`)** mastery feedback with left/right hand **Mirror Test-Time Augmentation (TTA)**.
+- **255-Sign Video Dictionary:** Category filters, tri-script search, and looping real human signer demonstrations.
+- **15-Level Adaptive Learning Roadmap:** Spaced-repetition review engine, daily practice streaks, XP tracking, and cloud-synced progress.
+- **Grounded Urdu AI Assistant:** Powered by **Google Gemini** with tool calling to answer PSL questions in Urdu, Roman Urdu, and English while embedding playable dictionary sign video cards directly in chat.
+- **Role-Gated Security & Admin Console:** Google OAuth + Email authentication, PostgreSQL **Row-Level Security (RLS)**, live analytics, and catalog CRUD management.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│                     MOBILE & WEB CLIENT (Vercel CDN)                     │
+│        React Native • Expo Router • Expo Web SPA • Urdu/EN TTS           │
+└───────────────────────────────┬──────────────────────────────────────────┘
+                                │ HTTPS REST API
+                                ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│              CLOUD AI BACKEND (Hugging Face Spaces ZeroGPU)              │
+│  FastAPI • MediaPipe Hands (126-D) • BiLSTM + Attention • Google Gemini  │
+└───────────────────────────────┬──────────────────────────────────────────┘
+                                │ SQL / Auth / Storage
+                                ▼
+┌──────────────────────────────────────────────────────────────────────────┐
+│                     DATA & AUTH LAYER (Supabase)                         │
+│        PostgreSQL + Row-Level Security • Google OAuth • Video CDN        │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+### Two-Way AI Pipelines
+1. **Sign → Voice:** `Camera Clip (60 frames)` → `MediaPipe 3D (21 joints × 2 hands = 126 wrist-relative features)` → `BiLSTM + Multi-Head Self-Attention + Mirror TTA` → `Gemini Sentence Synthesis + Urdu/EN TTS`
+2. **Text → PSL Video:** `Tri-Script Input (EN / Urdu / Roman)` → `Normalized Catalog Lookup (255 signs)` → `Auto-Sequenced Real Human Signer Playlist`
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend (Mobile & Web)** | React Native, Expo SDK 54, Expo Router, TypeScript, Vercel |
+| **Backend & Deployment** | Python 3.12, FastAPI, Uvicorn, Pydantic v2, Hugging Face Spaces (ZeroGPU) |
+| **Computer Vision & DL** | TensorFlow / Keras (BiLSTM + Self-Attention), MediaPipe Hands, OpenCV, NumPy |
+| **Multilingual AI & NLP** | Google Gemini (Tool Calling, Sentence Synthesis, Urdu/Roman Urdu/English Chat) |
+| **Database & Auth** | Supabase (PostgreSQL, Row-Level Security, Google OAuth, Storage) |
+
+---
+
+## 📂 Repository Structure
+
+```text
+UrSignAi-FYP/
+├── backend/              # FastAPI REST API, MediaPipe + BiLSTM inference, Gemini services & tests
+├── mobile/               # React Native + Expo mobile & web SPA (deployed on Vercel)
+├── ml/                   # Landmark preprocessing, training notebooks & evaluation scripts
+├── label_map.json        # PSL vocabulary class mapping
+└── README.md             # Project documentation
+```
+
+---
+
+## 🚀 Local Setup
+
+### 1. Backend (FastAPI + AI Inference)
+```bash
 cd backend
-
-# Create & activate virtual environment
 python -m venv venv
-.\venv\Scripts\activate   # On Windows
 
-# Install dependencies
+# Windows
+.\venv\Scripts\activate
+# macOS / Linux
+source venv/bin/activate
+
 pip install -r requirements.txt
-
-# Configure environment variables
 cp .env.example .env
-# Edit .env and supply your Supabase and Gemini credentials
+# Add SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, and GEMINI_API_KEY in .env
 
-# Start FastAPI server
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-`
+```
 
-### 2. Run Automated Pytest Suites
-
-`ash
-cd backend
-
-# Run all 48 modular tests across Modules 1 to 5
-pytest tests/ -v
-
-# Run 43 SDS Chapter 5 automated verification tests
-pytest tests/sds_chapter_5/ -v
-`
-
-### 3. Mobile App Setup
-
-`ash
+### 2. Frontend (Expo Mobile & Web)
+```bash
 cd mobile
-
-# Install dependencies
 npm install
 
-# Start Expo development server
+# Run on Web or Expo Go
 npx expo start
-`
+```
+
+### 3. Automated Testing
+```bash
+cd backend
+pytest tests/ -v
+```
 
 ---
 
-## 🧪 Testing & Verification
-The system includes comprehensive automated testing using **Pytest**:
-- **48 Modular Tests** covering Auth, Dictionary, Inference, SRS, and Voice Synthesis.
-- **43 SDS Chapter 5 Specification Tests** verifying media extraction, decision tables, and integration pipelines.
-- 100% Pass Rate across all test cases.
+## 👥 Project Team & Supervision
+
+**COMSATS University Islamabad** — Department of Computer Science (`BS Data Science, 2023–2027`)
+
+- **Muhammad Hassan Zafar** (`SP23-BDS-057`) — AI/ML Pipeline, FastAPI Backend, Cloud Deployment & Full-Stack Development  
+  [GitHub](https://github.com/Hasaan-47) • [LinkedIn](https://www.linkedin.com/in/hassaan-zafar-34488541b/) • `hassaanch575@gmail.com`
+- **Bilal Mehmood** (`SP23-BDS-058`) — Co-Developer • Mobile UI/UX, Backend Integration & QA Testing  
+  `mehmoodbilal177@gmail.com`
+- **Supervisor:** **Dr. Nusrat Shaheen** — Faculty Advisor, Department of Computer Science, CUI
 
 ---
 
-## 📜 License
-Developed as part of the Final Year Project (FYP) for Computer Science. All rights reserved.
+<div align="center">
+  Built with ❤️ for inclusive communication in Pakistan • <a href="https://ursignai.vercel.app">Try UrSignAI Live</a>
+</div>
