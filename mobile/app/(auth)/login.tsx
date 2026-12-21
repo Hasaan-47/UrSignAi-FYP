@@ -75,6 +75,17 @@ export default function LoginScreen() {
   const handleGoogleAuth = async () => {
   setLoading(true);
   try {
+    if (Platform.OS === 'web') {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin,
+        },
+      });
+      if (error) throw error;
+      return;
+    }
+
     const redirectUrl = makeRedirectUri({
       scheme: 'ursignaimobile',
       path: 'auth/callback',
